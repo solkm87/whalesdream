@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whale's Dream</title>
+<meta name="description" content="Whale's Dream: IB Biology study and planner app.">
+<meta name="theme-color" content="#2E4E7E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Whale's Dream">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root { --sky0: #EAF4F8; --sky1: #BFDDEA; --sea0: #2E4E7E; --sea1: #1B2D4F; --belly: #F3EEE6; --coral: #F08A5D; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; color: var(--sea1);
+    background: linear-gradient(var(--sky0), var(--sky1)); min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  }
+  .card { width: 100%; max-width: 420px; background: var(--belly); border: 3px solid var(--sea1); border-radius: 16px;
+    box-shadow: 0 5px 0 #8FBFD9; padding: 24px 20px; text-align: center; }
+  .icon { width: 112px; height: 112px; border-radius: 24px; image-rendering: pixelated; box-shadow: 0 4px 0 #8FBFD9; }
+  h1 { font-size: 1.6rem; margin: 14px 0 4px; }
+  p { margin: 0 0 12px; }
+  .soft { color: var(--sea0); font-size: 0.95rem; }
+  .btn { display: inline-block; font: inherit; font-weight: 700; border: 3px solid var(--sea1); border-radius: 12px;
+    padding: 12px 22px; background: var(--coral); color: var(--sea1); text-decoration: none; cursor: pointer;
+    box-shadow: 0 4px 0 var(--sea1); margin: 6px 4px; }
+  .btn.ghost { background: #fff; }
+  .steps { text-align: left; margin: 12px 0 4px; padding-left: 1.3rem; }
+  .steps li { margin-bottom: 6px; }
+  .share { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.15em; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="icon" src="icons/icon-192.png" alt="" width="112" height="112">
+  <h1>Whale's Dream</h1>
+
+  <!-- Opened from the home-screen icon -->
+  <section id="v-app" hidden>
+    <p class="soft" id="opening">Opening Whale's Dream…</p>
+    <a class="btn" id="open-app" href="#">Open Whale's Dream</a>
+    <p class="soft">Sign in with your school Google account if asked.</p>
+  </section>
+
+  <!-- Opened in a normal browser: how to install -->
+  <section id="v-install" hidden>
+    <p>Put Whale's Dream on your home screen, then open it from the whale icon.</p>
+
+    <div id="i-android" hidden>
+      <button class="btn" id="install-btn" type="button" hidden>Install the app</button>
+      <ol class="steps" id="android-steps">
+        <li>Open this page in <b>Chrome</b>.</li>
+        <li>Tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li>
+        <li>Tap <b>Install</b>.</li>
+      </ol>
+    </div>
+
+    <div id="i-ios" hidden>
+      <ol class="steps">
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button
+          <svg class="share" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      </ol>
+    </div>
+
+    <div id="i-other" hidden>
+      <p class="soft">On a phone, open this page in Chrome (Android) or Safari (iPhone) to add the app to your home screen.</p>
+    </div>
+
+    <p class="soft">Or use it in the browser for now:</p>
+    <a class="btn ghost" id="open-browser" href="#">Open in the browser</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // The student web app (the existing Apps Script deployment; school accounts only).
+  var APP_URL = 'https://script.google.com/a/macros/gafl.hs.kr/s/AKfycbzC3Ai5HJMBDh4jQNvKaegfA2yNBx9VRu1aBHhDBn3P6F8KBmjMHo8ZCTuQG1Xn-NMO/exec';
+
+  var q = new URLSearchParams(location.search);
+  var test = q.get('test');           // local testing only: ?test=app | ios | android
+  var standalone = test === 'app' || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var ua = navigator.userAgent;
+  var isIOS = test === 'ios' || (test !== 'android' && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
+  var isAndroid = test === 'android' || (!isIOS && /Android/.test(ua));
+  function $(id) { return document.getElementById(id); }
+
+  $('open-app').href = APP_URL;
+  $('open-browser').href = APP_URL;
+
+  if (standalone) {
+    $('v-app').hidden = false;
+    // Sign-in is safest as a normal top-level page (never inside a frame), so we go there directly.
+    // Only once per launch: coming back to this screen shows the button instead of looping.
+    if (!test && !sessionStorage.getItem('wd-opened')) {
+      sessionStorage.setItem('wd-opened', '1');
+      setTimeout(function () { location.href = APP_URL; }, 300);
+    } else {
+      $('opening').hidden = true;
+    }
+  } else {
+    $('v-install').hidden = false;
+    if (isIOS) $('i-ios').hidden = false;
+    else if (isAndroid) $('i-android').hidden = false;
+    else $('i-other').hidden = false;
+  }
+
+  // Android Chrome: offer a one-tap Install button when the browser allows it.
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    if (!standalone && !isIOS) { $('i-other').hidden = true; $('i-android').hidden = false; $('install-btn').hidden = false; $('android-steps').hidden = true; }
+  });
+  $('install-btn').addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; $('install-btn').hidden = true; $('android-steps').hidden = false; });
+  });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
