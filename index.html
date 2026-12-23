@@ -44,6 +44,9 @@
   .small { font-size: 0.9rem; color: var(--sea0); }
   .plat { display: none; }
   .is-ios .plat.ios, .is-android .plat.android, .is-other .plat.other { display: block; }
+  .b { display: none; }
+  .br-chrome .b-chrome, .br-edge .b-edge, .br-safari .b-safari, .br-other .b-other { display: block; }
+  details summary { cursor: pointer; margin-top: 8px; }
   .going main { display: none; }
   .going body::after { content: "Opening Whale's Dream…"; display: block; text-align: center; padding-top: 40vh; font-weight: 700; }
   a { color: var(--sea0); }
@@ -80,8 +83,26 @@
   </div>
 
   <div class="card plat other">
-    <h2>1. On a computer</h2>
-    <p>Bookmark the app after you open it. To get the icon on your phone, open this page on your phone.</p>
+    <h2>1. Put it on your computer (Windows or Mac)</h2>
+    <ol class="b b-chrome">
+      <li>In <b>Chrome</b>, click the menu <span class="ico" aria-label="Menu icon"><svg viewBox="0 0 16 16" fill="#2E4E7E"><circle cx="8" cy="3" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="8" cy="13" r="1.6"/></svg></span> at the top right.</li>
+      <li>Choose <b>Cast, save and share</b> → <b>Install page as app…</b> (older Chrome: <b>Create shortcut…</b>).</li>
+      <li>Click <b>Install</b> (or <b>Create</b>). The whale appears on your desktop and in the Start menu or Launchpad.</li>
+    </ol>
+    <ol class="b b-edge">
+      <li>In <b>Edge</b>, click the menu <b>⋯</b> at the top right.</li>
+      <li>Choose <b>Apps</b> → <b>Install this site as an app</b>, then <b>Install</b>.</li>
+      <li>Tick <b>Pin to taskbar</b> or <b>Create desktop shortcut</b> if Edge asks.</li>
+    </ol>
+    <ol class="b b-safari">
+      <li>In <b>Safari</b> on a Mac, open the <b>File</b> menu.</li>
+      <li>Choose <b>Add to Dock…</b>, then <b>Add</b>. The whale appears in your Dock.</li>
+      <li>The first time, sign in with your school account inside it (Safari keeps Dock apps signed in separately).</li>
+    </ol>
+    <p class="small b b-other">Use <b>Chrome</b> or <b>Edge</b> to install it with the whale icon, or bookmark the app after you open it.</p>
+    <details class="small"><summary>Steps for a different browser</summary>
+      <p><b>Chrome:</b> ⋮ → Cast, save and share → Install page as app. <b>Edge:</b> ⋯ → Apps → Install this site as an app. <b>Safari (Mac):</b> File → Add to Dock.</p>
+    </details>
   </div>
 
   <div class="card">
@@ -97,7 +118,9 @@
   (function () {
     var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var force = new URLSearchParams(location.search).get('plat'); // for checking the page on a computer
-    document.body.className = force ? 'is-' + force : (ios ? 'is-ios' : (/Android/.test(ua) ? 'is-android' : 'is-other'));
+    var br = /Edg\//.test(ua) ? 'edge' : (/Chrome\//.test(ua) ? 'chrome' : (/Safari\//.test(ua) && /Macintosh/.test(ua) ? 'safari' : 'other'));
+    var fb = new URLSearchParams(location.search).get('br'); // for checking: ?plat=other&br=edge
+    document.body.className = (force ? 'is-' + force : (ios ? 'is-ios' : (/Android/.test(ua) ? 'is-android' : 'is-other'))) + ' br-' + (fb || br);
     document.getElementById('go').addEventListener('click', function (e) {
       e.preventDefault();
       try { localStorage.setItem('wd-home', '1'); } catch (err) { /* private mode: still open the app */ }
