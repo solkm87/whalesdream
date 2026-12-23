@@ -1,49 +1,25 @@
-# Whale's Dream launcher
+# Whale's Dream: launch page
 
-A tiny installable page that puts Whale's Dream on Android and iPhone home screens with its own
-whale icon, without an app store. It holds **no student data** and no code from the app itself.
+A tiny public page that gives Whale's Dream a proper home-screen icon on iPhone and Android.
+It holds no student data and no content: only the icon, the add-to-home-screen steps and a link to the
+Apps Script app (which itself only lets in school accounts).
 
-## How it works
-- Opened in a normal browser, it shows how to install:
-  - **Android (Chrome):** an **Install the app** button, or the ⋮ menu → Install app.
-  - **iPhone (Safari):** Share → **Add to Home Screen**.
-- Opened from the home-screen icon, it goes straight to the student web app (the existing
-  Apps Script deployment) as a normal page, never inside a frame. School Google sign-in is blocked
-  in frames on iPhone, so this is the safe route. It goes there only once per launch; coming back
-  shows an **Open Whale's Dream** button instead of looping.
-- `sw.js` keeps the launcher screen and icons available offline. It never touches
-  script.google.com.
+- Opened normally: shows the steps for the student's phone and an "Open Whale's Dream" button.
+- After the button is tapped once, or when opened from the Android icon (`?go=1`), it goes straight to the app.
+- `?help` always shows the steps.
+
+If the app's deployment ID ever changes, update `APP` in index.html.
 
 ## Files
 | File | What it is |
 |---|---|
-| `index.html` | The launcher page. `APP_URL` near the bottom is the student app link. |
-| `manifest.webmanifest` | Name, colours, icons and standalone mode, for Android install. |
-| `sw.js` | Offline cache for the launcher only. Change `CACHE` (v1 → v2) whenever files change. |
-| `icons/` | 192, 512, maskable 512, Apple 180 and favicon 32, drawn from the app's pixel whale. |
-| `tools/make_icons.js` | Remakes the icons: `node tools/make_icons.js "<Whales Dream>/Sprites.html"` |
+| `index.html` | The page. `APP` near the top is the student app link (school-only form). |
+| `manifest.webmanifest` | Name, icons, start `./?go=1`, display `browser` (opens in the normal browser, so the school sign-in is shared). |
+| `icons/` | 32, 180 (iPhone), 192, 512 and maskable 512, drawn from the app's pixel whale (`Whales Dream/tools/icons/icon.html`). |
+| `.nojekyll` | Lets GitHub Pages serve the files as they are. |
 
-## Hosting (not done yet: needs the teacher's yes)
-It must be served over **HTTPS** from a fixed address that never changes, because each
-installed icon remembers that address. A free static host works, for example GitHub Pages
-from a small **public** repo holding only this folder.
-
-**What would become public:** these files only, which means:
-- the page text
-- the icons
-- the student app link (`APP_URL`), which still only opens for signed-in gafl.hs.kr accounts
-
-Nothing from the app's code, the content or any student data is included.
+Marked `noindex`, so search engines leave it out. Why `display: browser` and no service worker: in full-screen
+("standalone") mode iPhones keep a separate sign-in, so students would have to sign in to Google again.
 
 ## Testing locally
-```
-python -m http.server 8790 --bind 127.0.0.1
-```
-Then open http://127.0.0.1:8790/. To preview each view, add `?test=android`, `?test=ios` or
-`?test=app`. Checked in headless Chrome on 22 Dec 2026:
-- the manifest has no errors and Chrome reports no installability errors;
-- the service worker activates and the page loads offline;
-- all four views look right at 390 px.
-
-**Still to test on real phones:** install on one Android and one iPhone, then sign in with a
-school account and open a unit.
+Open `index.html?plat=ios` or `?plat=android` to see each phone's steps on a computer.
