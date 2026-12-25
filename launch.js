@@ -1,4 +1,4 @@
-/* Shared by index.html (students) and teacher.html (test version). Each page sets WD first. */
+/* Shared by index.html (students), teacher.html (test version) and guest.html (sample, no sign-in). Each page sets WD first. */
 (function () {
   'use strict';
   var q = new URLSearchParams(location.search), ua = navigator.userAgent;
@@ -9,7 +9,7 @@
 
   // 1. Opened from an icon: go straight to the app. A tab that is showing the steps stays on them, even if reloaded.
   var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  var before = !WD.teacher && get('localStorage', 'wd-home') === '1'; // icons made with the first version of this page
+  var before = !WD.teacher && !WD.guest && get('localStorage', 'wd-home') === '1'; // icons made with the first version of this page
   if (!q.has('help') && (installed || (!get('sessionStorage', KEY) && (q.has('go') || before)))) {
     document.documentElement.className = 'going';
     WD.start = function () {};
@@ -21,7 +21,7 @@
   put('sessionStorage', KEY, '1');
   // iPhones save the address on screen, so give them the "go" address. Others use the manifest, which makes a real app.
   try { history.replaceState(null, '', WD.page + (ios ? '?go=1' : (q.has('help') ? '?help' : '')) + location.hash); } catch (e) { /* opened as a file */ }
-  if (!ios) {
+  if (!ios || WD.guest) {
     var l = document.createElement('link');
     l.rel = 'manifest'; l.href = WD.manifest;
     document.head.appendChild(l);
@@ -39,8 +39,8 @@
 
   var T = {
     en: {
-      name: WD.teacher ? "Whale's Dream Teacher" : "Whale's Dream",
-      lead: WD.teacher ? 'Your own icon for the <b>newest version</b>, before students get it. It only opens for accounts that can edit the app.' : 'IB Biology on your own island. Sign in with your <b>school Google account</b>.',
+      name: WD.teacher ? "Whale's Dream Teacher" : WD.guest ? "Whale's Dream Guest" : "Whale's Dream",
+      lead: WD.teacher ? 'Your own icon for the <b>newest version</b>, before students get it. It only opens for accounts that can edit the app.' : WD.guest ? 'Look around a <b>sample</b> of the island. No account needed.' : 'IB Biology on your own island. Sign in with your <b>school Google account</b>.',
       h1: '1. Put the whale on your device', h2: '2. Open it',
       install: "Install Whale's Dream", installNote: 'Tap the button, then <b>Install</b>. The whale appears with your other apps.',
       done: '<b>Installed!</b> Look for the whale with your other apps, and open it from there.',
@@ -48,22 +48,22 @@
       ios: ['Open this page in <b>Safari</b>.',
         'Tap <b>Share</b> ' + SHARE + '. If you can\'t see it, first tap ' + LINES + ' (left of the address bar) or ' + DOTS + ' (right of it), then <b>Share</b>.',
         'Scroll down and tap <b>Add to Home Screen</b>. (Not there? Tap <b>View More</b>.)',
-        'If you see <b>Open as Web App</b>, turn it <b>off</b>. The whale then uses the sign-in you already have in Safari.',
+        WD.guest ? 'If you see <b>Open as Web App</b>, leave it <b>on</b>.' : 'If you see <b>Open as Web App</b>, turn it <b>off</b>. The whale then uses the sign-in you already have in Safari.',
         'Tap <b>Add</b>.'],
       android: ['Open this page in <b>Chrome</b>.', 'Tap the menu ' + VDOTS + ' at the top right.',
         'Tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Install</b>.'],
       chrome: ['In <b>Chrome</b>, click the menu ' + VDOTS + ' at the top right.', 'Choose <b>Cast, save and share</b>, then <b>Install page as app…</b>', 'Click <b>Install</b>.'],
       edge: ['In <b>Edge</b>, click the menu ' + DOTS + ' at the top right.', 'Choose <b>Apps</b>, then <b>Install this site as an app</b>.', 'Click <b>Install</b>. Tick <b>Pin to taskbar</b> if Edge asks.'],
-      safari: ['<b>Chrome</b> or <b>Edge</b> on your Mac works best. To use <b>Safari</b>, open the <b>File</b> menu.', 'Choose <b>Add to Dock…</b>, then <b>Add</b>.', 'You may need to sign in with your school account once more.'],
+      safari: ['<b>Chrome</b> or <b>Edge</b> on your Mac works best. To use <b>Safari</b>, open the <b>File</b> menu.', 'Choose <b>Add to Dock…</b>, then <b>Add</b>.'].concat(WD.guest ? [] : ['You may need to sign in with your school account once more.']),
       other: ['Open this page in <b>Chrome</b> or <b>Edge</b>.'],
-      inapp: 'You are inside another app', inappText: "School sign-in and installing don't work in here. Open this page in your normal browser first.",
+      inapp: 'You are inside another app', inappText: WD.guest ? "Installing doesn't work in here. Open this page in your normal browser first." : "School sign-in and installing don't work in here. Open this page in your normal browser first.",
       inappBtn: 'Open in my browser', inappMenu: "If nothing happens, open this app's menu and choose <b>Open in browser</b>.",
-      open: "Open Whale's Dream", openNote: 'Use your <b>@gafl.hs.kr</b> account if Google asks. Personal Gmail accounts will not work.',
+      open: "Open Whale's Dream", openNote: WD.guest ? 'Your progress is saved only on this device.' : 'Use your <b>@gafl.hs.kr</b> account if Google asks. Personal Gmail accounts will not work.',
       student: 'Open what students see now', lang: '한국어'
     },
     ko: {
-      name: WD.teacher ? "Whale's Dream 선생님용" : "Whale's Dream",
-      lead: WD.teacher ? '학생들보다 먼저 <b>최신 버전</b>을 여는 선생님 전용 아이콘입니다. 앱을 편집할 수 있는 계정에서만 열립니다.' : '나만의 섬에서 배우는 IB 생물. <b>학교 구글 계정</b>으로 로그인하세요.',
+      name: WD.teacher ? "Whale's Dream 선생님용" : WD.guest ? "Whale's Dream 게스트" : "Whale's Dream",
+      lead: WD.teacher ? '학생들보다 먼저 <b>최신 버전</b>을 여는 선생님 전용 아이콘입니다. 앱을 편집할 수 있는 계정에서만 열립니다.' : WD.guest ? '섬의 <b>체험판</b>을 둘러보세요. 계정이 필요 없습니다.' : '나만의 섬에서 배우는 IB 생물. <b>학교 구글 계정</b>으로 로그인하세요.',
       h1: '1. 기기에 고래 아이콘 추가하기', h2: '2. 열기',
       install: "Whale's Dream 설치하기", installNote: '버튼을 누른 다음 <b>설치</b>를 누르세요. 다른 앱들과 함께 고래가 나타납니다.',
       done: '<b>설치되었습니다!</b> 다른 앱들 사이에서 고래를 찾아 열어 보세요.',
@@ -71,17 +71,17 @@
       ios: ['이 페이지를 <b>Safari</b>에서 여세요.',
         '<b>공유</b> ' + SHARE + ' 버튼을 누르세요. 보이지 않으면 먼저 주소창 왼쪽의 ' + LINES + ' 또는 오른쪽의 ' + DOTS + ' 버튼을 누른 다음 <b>공유</b>를 누르세요.',
         '아래로 내려 <b>홈 화면에 추가</b>를 누르세요. (없으면 <b>더 보기</b>를 누르세요.)',
-        '<b>웹 앱으로 열기</b>가 보이면 <b>끄세요</b>. 그러면 Safari에 이미 되어 있는 로그인을 그대로 씁니다.',
+        WD.guest ? '<b>웹 앱으로 열기</b>가 보이면 <b>켜 두세요</b>.' : '<b>웹 앱으로 열기</b>가 보이면 <b>끄세요</b>. 그러면 Safari에 이미 되어 있는 로그인을 그대로 씁니다.',
         '<b>추가</b>를 누르세요.'],
       android: ['이 페이지를 <b>Chrome</b>에서 여세요.', '오른쪽 위의 메뉴 ' + VDOTS + ' 를 누르세요.',
         '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누른 다음 <b>설치</b>를 누르세요.'],
       chrome: ['<b>Chrome</b> 오른쪽 위의 메뉴 ' + VDOTS + ' 를 누르세요.', '<b>전송, 저장, 공유</b>에서 <b>페이지를 앱으로 설치</b>를 선택하세요.', '<b>설치</b>를 누르세요.'],
       edge: ['<b>Edge</b> 오른쪽 위의 메뉴 ' + DOTS + ' 를 누르세요.', '<b>앱</b>에서 <b>이 사이트를 앱으로 설치</b>를 선택하세요.', '<b>설치</b>를 누르세요. Edge가 물어보면 <b>작업 표시줄에 고정</b>을 선택하세요.'],
-      safari: ['Mac에서는 <b>Chrome</b>이나 <b>Edge</b>가 가장 잘 됩니다. <b>Safari</b>를 쓰려면 <b>파일</b> 메뉴를 여세요.', '<b>Dock에 추가</b>를 선택한 다음 <b>추가</b>를 누르세요.', '학교 계정으로 한 번 더 로그인해야 할 수 있습니다.'],
+      safari: ['Mac에서는 <b>Chrome</b>이나 <b>Edge</b>가 가장 잘 됩니다. <b>Safari</b>를 쓰려면 <b>파일</b> 메뉴를 여세요.', '<b>Dock에 추가</b>를 선택한 다음 <b>추가</b>를 누르세요.'].concat(WD.guest ? [] : ['학교 계정으로 한 번 더 로그인해야 할 수 있습니다.']),
       other: ['이 페이지를 <b>Chrome</b>이나 <b>Edge</b>에서 여세요.'],
-      inapp: '다른 앱 안에서 열렸습니다', inappText: '여기에서는 학교 로그인과 설치가 되지 않습니다. 먼저 기본 브라우저에서 이 페이지를 여세요.',
+      inapp: '다른 앱 안에서 열렸습니다', inappText: WD.guest ? '여기에서는 설치가 되지 않습니다. 먼저 기본 브라우저에서 이 페이지를 여세요.' : '여기에서는 학교 로그인과 설치가 되지 않습니다. 먼저 기본 브라우저에서 이 페이지를 여세요.',
       inappBtn: '브라우저에서 열기', inappMenu: '아무 일도 일어나지 않으면 이 앱의 메뉴에서 <b>다른 브라우저로 열기</b>를 선택하세요.',
-      open: "Whale's Dream 열기", openNote: '구글이 계정을 물어보면 <b>@gafl.hs.kr</b> 계정을 선택하세요. 개인 Gmail 계정으로는 열 수 없습니다.',
+      open: "Whale's Dream 열기", openNote: WD.guest ? '진행 상황은 이 기기에만 저장됩니다.' : '구글이 계정을 물어보면 <b>@gafl.hs.kr</b> 계정을 선택하세요. 개인 Gmail 계정으로는 열 수 없습니다.',
       student: '지금 학생들이 보는 버전 열기', lang: 'English'
     }
   };
