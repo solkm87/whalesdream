@@ -1,0 +1,121 @@
+/* Shared by index.html (students) and teacher.html (test version). Each page sets WD first. */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var KEY = 'wd-setup-' + WD.page;
+  function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+  function put(store, k, v) { try { window[store].setItem(k, v); } catch (e) { /* private mode */ } }
+
+  // 1. Opened from an icon: go straight to the app. A tab that is showing the steps stays on them, even if reloaded.
+  var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  var before = !WD.teacher && get('localStorage', 'wd-home') === '1'; // icons made with the first version of this page
+  if (!q.has('help') && (installed || (!get('sessionStorage', KEY) && (q.has('go') || before)))) {
+    document.documentElement.className = 'going';
+    WD.start = function () {};
+    location.replace(q.get('go') === 'student' && WD.student ? WD.student : WD.app);
+    return;
+  }
+
+  // 2. Showing the steps.
+  put('sessionStorage', KEY, '1');
+  // iPhones save the address on screen, so give them the "go" address. Others use the manifest, which makes a real app.
+  try { history.replaceState(null, '', WD.page + (ios ? '?go=1' : (q.has('help') ? '?help' : '')) + location.hash); } catch (e) { /* opened as a file */ }
+  if (!ios) {
+    var l = document.createElement('link');
+    l.rel = 'manifest'; l.href = WD.manifest;
+    document.head.appendChild(l);
+  }
+  var ask = null, ready = false;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; if (ready) draw(); });
+  addEventListener('appinstalled', function () { ask = null; WD.done = true; if (ready) draw(); });
+
+  function svg(body, label) { return '<span class="ico" role="img" aria-label="' + label + '"><svg viewBox="0 0 16 16" fill="none" stroke="#2E4E7E" stroke-width="1.6">' + body + '</svg></span>'; }
+  var SHARE = svg('<path d="M8 10V1.5M5 4.5l3-3 3 3"/><path d="M4.5 7H3v7.5h10V7h-1.5"/>', 'Share');
+  var LINES = svg('<path d="M2 4h12M2 8h12M2 12h8"/>', 'three lines');
+  function dot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r=".9"/>'; }
+  var DOTS = svg(dot(3, 8) + dot(8, 8) + dot(13, 8), 'three dots');
+  var VDOTS = svg(dot(8, 3) + dot(8, 8) + dot(8, 13), 'three dots');
+
+  var T = {
+    en: {
+      name: WD.teacher ? "Whale's Dream Teacher" : "Whale's Dream",
+      lead: WD.teacher ? 'Your own icon for the <b>newest version</b>, before students get it. It only opens for accounts that can edit the app.' : 'IB Biology on your own island. Sign in with your <b>school Google account</b>.',
+      h1: '1. Put the whale on your device', h2: '2. Open it',
+      install: "Install Whale's Dream", installNote: 'Tap the button, then <b>Install</b>. The whale appears with your other apps.',
+      done: '<b>Installed!</b> Look for the whale with your other apps, and open it from there.',
+      manual: 'No button working? Follow these steps',
+      ios: ['Open this page in <b>Safari</b>.',
+        'Tap <b>Share</b> ' + SHARE + '. If you can\'t see it, first tap ' + LINES + ' (left of the address bar) or ' + DOTS + ' (right of it), then <b>Share</b>.',
+        'Scroll down and tap <b>Add to Home Screen</b>. (Not there? Tap <b>View More</b>.)',
+        'If you see <b>Open as Web App</b>, turn it <b>off</b>. The whale then uses the sign-in you already have in Safari.',
+        'Tap <b>Add</b>.'],
+      android: ['Open this page in <b>Chrome</b>.', 'Tap the menu ' + VDOTS + ' at the top right.',
+        'Tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Install</b>.'],
+      chrome: ['In <b>Chrome</b>, click the menu ' + VDOTS + ' at the top right.', 'Choose <b>Cast, save and share</b>, then <b>Install page as app…</b>', 'Click <b>Install</b>.'],
+      edge: ['In <b>Edge</b>, click the menu ' + DOTS + ' at the top right.', 'Choose <b>Apps</b>, then <b>Install this site as an app</b>.', 'Click <b>Install</b>. Tick <b>Pin to taskbar</b> if Edge asks.'],
+      safari: ['<b>Chrome</b> or <b>Edge</b> on your Mac works best. To use <b>Safari</b>, open the <b>File</b> menu.', 'Choose <b>Add to Dock…</b>, then <b>Add</b>.', 'You may need to sign in with your school account once more.'],
+      other: ['Open this page in <b>Chrome</b> or <b>Edge</b>.'],
+      inapp: 'You are inside another app', inappText: "School sign-in and installing don't work in here. Open this page in your normal browser first.",
+      inappBtn: 'Open in my browser', inappMenu: "If nothing happens, open this app's menu and choose <b>Open in browser</b>.",
+      open: "Open Whale's Dream", openNote: 'Use your <b>@gafl.hs.kr</b> account if Google asks. Personal Gmail accounts will not work.',
+      student: 'Open what students see now', lang: '한국어'
+    },
+    ko: {
+      name: WD.teacher ? "Whale's Dream 선생님용" : "Whale's Dream",
+      lead: WD.teacher ? '학생들보다 먼저 <b>최신 버전</b>을 여는 선생님 전용 아이콘입니다. 앱을 편집할 수 있는 계정에서만 열립니다.' : '나만의 섬에서 배우는 IB 생물. <b>학교 구글 계정</b>으로 로그인하세요.',
+      h1: '1. 기기에 고래 아이콘 추가하기', h2: '2. 열기',
+      install: "Whale's Dream 설치하기", installNote: '버튼을 누른 다음 <b>설치</b>를 누르세요. 다른 앱들과 함께 고래가 나타납니다.',
+      done: '<b>설치되었습니다!</b> 다른 앱들 사이에서 고래를 찾아 열어 보세요.',
+      manual: '버튼이 안 되나요? 이렇게 하세요',
+      ios: ['이 페이지를 <b>Safari</b>에서 여세요.',
+        '<b>공유</b> ' + SHARE + ' 버튼을 누르세요. 보이지 않으면 먼저 주소창 왼쪽의 ' + LINES + ' 또는 오른쪽의 ' + DOTS + ' 버튼을 누른 다음 <b>공유</b>를 누르세요.',
+        '아래로 내려 <b>홈 화면에 추가</b>를 누르세요. (없으면 <b>더 보기</b>를 누르세요.)',
+        '<b>웹 앱으로 열기</b>가 보이면 <b>끄세요</b>. 그러면 Safari에 이미 되어 있는 로그인을 그대로 씁니다.',
+        '<b>추가</b>를 누르세요.'],
+      android: ['이 페이지를 <b>Chrome</b>에서 여세요.', '오른쪽 위의 메뉴 ' + VDOTS + ' 를 누르세요.',
+        '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누른 다음 <b>설치</b>를 누르세요.'],
+      chrome: ['<b>Chrome</b> 오른쪽 위의 메뉴 ' + VDOTS + ' 를 누르세요.', '<b>전송, 저장, 공유</b>에서 <b>페이지를 앱으로 설치</b>를 선택하세요.', '<b>설치</b>를 누르세요.'],
+      edge: ['<b>Edge</b> 오른쪽 위의 메뉴 ' + DOTS + ' 를 누르세요.', '<b>앱</b>에서 <b>이 사이트를 앱으로 설치</b>를 선택하세요.', '<b>설치</b>를 누르세요. Edge가 물어보면 <b>작업 표시줄에 고정</b>을 선택하세요.'],
+      safari: ['Mac에서는 <b>Chrome</b>이나 <b>Edge</b>가 가장 잘 됩니다. <b>Safari</b>를 쓰려면 <b>파일</b> 메뉴를 여세요.', '<b>Dock에 추가</b>를 선택한 다음 <b>추가</b>를 누르세요.', '학교 계정으로 한 번 더 로그인해야 할 수 있습니다.'],
+      other: ['이 페이지를 <b>Chrome</b>이나 <b>Edge</b>에서 여세요.'],
+      inapp: '다른 앱 안에서 열렸습니다', inappText: '여기에서는 학교 로그인과 설치가 되지 않습니다. 먼저 기본 브라우저에서 이 페이지를 여세요.',
+      inappBtn: '브라우저에서 열기', inappMenu: '아무 일도 일어나지 않으면 이 앱의 메뉴에서 <b>다른 브라우저로 열기</b>를 선택하세요.',
+      open: "Whale's Dream 열기", openNote: '구글이 계정을 물어보면 <b>@gafl.hs.kr</b> 계정을 선택하세요. 개인 Gmail 계정으로는 열 수 없습니다.',
+      student: '지금 학생들이 보는 버전 열기', lang: 'English'
+    }
+  };
+
+  // ?plat=ios|android|chrome|edge|safari|other and ?inapp are for checking the page on a computer.
+  var plat = q.get('plat') || (ios ? 'ios' : /Android/.test(ua) ? 'android' : /Edg\//.test(ua) ? 'edge' : /Chrome\//.test(ua) ? 'chrome' : /Safari\//.test(ua) && /Macintosh/.test(ua) ? 'safari' : 'other');
+  var kakao = /KAKAOTALK/i.test(ua);
+  var inapp = q.has('inapp') || kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|; wv\)|Line\//i.test(ua);
+  var lang = q.get('lang') || get('localStorage', 'wd-launch-lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');
+  if (!T[lang]) lang = 'en';
+
+  function outside() {
+    var url = location.origin + location.pathname.replace(/[^\/]*$/, '') + WD.page;
+    if (kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    if (/Android/.test(ua)) return 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    return '';
+  }
+
+  function draw() {
+    var t = T[lang], steps = '<ol><li>' + t[plat].join('</li><li>') + '</li></ol>', first, out = outside();
+    if (inapp) first = '<h2>' + t.inapp + '</h2><p>' + t.inappText + '</p>' + (out ? '<a class="btn" href="' + out + '">' + t.inappBtn + '</a>' : '') + '<p class="small">' + t.inappMenu + '</p>';
+    else if (WD.done) first = '<h2>' + t.h1 + '</h2><p>' + t.done + '</p>';
+    else if (ask) first = '<h2>' + t.h1 + '</h2><button class="btn" id="install">' + t.install + '</button><p>' + t.installNote + '</p><details class="small"><summary>' + t.manual + '</summary>' + steps + '</details>';
+    else first = '<h2>' + t.h1 + '</h2>' + steps;
+    document.documentElement.lang = lang;
+    document.getElementById('main').innerHTML =
+      '<div class="top"><button class="lang" id="lang">' + t.lang + '</button></div>' +
+      '<div class="hero"><img src="' + WD.icon + '" alt="" width="112" height="112"><h1>' + t.name + '</h1><p class="lead">' + t.lead + '</p></div>' +
+      '<div class="card">' + first + '</div>' +
+      (inapp ? '' : '<div class="card"><h2>' + t.h2 + '</h2><a class="btn' + (ask ? ' plain' : '') + '" href="' + WD.app + '">' + t.open + '</a>' +
+        (WD.student ? '<a class="btn plain" href="' + WD.student + '">' + t.student + '</a>' : '') + '<p class="small">' + t.openNote + '</p></div>');
+    document.getElementById('lang').onclick = function () { lang = lang === 'ko' ? 'en' : 'ko'; put('localStorage', 'wd-launch-lang', lang); draw(); };
+    var b = document.getElementById('install');
+    if (b) b.onclick = function () { var a = ask; ask = null; a.prompt(); a.userChoice.then(function () { draw(); }); };
+  }
+  WD.start = function () { ready = true; draw(); };
+})();
