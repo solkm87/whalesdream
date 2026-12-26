@@ -75,9 +75,19 @@ body.theme-deep .island.st-reef, body.theme-chalk .island.st-reef { background: 
 body.theme-deep .island.st-reef *, body.theme-chalk .island.st-reef * { color: var(--sea0); }
 body.theme-deep .island.st-locked::after, body.theme-chalk .island.st-locked::after { background: radial-gradient(circle at 30% 40%, rgba(255,255,255,.14), transparent 60%); }
 body.theme-deep .fc-back, body.theme-chalk .fc-back, body.theme-deep .mv-hs, body.theme-chalk .mv-hs { background: var(--belly); }
-body.theme-deep .wg-oi.right, body.theme-chalk .wg-oi.right { background: color-mix(in srgb, var(--ok) 25%, var(--belly)); }
-body.theme-deep .wg-mk.ok, body.theme-chalk .wg-mk.ok { color: var(--ok); }
-body.theme-deep .wg-mk.no, body.theme-chalk .wg-mk.no, body.theme-deep .wk-timer.low, body.theme-chalk .wk-timer.low { color: #FF9A9A; }
+body.theme-deep .wk-timer.low, body.theme-chalk .wk-timer.low { color: #FF9A9A; }
+
+:is(body.theme-deep, body.theme-chalk) :is(.wg, .fig-3d-start) {
+  --sky0: #EAF4F8; --sky1: #BFDDEA; --sky2: #8FBFD9; --sky3: #5E93C2; --sea0: #2E4E7E; --sea1: #1B2D4F; --sea2: #0F1A30;
+  --whale-lt: #7D9BD6; --belly: #F3EEE6; --peach: #F9C9A8; --review: #F2C14E;
+  --bg: var(--sky0); --card: var(--belly); --ink: var(--sea1); --ink-soft: var(--sea0); --line: var(--sky1); --shadow: var(--sky2); --accent-ink: #0F1A30; --focus: var(--sky3);
+  color: #1B2D4F; color-scheme: light;
+}
+
+:is(body.theme-deep, body.theme-chalk) :is(.tag.ok, .tag.late, .tag.miss, .tag.tag-now, .tag.fruit:not(.golden), .tag.hl, .island.st-reef .tag.hl, .unit-id, .pl-item.cls:not(.study), .pl-item.cls:not(.study) .pl-time,
+  .tt-block:not(.study), .tt-view tbody th.now, .pl-hday.on, .rd-item.done .rd-s, .dive-opt.is-correct, .dive-opt.is-wrong, .adm-tabs button[aria-selected=true], .adm-filters button[aria-pressed=true],
+  .st-active, .st-awake, .st-suspended, .st-hibernating, .st-flag, .adm-unit .st.open) { color: #0F1A30; }
+:is(body.theme-deep, body.theme-chalk) .kill-zone h3 { color: #FF9A9A; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -152,6 +162,7 @@ input[type=text], input[type=password], select {
   color: var(--sea1); background: var(--sky0); border: 3px solid var(--sea0); border-radius: 10px;
 }
 input:focus, select:focus { border-color: var(--sky3); outline: none; background: var(--belly); }
+input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 label.check { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
 label.check input { width: 22px; height: 22px; accent-color: var(--coral); margin: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -190,11 +201,10 @@ label.check input { width: 22px; height: 22px; accent-color: var(--coral); margi
 .tag { display: inline-block; font: 700 0.8rem var(--font-body); padding: 1px 8px; border-radius: 6px; background: var(--sky1); color: var(--sea1); }
 
 
-.modal { position: fixed; inset: 0; background: rgba(15, 26, 48, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-.modal .card { max-width: 420px; }
+.modal { position: fixed; inset: 0; background: rgba(15, 26, 48, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+.modal .card { max-width: 420px; margin: auto; } 
 
 
-#unit-done { overflow-y: auto; }
 #unit-done .card { width: 100%; max-width: 372px; margin: auto; text-align: center; animation: udIn 320ms ease-out; }
 @keyframes udIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .ud-scene { position: relative; width: 312px; max-width: 100%; margin: 0 auto 12px; }
@@ -216,6 +226,7 @@ label.check input { width: 22px; height: 22px; accent-color: var(--coral); margi
 
 #toast {
   position: fixed; left: 50%; bottom: calc(20px + var(--tab-h, 0px)); transform: translateX(-50%); z-index: 80;
+  pointer-events: none;   
   background: var(--sea1); color: var(--belly); border-radius: 10px; padding: 0;
   font: 700 1rem var(--font-body); max-width: 90vw; box-shadow: 0 4px 0 var(--sea2);
 }
@@ -359,6 +370,7 @@ body.study-mode #speech { display: none; }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-selected=true] { background: var(--coral); color: var(--sea2); }
 .seg button[disabled] { opacity: 0.55; cursor: not-allowed; }
+@media (max-width: 350px) { .seg button { padding: 6px 8px; font-size: 0.86rem; } }
 .timer-face { font-size: 3.8rem; line-height: 1.1; text-align: center; color: var(--sea2); margin: 4px 0; letter-spacing: 0.02em; }
 .timer-phase { text-align: center; font-weight: 700; color: var(--sea0); margin-bottom: 8px; }
 .timer-phase.focus { color: var(--sea1); }
@@ -441,6 +453,10 @@ textarea:focus { border-color: var(--sky3); outline: none; background: var(--bel
 .pl-sec { min-width: 0; }
 .pl-sec h2 { font-size: 1.15rem; }
 .pl-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--sky0); border: 2px solid var(--sky1); border-radius: 10px; padding: 8px 10px; }
+@media (min-width: 360px) { .pl-item.plan { flex-wrap: nowrap; } .pl-item.plan .pl-text { flex: 1 1 0; } }
+.pl-item.plan .tag, .pl-item.plan .btn { flex: none; }
+.pl-where { display: block; font-weight: 400; margin: 0; }
+.pl-plan-h { margin: 4px 0 8px; }
 .pl-item.free { border-style: dashed; background: transparent; color: var(--sea0); }
 .pl-item.ev { border-left: 6px solid var(--coral); }
 .pl-item.tap { cursor: pointer; }
@@ -482,7 +498,7 @@ textarea:focus { border-color: var(--sky3); outline: none; background: var(--bel
 .pl-habit { background: var(--sky0); border: 2px solid var(--sky1); border-radius: 12px; padding: 10px 12px; }
 .pl-habit .small-help { margin: 2px 0 8px; }
 .pl-hhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.pl-hhead strong { font-size: 1.05rem; }
+.pl-hhead strong { font-size: 1.05rem; min-width: 0; overflow-wrap: anywhere; }
 .pl-hdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .pl-hday { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 3px solid var(--sea1); border-radius: 10px; background: var(--belly); color: var(--sea1); cursor: pointer; font: 800 0.9rem var(--font-body); }
 .pl-hday.on { background: var(--ok); }
@@ -518,7 +534,7 @@ textarea:focus { border-color: var(--sky3); outline: none; background: var(--bel
 .tt-bsub.squeeze { overflow-wrap: anywhere; }
 .tt-broom { font-size: 0.64rem; font-weight: 700; opacity: 0.85; line-height: 1.1; overflow-wrap: anywhere; }
 .tt-block.study { background: repeating-linear-gradient(135deg, var(--belly) 0 6px, var(--sky0) 6px 12px); border: 2px dashed var(--sky3); color: var(--sea0); }
-.tt-add { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 58px; font-size: 1.3rem; font-weight: 800; color: var(--sky2); }
+.tt-add { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 58px; font-size: 1.3rem; font-weight: 800; color: var(--sea0); }
 .tt-view.editing td, .tt-view.editing tbody th.tap { cursor: pointer; }
 .tt-view.editing td:hover, .tt-view.editing td:focus-visible, .tt-view.editing th.tap:hover, .tt-view.editing th.tap:focus-visible { outline: 3px solid var(--sky3); outline-offset: -1px; }
 .tt-view.editing tbody th.tap { background: var(--belly); box-shadow: inset 0 0 0 2px var(--sky1); }
@@ -672,6 +688,13 @@ body.phone-frame .lv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .keyterms ul.defs li { margin-bottom: 0.2rem; }
 .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li { background: var(--belly); border: 2px solid var(--sea1); border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 0.9rem; margin: 0; }
+
+.term { cursor: pointer; }
+strong.term { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.term:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+.term-side + .term-side { border-top: 2px dashed var(--sky1); margin-top: 10px; padding-top: 10px; }
+.term-side b { font-size: 1.1rem; }
+.term-side p { margin: 2px 0 0; }
 .fig { margin: 0 0 1rem; }
 .fig-svg { background: #fff; border: 2px solid var(--sky1); border-radius: 10px; padding: 6px; }
 .fig-svg svg { display: block; width: 100%; height: auto; max-height: 70vh; }
@@ -775,6 +798,23 @@ body.reduce-motion .fc-face { transition: none; }
 .anim-steps { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .anim-step { min-width: 2.4em; }
 .anim-step[aria-pressed="true"] { background: var(--sea1); color: var(--belly); }
+.anim-paper { cursor: zoom-in; }
+
+.anim-full { position: fixed; inset: 0; z-index: 1000; background: var(--belly); color: var(--ink); overflow: hidden; }
+.anim-stage { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 8px; overflow: auto; }
+.anim-stage.lie { left: 100%; transform-origin: 0 0; transform: rotate(90deg); }
+.anim-stage .anim-top { display: flex; gap: 8px; justify-content: flex-end; width: 100%; }
+.anim-stage .anim-paper { cursor: default; padding: 0; flex: 0 1 auto; min-height: 160px; max-width: 100%; overflow: auto; }
+.anim-stage .anim-paper svg { max-height: none; }
+.anim-stage .anim-cap { min-height: 0; max-width: 760px; font-size: 1.05rem; }
+.anim-stage .anim-open { display: none; }
+.anim-stage .anim-top, .anim-stage .anim-cap, .anim-stage .anim-bar { flex-shrink: 0; }
+.anim-stage.wide { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; overflow: hidden; }
+.anim-stage.wide .anim-paper { min-height: 0; grid-column: 1; grid-row: 1 / 4; align-self: center; }
+.anim-stage.wide .anim-top { grid-column: 2; grid-row: 1; flex-wrap: wrap; }
+.anim-stage.wide .anim-cap { grid-column: 2; grid-row: 2; margin: 0; align-self: stretch; overflow: auto; text-align: left; font-size: 1rem; line-height: 1.35; }
+.anim-stage.wide .anim-bar { grid-column: 2; grid-row: 3; justify-content: flex-start; }
+.anim-stage.wide .btn.small { min-height: 40px; padding: 4px 9px; }
 .wg { background: #fff; border: 2px solid var(--sky1); border-radius: 12px; padding: 10px 12px; }
 .wg-h { font-weight: 800; color: var(--sea1); margin: 0 0 6px; }
 .wg-h2 { font-weight: 800; color: var(--sea0); margin: 10px 0 4px; font-size: 0.95rem; }
@@ -801,7 +841,7 @@ body.reduce-motion .fc-face { transition: none; }
 .wg-amp { color: var(--sea0); }
 .wg-fb { margin: 4px 0 0; }
 .wg-fb:empty { display: none; }
-.btn.wg-right { background: var(--ok); color: #fff; }
+.btn.wg-right { background: var(--ok); color: #0F1A30; }
 .btn.wg-wrong { background: var(--miss); color: #fff; }
 .wg-score { font-weight: 800; margin: 8px 0 4px; }
 .wg-group { border: 2px dashed var(--sky2); border-radius: 10px; padding: 8px; margin: 6px 0; }
@@ -838,7 +878,7 @@ body.reduce-motion .fc-face { transition: none; }
 .wg-stage > svg { display: block; width: 100%; height: auto; }
 .wg-spot { position: absolute; transform: translate(-50%, -50%); min-width: 30px; min-height: 30px; padding: 2px 8px; border-radius: 999px;
   border: 2px solid var(--sea1); background: var(--review); font: 800 0.85rem var(--font-body); color: var(--sea2); cursor: pointer; white-space: nowrap; }
-.wg-spot.wg-right { background: var(--ok); color: #fff; border-color: var(--ok); cursor: default; }
+.wg-spot.wg-right { background: var(--ok); color: #0F1A30; border-color: var(--ok); cursor: default; }
 .wg-tray { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
 .wg-chip[aria-pressed="true"] { background: var(--sea1); color: var(--belly); }
 .wg-chip.wg-used { opacity: 0.45; }
@@ -874,8 +914,8 @@ body.reduce-motion .fc-face { transition: none; }
 .bd-name { font-weight: 800; }
 .bd-name.teacher { color: var(--coral); }
 .bd-post h3 { margin: 0; font-size: 1.1rem; }
-.bd-title { font: 700 1.1rem var(--font-head); text-align: left; color: var(--ink); }
-.bd-h { font-size: 1.35rem; margin: 0; }
+.bd-title { font: 700 1.1rem var(--font-head); text-align: left; color: var(--ink); overflow-wrap: anywhere; }
+.bd-h { font-size: 1.35rem; margin: 0; overflow-wrap: anywhere; }
 .bd-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 .bd-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .bd-react { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
@@ -905,8 +945,8 @@ body.reduce-motion .fc-face { transition: none; }
 .mk-hist { padding-left: 1.2rem; margin: 4px 0; }
 .mk-hist li { margin: 4px 0; }
 
-.tag.miss { background: var(--miss); color: #fff; }
-.wk-item { display: grid; gap: 2px; width: 100%; text-align: left; background: #fff; border: 2px solid var(--sky1); border-radius: 12px; padding: 10px 12px; margin: 8px 0 0; font: inherit; color: inherit; cursor: pointer; }
+.tag.miss { background: var(--miss); color: #0F1A30; }
+.wk-item { display: grid; gap: 2px; width: 100%; text-align: left; background: var(--belly); border: 2px solid var(--sky1); border-radius: 12px; padding: 10px 12px; margin: 8px 0 0; font: inherit; color: inherit; cursor: pointer; }
 .wk-item:hover, .wk-item:focus-visible { border-color: var(--sea1); }
 .wk-t { font-weight: 800; font-size: 1.05rem; color: var(--sea2); }
 .wk-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
@@ -929,6 +969,13 @@ body.reduce-motion .fc-face { transition: none; }
 .photo-full img { max-width: 100%; max-height: 82vh; object-fit: contain; touch-action: pinch-zoom; }
 .photo-full .fig-credit { color: #e8eef6; text-align: center; max-width: 640px; }
 .photo-full .photo-close { align-self: flex-end; }
+
+.draw-full { width: 100%; max-height: 86vh; max-height: 86dvh; overflow: auto; background: #fff; border-radius: 10px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.draw-full svg { display: block; width: max(100%, 760px); height: auto; }
+.fig-svg.zoom { cursor: zoom-in; position: relative; }
+.fig-big { position: absolute; right: 6px; bottom: 6px; width: 40px; height: 40px; padding: 0; border: 2px solid #2E4E7E; border-radius: 10px; background: rgba(255, 255, 255, 0.9); color: #1B2D4F; font-size: 1.1rem; line-height: 1; cursor: zoom-in; }
+.fig-svg.zoom { padding-bottom: 48px; }
+@media (min-width: 900px) { .fig-svg.zoom { padding-bottom: 6px; } .fig-big { opacity: 0; } .fig-svg.zoom:hover .fig-big, .fig-big:focus-visible { opacity: 1; } }
 
 
 #lang-btn {
@@ -994,9 +1041,18 @@ html.has-tabs #admin-host { bottom: var(--tab-h); }
 @media (max-width: 400px) { #tabbar { padding-left: 2px; padding-right: 2px; gap: 0; } #tabbar .tab { font-size: 11px; } }
 @media (max-width: 480px) { #tabbar[data-tabs*=console] .tab { font-size: 11px; } } 
 @media (max-width: 350px) { #tabbar .tab, #tabbar[data-tabs*=console] .tab { font-size: 10px; letter-spacing: -0.02em; } }
+html.has-tabs .map-home { display: none; } 
 html.typing #tabbar { display: none; } 
 body.phone-frame #tabbar { max-width: 390px; margin: 0 auto; }
 @media print { #tabbar { display: none; } }
+
+  
+  .dm-over { position: fixed; inset: 0; z-index: 950; overflow: auto; background: var(--bg, #EAF4F8); padding: 8px 12px 60px; overscroll-behavior: contain; }
+  .dm-partrow { justify-content: center; margin: 8px 0; }
+  .dm-partcard { max-width: 860px; margin: 0 auto; }
+  .try-h { margin: 14px 0 6px; font-size: 1rem; }
+  .dm-over-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; max-width: 860px; margin: 0 auto; }
+  .dm-lock, .dm-lock body { overflow: hidden; }
 </style>
 
 </head>
@@ -1085,6 +1141,18 @@ body.phone-frame #tabbar { max-width: 390px; margin: 0 auto; }
         <p id="greet-sub"></p>
         <div id="badges" class="badges"></div>
       </div>
+      <div id="next-card" class="card dive-card next-card" hidden>
+        <div>
+          <h2 id="next-h">Continue</h2>
+          <p id="next-text"></p>
+          <p id="next-sub" class="small-help" hidden></p>
+          <p id="next-plan" class="small-help" hidden></p>
+        </div>
+        <div class="row" style="margin:0">
+          <button id="btn-next" class="btn primary" type="button">Continue</button>
+          <button id="btn-missed" class="btn" type="button" hidden>My mistakes</button>
+        </div>
+      </div>
       <div class="card island-card">
         <div id="island-wrap">
           <canvas id="island" class="pix-canvas" width="128" height="128" role="img" aria-label="Dream Island. Tap your character to say hi, or press and hold to pet it."></canvas>
@@ -1166,6 +1234,8 @@ body.phone-frame #tabbar { max-width: 390px; margin: 0 auto; }
         </div>
       </div>
 
+      <div id="tpages-card" hidden></div>
+
       <div id="planner-card" class="card fu" hidden>
         <div class="pc-head">
           <h2>Today</h2>
@@ -1239,6 +1309,7 @@ body.phone-frame #tabbar { max-width: 390px; margin: 0 auto; }
           <span id="shop-sel-name" class="sel-name">Tap an item to try it on</span>
           <button id="shop-action" class="btn primary" type="button" hidden></button>
         </div>
+        <label id="shop-who-wrap" hidden>Try it on <select id="shop-who"></select></label>
       </div>
       <div class="shop-filters" role="group" aria-label="Filter items">
         <button class="btn small" type="button" data-slot="all" aria-pressed="true">All</button>
@@ -1275,6 +1346,7 @@ body.phone-frame #tabbar { max-width: 390px; margin: 0 auto; }
       <div class="card">
         <h1>Message my teacher</h1>
         <p id="mail-help" class="small-help"></p>
+        <p id="mail-inbox" hidden><button id="btn-mail-inbox" class="btn small" type="button">Open messages from students</button></p>
         <label>Subject<input type="text" id="mail-subject" maxlength="80" autocomplete="off"></label>
         <label>Message<textarea id="mail-body" maxlength="2000" rows="7"></textarea></label>
         <p class="small-help"><span id="mail-count" class="num">0</span> / 2000 characters</p>
@@ -1453,22 +1525,18 @@ window.WD_KO = {"January":"1월",
 "Please try again.":"다시 시도해 주세요.",
 "Try again":"다시 시도",
 "Almost there, {0}!":"{0} 님, 거의 다 됐어요!",
-"Almost there, Teacher!":"선생님, 거의 다 됐어요!",
 "Almost there!":"거의 다 됐어요!",
 "The whale is napping until your teacher approves your account. This page checks again every minute.":"선생님이 계정을 승인할 때까지 고래는 낮잠을 자고 있어요. 이 페이지는 1분마다 자동으로 다시 확인해요.",
 "Check now":"지금 확인",
 "Back soon":"곧 돌아올게요",
-"Back soon.":"곧 돌아올게요.",
 "The whale is resting while your teacher tidies the sky-ocean.":"선생님이 하늘바다를 정리하는 동안 고래가 쉬고 있어요.",
 "Check again":"다시 확인",
 "Whale's Dream is closed":"Whale's Dream이 닫혀 있어요",
-"Whale's Dream is closed right now.":"지금은 Whale's Dream이 닫혀 있어요.",
 "Please come back later.":"나중에 다시 와 주세요.",
 "Your account is paused":"계정이 일시 정지되었어요",
 "Please talk to your teacher.":"선생님께 문의해 주세요.",
 "School account needed":"학교 계정이 필요해요",
 "Please sign in with your school Google account to use Whale's Dream.":"Whale's Dream을 사용하려면 학교 Google 계정으로 로그인해 주세요.",
-"Please sign in with your school Google account.":"학교 Google 계정으로 로그인해 주세요.",
 "Please sign in":"로그인해 주세요",
 "Sign in with your school Google account, then reload this page.":"학교 Google 계정으로 로그인한 뒤 이 페이지를 새로고침해 주세요.",
 "Reload":"새로고침",
@@ -1496,10 +1564,8 @@ window.WD_KO = {"January":"1월",
 "Your display name needs at least 2 characters.":"표시 이름은 2자 이상이어야 해요.",
 "Please choose your birthday month.":"태어난 달을 골라 주세요.",
 "Please choose your birthday day.":"태어난 날을 골라 주세요.",
-"Please choose a valid birthday day.":"올바른 생일 날짜를 골라 주세요.",
 "Please choose a character.":"캐릭터를 골라 주세요.",
 "Please choose your class.":"반을 골라 주세요.",
-"You have already signed up.":"이미 가입했어요.",
 "Sending…":"보내는 중…",
 "Boy":"남자아이",
 "Girl":"여자아이",
@@ -1521,13 +1587,9 @@ window.WD_KO = {"January":"1월",
 "Good evening":"좋은 저녁이에요",
 "Sweet dreams":"좋은 꿈 꿔요",
 "Good morning, {0}!":"{0} 님, 좋은 아침이에요!",
-"Good morning, Teacher!":"선생님, 좋은 아침이에요!",
 "Good afternoon, {0}!":"{0} 님, 안녕하세요!",
-"Good afternoon, Teacher!":"선생님, 안녕하세요!",
 "Good evening, {0}!":"{0} 님, 좋은 저녁이에요!",
-"Good evening, Teacher!":"선생님, 좋은 저녁이에요!",
 "Sweet dreams, {0}!":"{0} 님, 좋은 꿈 꿔요!",
-"Sweet dreams, Teacher!":"선생님, 좋은 꿈 꿔요!",
 "Settings":"설정",
 "Teacher console":"교사용 콘솔",
 "Dream Island. Tap your character to say hi, or press and hold to pet it.":"꿈의 섬. 캐릭터를 톡 누르면 인사하고, 길게 누르면 쓰다듬을 수 있어요.",
@@ -1578,9 +1640,7 @@ window.WD_KO = {"January":"1월",
 "{0}-day streak! Bonus Pearls for you.":"{0}일 연속! 보너스 진주를 받았어요.",
 "{0}-day streak! Keep it up.":"{0}일 연속! 계속 이어 가요.",
 "Happy belated birthday, {0}!":"{0} 님, 늦었지만 생일 축하해요!",
-"Happy belated birthday, Teacher!":"선생님, 늦었지만 생일 축하해요!",
 "Happy birthday, {0}!":"{0} 님, 생일 축하해요!",
-"Happy birthday, Teacher!":"선생님, 생일 축하해요!",
 "Teacher view · tap the lock to open the console.":"교사 화면 · 자물쇠를 누르면 콘솔이 열려요.",
 "Your {0} egg is dreaming":"{0} 알이 꿈을 꾸고 있어요",
 "Your {0} is exploring":"{0:이/가} 탐험 중이에요",
@@ -1735,63 +1795,7 @@ window.WD_KO = {"January":"1월",
 "The sorting quiz is not available.":"지금은 하우스 퀴즈를 할 수 없어요.",
 "Could not sort you yet.":"아직 하우스를 정하지 못했어요.",
 "Welcome to {0}!":"{0}에 온 것을 환영해요!",
-"Houses are not open yet.":"아직 하우스가 열리지 않았어요.",
-"You already belong to a house.":"이미 하우스가 있어요.",
-"The sorting quiz has no questions yet.":"아직 하우스 퀴즈 문제가 없어요.",
-"Answer every question before the tide decides.":"파도가 정하기 전에 모든 질문에 답해 주세요.",
-"Atlantis":"아틀란티스",
-"Lemuria":"레무리아",
-"Coralis":"코랄리스",
 "Nautilus":"노틸러스",
-"Lead the way, lift the crew.":"앞장서서 모두를 이끌어요.",
-"Calm minds find hidden treasure.":"차분한 마음이 숨은 보물을 찾아요.",
-"Grow bold, grow bright, grow together.":"대담하게, 빛나게, 함께 자라요.",
-"Every chamber built with care.":"방 하나하나를 정성껏 지어요.",
-"A big test is two weeks away. What do you do first?":"중요한 시험이 2주 남았어요. 가장 먼저 무엇을 하나요?",
-"Make a revision timetable and colour-code it.":"복습 계획표를 만들고 색깔로 구분한다.",
-"Start with whichever topic sounds most interesting right now.":"지금 가장 재미있어 보이는 주제부터 시작한다.",
-"Get a few friends together and set up a study group.":"친구들을 모아 스터디 그룹을 만든다.",
-"Work out how the topics connect, then decide.":"주제들이 어떻게 연결되는지 파악한 다음 정한다.",
-"In a group project you are usually the one who…":"모둠 과제에서 나는 주로…",
-"Keeps track of deadlines and checks every detail.":"마감일을 챙기고 세부 사항을 꼼꼼히 확인한다.",
-"Comes up with the surprising new ideas.":"깜짝 놀랄 새 아이디어를 낸다.",
-"Takes charge and keeps everyone motivated.":"앞에서 이끌며 모두에게 힘을 준다.",
-"Quietly solves the tricky problem nobody else wants.":"아무도 맡고 싶어 하지 않는 까다로운 문제를 조용히 해결한다.",
-"Your favourite kind of free afternoon is…":"가장 좋아하는 한가한 오후는…",
-"Tidying my space and finishing small jobs.":"내 공간을 정리하고 작은 일들을 끝내기.",
-"Trying something I have never done before.":"한 번도 해 보지 않은 일 해 보기.",
-"Being out and about with lots of people.":"여러 사람과 밖에서 어울리기.",
-"Reading, puzzles or daydreaming somewhere quiet.":"조용한 곳에서 책 읽기, 퍼즐, 공상하기.",
-"When something goes wrong, you…":"일이 잘못되었을 때 나는…",
-"Find out exactly what went wrong so it never happens again.":"다시는 그런 일이 없도록 무엇이 잘못되었는지 정확히 찾는다.",
-"Shake it off and try a completely different way.":"훌훌 털고 완전히 다른 방법을 시도한다.",
-"Rally everyone and push through together.":"모두를 모아 함께 이겨 낸다.",
-"Step back and look at it calmly from every side.":"한 걸음 물러나 여러 면에서 차분히 살펴본다.",
-"Which compliment would make you happiest?":"어떤 칭찬을 들으면 가장 기쁜가요?",
-"\"You are so reliable.\"":"\"너는 정말 믿음직해.\"",
-"\"You are so original.\"":"\"너는 정말 독창적이야.\"",
-"\"You are a natural leader.\"":"\"너는 타고난 리더야.\"",
-"\"You always see things nobody else notices.\"":"\"너는 남들이 못 보는 것을 늘 알아차려.\"",
-"How do your notes usually look?":"내 노트는 보통 어떤 모습인가요?",
-"Neat headings and bullet points, the same format every time.":"깔끔한 제목과 글머리표, 늘 같은 형식.",
-"Doodles, arrows and colours everywhere.":"낙서, 화살표, 색깔이 가득하다.",
-"Short key points I could explain to anyone.":"누구에게나 설명할 수 있는 짧은 핵심 정리.",
-"Mind maps that show how the ideas link up.":"개념들의 연결을 보여 주는 마인드맵.",
-"Pick a sea creature to be for a day:":"하루 동안 되어 보고 싶은 바다 생물은?",
-"A careful hermit crab choosing the perfect shell.":"꼭 맞는 껍데기를 고르는 신중한 소라게.",
-"A playful dolphin exploring new waters.":"새로운 바다를 탐험하는 장난기 많은 돌고래.",
-"A strong orca leading the pod.":"무리를 이끄는 강한 범고래.",
-"A clever octopus solving puzzles in the deep.":"깊은 바다에서 퍼즐을 푸는 영리한 문어.",
-"Before a big decision you…":"큰 결정을 내리기 전에 나는…",
-"Write a list of pros and cons.":"장단점 목록을 쓴다.",
-"Go with your gut feeling.":"직감을 따른다.",
-"Decide quickly and commit fully.":"빨리 정하고 끝까지 밀고 나간다.",
-"Sleep on it and weigh up both sides.":"하룻밤 생각하며 양쪽을 따져 본다.",
-"What helps you study best?":"공부할 때 가장 도움이 되는 것은?",
-"A clear plan and a tidy desk.":"분명한 계획과 깔끔한 책상.",
-"Music, moving around and changing places.":"음악, 움직이기, 장소 바꾸기.",
-"A bit of friendly competition.":"약간의 선의의 경쟁.",
-"Quiet time to think deeply.":"깊이 생각할 수 있는 조용한 시간.",
 "Planner":"플래너",
 "Open planner":"플래너 열기",
 "Planner view":"플래너 보기",
@@ -1827,9 +1831,7 @@ window.WD_KO = {"January":"1월",
 "+{0} more in your planner":"플래너에 {0}개 더 있어요",
 "Your timetable has unsaved changes. Press \"Save timetable\" to keep them.":"저장하지 않은 시간표 변경 사항이 있어요. \"시간표 저장\"을 눌러 저장하세요.",
 "Your timetable changes were not saved.":"시간표 변경 사항이 저장되지 않았어요.",
-"Teacher view: open your demo student (Teacher Console > Preview) to try the planner.":"교사 화면: 플래너를 써 보려면 데모 학생을 여세요(교사용 콘솔 > 미리 보기).",
 "Teacher view: open your demo student (Teacher Console > Preview) to try this.":"교사 화면: 이 기능을 써 보려면 데모 학생을 여세요(교사용 콘솔 > 미리 보기).",
-"Teacher view: open your demo student to try this.":"교사 화면: 이 기능을 써 보려면 데모 학생을 여세요.",
 "Read-only preview: titles are private and nothing can be changed.":"읽기 전용 미리보기: 제목은 비공개이고 아무것도 바꿀 수 없어요.",
 "Alumni accounts are read-only.":"졸업생 계정은 읽기 전용이에요.",
 "Add a task for today…":"오늘 할 일 추가…",
@@ -1850,7 +1852,6 @@ window.WD_KO = {"January":"1월",
 "Next ›":"다음 ›",
 "Week of {0} (this week)":"{0} 주간(이번 주)",
 "Week of {0}":"{0} 주간",
-"Your teacher has not set the semester dates yet, so your timetable shows on every school week.":"선생님이 아직 학기 날짜를 정하지 않아서 시간표가 모든 수업 주에 표시돼요.",
 "Weekend":"주말",
 "Nothing planned":"계획 없음",
 "+ Event":"+ 일정",
@@ -1902,7 +1903,6 @@ window.WD_KO = {"January":"1월",
 "Your week at a glance. Today’s column is highlighted.":"한눈에 보는 한 주. 오늘 열이 강조되어 있어요.",
 "Edit timetable":"시간표 수정",
 "My timetable":"나의 시간표",
-"No classes yet. Tap \"Edit timetable\" or read a photo of your printed timetable.":"아직 수업이 없어요. \"시간표 수정\"을 누르거나 인쇄된 시간표 사진을 읽어 오세요.",
 "+ Period":"+ 교시",
 "− Last period":"− 마지막 교시",
 "Saturday":"토요일",
@@ -2014,11 +2014,6 @@ window.WD_KO = {"January":"1월",
 "Period {0} ends before it starts.":"{0}교시가 시작하기 전에 끝나요.",
 "Add at least one period.":"교시를 하나 이상 추가해 주세요.",
 "Subject":"제목",
-"Please choose a photo (JPEG or PNG).":"사진(JPEG 또는 PNG)을 골라 주세요.",
-"That photo is too large. Try a smaller one.":"사진이 너무 커요. 더 작은 사진을 써 보세요.",
-"Photo reading is not switched on yet. Please type your timetable in the grid.":"사진 읽기 기능이 아직 켜져 있지 않아요. 표에 시간표를 직접 입력해 주세요.",
-"You can read {0} photos a day. Please type the rest in the grid.":"하루에 사진 {0}장까지 읽을 수 있어요. 나머지는 표에 직접 입력해 주세요.",
-"Couldn't read that photo. Try a clearer, straight-on photo, or type it in the grid.":"사진을 읽지 못했어요. 정면에서 선명하게 찍은 사진을 쓰거나 표에 직접 입력해 주세요.",
 "Message my teacher":"선생님께 메시지 보내기",
 "Ask a question or tell your teacher something. They reply by email.":"선생님께 질문하거나 하고 싶은 말을 전하세요. 답장은 이메일로 와요.",
 "Write":"쓰기",
@@ -2028,27 +2023,18 @@ window.WD_KO = {"January":"1월",
 "Sent":"보낸 메시지",
 "Read-only preview: messages are private.":"읽기 전용 미리보기: 메시지는 비공개예요.",
 "Messages to the teacher are switched off right now.":"지금은 선생님께 메시지를 보낼 수 없어요.",
-"You can send {0} more message today. Your teacher replies by email. Be kind and clear.":"오늘 메시지를 {0}개 더 보낼 수 있어요. 선생님은 이메일로 답장해요. 예의 바르고 분명하게 써 주세요.",
-"You can send {0} more messages today. Your teacher replies by email. Be kind and clear.":"오늘 메시지를 {0}개 더 보낼 수 있어요. 선생님은 이메일로 답장해요. 예의 바르고 분명하게 써 주세요.",
 "You have sent {0} messages today. You can write again tomorrow.":"오늘 메시지를 {0}개 보냈어요. 내일 다시 쓸 수 있어요.",
-"You have sent {0} messages today. Please try again tomorrow.":"오늘 메시지를 {0}개 보냈어요. 내일 다시 시도해 주세요.",
-"The school's email limit is used up for today. Please try again tomorrow.":"오늘 학교 이메일 전송 한도를 모두 썼어요. 내일 다시 시도해 주세요.",
 "No messages yet.":"아직 메시지가 없어요.",
 "Seen by teacher":"선생님이 읽음",
 "Please add a subject.":"제목을 입력해 주세요.",
 "Please write a message.":"메시지를 입력해 주세요.",
 "Sent! Your teacher will reply by email.":"보냈어요! 선생님이 이메일로 답장할 거예요.",
 "Could not send.":"보내지 못했어요.",
-"A message can be at most {0} characters.":"메시지는 최대 {0}자까지 쓸 수 있어요.",
-"Your subject":"제목",
-"Your message":"메시지",
-"Message not found.":"메시지를 찾을 수 없어요.",
 "{0} has a word Whale's Dream can't use. Please try something else.":"{0}: Whale's Dream에서 쓸 수 없는 말이 들어 있어요. 다르게 써 주세요.",
 "That name":"이름",
 "Your display name":"표시 이름",
 "Demo student: changes are saved to the demo only.":"데모 학생: 변경 사항은 데모에만 저장돼요.",
 "Viewing as {0}, read-only.":"{0} 님의 화면을 보는 중(읽기 전용).",
-"Viewing as Teacher, read-only.":"선생님의 화면을 보는 중(읽기 전용).",
 "Phone frame":"휴대폰 틀",
 "Exit":"나가기",
 "Reduce motion":"움직임 줄이기",
@@ -2065,32 +2051,9 @@ window.WD_KO = {"January":"1월",
 "Wellbeing (water, stretching, rest)":"건강과 마음(물 마시기, 스트레칭, 휴식)",
 "Settings saved.":"설정을 저장했어요.",
 "Settings applied on this device.":"이 기기에 설정을 적용했어요.",
-"Checking…":"확인 중…",
-"Teacher PIN":"교사용 PIN",
-"PIN":"PIN",
-"Repeat the PIN":"PIN 다시 입력",
-"Create your teacher PIN":"교사용 PIN 만들기",
-"Enter your PIN to open the teacher console.":"교사용 콘솔을 열려면 PIN을 입력하세요.",
-"Choose a PIN of at least {0} digits and enter it twice. Only a salted hash is stored.":"{0}자리 이상의 PIN을 정해 두 번 입력하세요. PIN은 암호화된 값으로만 저장돼요.",
-"Unlock":"잠금 해제",
-"Create PIN":"PIN 만들기",
-"Admin access is locked. Try again in {0} min.":"관리자 접근이 잠겼어요. {0}분 뒤에 다시 시도하세요.",
-"Not available.":"사용할 수 없어요.",
-"The PIN is 6 to 12 digits.":"PIN은 6~12자리 숫자예요.",
-"The two PINs do not match.":"두 PIN이 서로 달라요.",
-"Could not unlock.":"잠금을 해제하지 못했어요.",
-"Could not open the console.":"콘솔을 열지 못했어요.",
-"Your admin session ended. Enter your PIN again.":"관리자 세션이 끝났어요. PIN을 다시 입력하세요.",
-"Your account is not active.":"계정이 활성화되어 있지 않아요.",
 "Your account is read-only.":"읽기 전용 계정이에요.",
-"Not allowed.":"허용되지 않아요.",
-"Unknown action.":"알 수 없는 요청이에요.",
 "Account not found.":"계정을 찾을 수 없어요.",
-"Whale's Dream is read-only right now. Nothing was saved.":"지금 Whale's Dream은 읽기 전용이에요. 아무것도 저장되지 않았어요.",
-"Read-only preview: nothing was saved.":"읽기 전용 미리보기: 아무것도 저장되지 않았어요.",
-"Read-only preview.":"읽기 전용 미리보기.",
 "The whale is busy. Please try again in a moment.":"고래가 바빠요. 잠시 뒤에 다시 시도해 주세요.",
-"Exit the preview first.":"먼저 미리보기에서 나가 주세요.",
 "Learn":"배우기",
 "Sail the biology map: read each island, check your understanding and grow fruit on your tree.":"생물 지도를 항해하세요. 섬마다 자료를 읽고, 이해했는지 확인하고, 나무에 열매를 키워요.",
 "Open the map":"지도 열기",
@@ -2231,7 +2194,6 @@ window.WD_KO = {"January":"1월",
 "Review {0} due cards":"복습할 카드 {0}장 보기",
 "My notes":"나의 노트",
 "Teacher view: every island is open here. Nothing you answer is saved.":"교사 화면: 모든 섬이 열려 있어요. 답은 저장되지 않아요.",
-"Sail to an open island to read, check your understanding and grow fruit on your tree.":"열린 섬으로 가서 자료를 읽고, 이해했는지 확인하고, 나무에 열매를 키워요.",
 "Content level":"내용 수준",
 "SL core":"SL 핵심",
 "HL full":"HL 전체",
@@ -2304,7 +2266,6 @@ window.WD_KO = {"January":"1월",
 "Purple":"보라",
 "Today {0}":"오늘 {0}",
 "My notes · {0}":"나의 노트 · {0}",
-"Notes belong to students. Open your demo student (Teacher Console > Preview) to try them.":"노트는 학생용이에요. 써 보려면 데모 학생을 여세요(교사용 콘솔 > 미리 보기).",
 "Notes belong to students. Open your demo student to try them.":"노트는 학생용이에요. 써 보려면 데모 학생을 여세요.",
 "These notes are private. Titles show as \"Private\" in View as student.":"이 노트는 비공개예요. 학생 화면 보기에서는 제목이 \"비공개\"로 보여요.",
 "Only you can see your notes. Your teacher and classmates cannot.":"노트는 본인만 볼 수 있어요. 선생님과 친구들은 볼 수 없어요.",
@@ -2351,7 +2312,6 @@ window.WD_KO = {"January":"1월",
 "A title can be at most {0} characters.":"제목은 최대 {0}자까지예요.",
 "The note is empty.":"노트가 비어 있어요.",
 "You have {0} notes. Delete some old ones first.":"노트가 {0}개 있어요. 먼저 오래된 노트를 삭제해 주세요.",
-"{0} of {1} answered. Easier questions come first. Teacher view: nothing is saved.":"{1}문제 중 {0}문제를 풀었어요. 쉬운 문제부터 나와요. 교사 화면: 저장되지 않아요.",
 "{0} of {1} answered. Easier questions come first.":"{1}문제 중 {0}문제를 풀었어요. 쉬운 문제부터 나와요.",
 "Show 10 more":"10개 더 보기",
 "Checkpoint {0} of {1}":"확인 문제 {0}/{1}",
@@ -2406,13 +2366,10 @@ window.WD_KO = {"January":"1월",
 "Pick one of the options.":"선택지 중 하나를 고르세요.",
 "Type a number.":"숫자를 입력하세요.",
 "Answers can be at most {0} characters.":"답은 최대 {0}자까지 쓸 수 있어요.",
-"Only written answers are self-marked.":"서술형 답만 스스로 채점해요.",
-"Write and check your answer again first.":"먼저 답을 다시 쓰고 확인하세요.",
 "That island does not exist.":"없는 섬이에요.",
 "This island is for HL students.":"HL 학생을 위한 섬이에요.",
 "This island is still in the fog. Your teacher will open it soon.":"이 섬은 아직 안개 속에 있어요. 선생님이 곧 열어 줄 거예요.",
 "That photo is not available.":"이 사진은 볼 수 없어요.",
-"That 3D model is not available.":"이 3D 모형은 볼 수 없어요.",
 "This photo is for HL students.":"HL 학생을 위한 사진이에요.",
 "This 3D model is for HL students.":"HL 학생을 위한 3D 모형이에요.",
 "Only HL students can switch between SL core and HL full.":"HL 학생만 SL 핵심과 HL 전체를 바꿀 수 있어요.",
@@ -2422,22 +2379,13 @@ window.WD_KO = {"January":"1월",
 "Paper 2 short answer":"Paper 2 단답형",
 "Paper 2 data analysis":"Paper 2 자료 분석",
 "Paper 2 extended response":"Paper 2 서술형",
-"Mixed paper":"혼합 시험지",
-"Paper 2 (short and extended)":"Paper 2(단답형과 서술형)",
 "No answers to save.":"저장할 답이 없어요.",
 "That answer could not be read.":"답을 읽을 수 없어요.",
 "Card not found.":"카드를 찾을 수 없어요.",
-"Identify":"찾아내기(Identify)",
-"Explain":"설명하기(Explain)",
 "Analyse":"분석하기(Analyse)",
-"Deduce":"추론하기(Deduce)",
 "State":"간단히 쓰기(State)",
-"Calculate":"계산하기(Calculate)",
 "Outline":"개요 쓰기(Outline)",
-"Evaluate":"평가하기(Evaluate)",
-"Describe":"묘사·서술하기(Describe)",
 "Distinguish":"구별하기(Distinguish)",
-"Suggest":"제안하기(Suggest)",
 "Discuss":"논의하기(Discuss)",
 "Draw":"그리기(Draw)",
 "Define":"정의하기(Define)",
@@ -2451,7 +2399,6 @@ window.WD_KO = {"January":"1월",
 "Construct":"작성하기(Construct)",
 "List":"나열하기(List)",
 "Classify":"분류하기(Classify)",
-"Estimate":"어림하기(Estimate)",
 "Contrast":"대조하기(Contrast)",
 "Label":"이름 쓰기(Label)",
 "Sequence":"순서대로 배열하기(Sequence)",
@@ -2499,33 +2446,20 @@ window.WD_KO = {"January":"1월",
 "Time is up: handing in your answers.":"시간이 끝나 답을 제출하는 중이에요.",
 "Handed in (late).":"제출함(늦음).",
 "Handed in.":"제출함.",
-"Your teacher is marking the written answers. Marked so far: {0} / {1} (multiple choice and number answers).":"선생님이 서술형 답을 채점하고 있어요. 지금까지 점수: {0} / {1}(객관식과 숫자 답).",
 "Your teacher is marking the written answers.":"선생님이 서술형 답을 채점하고 있어요.",
 "Teacher's comment:":"선생님 의견:",
 "The answers and markscheme open after the due date.":"답과 채점 기준은 마감일이 지나면 공개돼요.",
-"The markscheme opens after the due date.":"채점 기준은 마감일이 지나면 공개돼요.",
 "{0} question to look at again: they are marked in red below.":"다시 볼 문제 {0}개: 아래에 빨간색으로 표시되어 있어요.",
 "{0} questions to look at again: they are marked in red below.":"다시 볼 문제 {0}개: 아래에 빨간색으로 표시되어 있어요.",
 "Check the markscheme under each answer.":"각 답 아래의 채점 기준을 확인하세요.",
 "Mark it yourself: tick the points you made (suggested {0} / {1})":"스스로 채점하기: 답에 쓴 항목에 체크하세요(추천 {0} / {1})",
 "Mark it yourself: tick the points you made":"스스로 채점하기: 답에 쓴 항목에 체크하세요",
-"Waiting for your teacher (suggested {0} / {1})":"선생님 채점 대기 중(추천 {0} / {1})",
 "Markscheme: tick the points you made":"채점 기준: 답에 쓴 항목에 체크하세요",
 "The whale pre-ticked the points it thinks you made. Check each one: your ticks give your mark.":"고래가 답에 쓴 것 같은 항목을 미리 체크했어요. 하나씩 확인하세요. 체크한 항목이 점수가 돼요.",
 "The whale pre-ticked the points it thinks you made. Your ticks help your teacher; your teacher sets the mark.":"고래가 답에 쓴 것 같은 항목을 미리 체크했어요. 체크한 내용은 선생님께 참고가 되고, 점수는 선생님이 정해요.",
 "Save my ticks":"체크 저장",
 "Saved for your teacher.":"선생님이 볼 수 있게 저장했어요.",
-"Homework is for students in a class.":"숙제는 반에 속한 학생을 위한 기능이에요.",
-"Homework is not switched on yet.":"숙제 기능이 아직 켜져 있지 않아요.",
-"Assignment not found.":"과제를 찾을 수 없어요.",
-"This assignment is not open yet.":"아직 열리지 않은 과제예요.",
-"This question is no longer available.":"이제 볼 수 없는 문제예요.",
-"You are not in a group for this task yet. Ask your teacher.":"아직 이 과제의 모둠에 속해 있지 않아요. 선생님께 문의하세요.",
-"Your answers are too long to save. Shorten the longest ones.":"답이 너무 길어 저장할 수 없어요. 가장 긴 답을 줄여 주세요.",
 "This has already been handed in.":"이미 제출했어요.",
-"Someone in your group saved a newer version. Reload to see it.":"모둠원이 새 내용을 저장했어요. 새로고침하면 볼 수 있어요.",
-"Hand in your work first.":"먼저 과제를 제출하세요.",
-"Unit not found.":"단원을 찾을 수 없어요.",
 "Build a mock paper from the units you have open, then do it against the clock. Multiple choice is marked at once; you mark written answers against the markscheme.":"열려 있는 단원으로 모의시험을 만들어 시간을 재며 풀어 보세요. 객관식은 바로 채점되고, 서술형은 채점 기준을 보고 스스로 채점해요.",
 "until your first exam ({0})":"뒤 첫 시험({0})",
 "until {0} ({1})":"뒤 {0}({1})",
@@ -2565,10 +2499,6 @@ window.WD_KO = {"January":"1월",
 "Multiple choice and number answers: {0} / {1}.":"객관식과 숫자 답: {0} / {1}.",
 "Now open each written answer, tick the markscheme points you made, and press \"Finish marking\" at the bottom.":"이제 서술형 답을 하나씩 열어 채점 기준에서 답에 쓴 항목에 체크하고, 맨 아래의 \"채점 끝내기\"를 누르세요.",
 "Your ticks give your mark.":"체크한 항목이 점수가 돼요.",
-"There are no questions of that style in these units yet.":"이 단원에는 아직 그 유형의 문제가 없어요.",
-"This mock paper has expired. Start a new one.":"이 모의시험은 만료되었어요. 새로 시작하세요.",
-"This paper has already been handed in.":"이미 제출한 시험지예요.",
-"Hand in the paper first.":"먼저 시험지를 제출하세요.",
 "This paper is already marked.":"이미 채점한 시험지예요.",
 "Congratulations on finishing DP!":"DP 과정을 마친 것을 축하해요!",
 "New school year! Your {0} grew up: welcome to {1}.":"새 학년이에요! {0:이/가} 자랐어요. {1}에 온 것을 환영해요.",
@@ -2619,26 +2549,9 @@ window.WD_KO = {"January":"1월",
 "Your reply":"내 댓글",
 "Reply":"댓글 달기",
 "Could not reply.":"댓글을 달지 못했어요.",
-"The boards are not open yet.":"아직 게시판이 열리지 않았어요.",
-"Teacher view: open the boards from the Teacher Console (Boards tab).":"교사 화면: 게시판은 교사용 콘솔의 게시판 탭에서 여세요.",
-"Demo students can read the boards but cannot post.":"데모 학생은 게시판을 읽을 수만 있고 글을 쓸 수 없어요.",
-"Demo students can read the boards but cannot react.":"데모 학생은 게시판을 읽을 수만 있고 반응을 남길 수 없어요.",
-"Demo students cannot report posts.":"데모 학생은 글을 신고할 수 없어요.",
-"Your teacher has paused your posting. You can still read and react.":"선생님이 글쓰기를 잠시 멈추었어요. 읽기와 반응 남기기는 할 수 있어요.",
-"That board is not yours.":"내가 볼 수 있는 게시판이 아니에요.",
-"Former student":"이전 학생",
 "Teacher":"선생님",
 "Student":"학생",
-"That post is no longer there.":"이제 없는 글이에요.",
 "{0} is empty.":"{0}: 비어 있어요.",
-"Wait a few seconds before posting again.":"몇 초 기다렸다가 다시 올려 주세요.",
-"That is enough posts for today. Come back tomorrow!":"오늘은 글을 충분히 썼어요. 내일 다시 오세요!",
-"You cannot post right now.":"지금은 글을 쓸 수 없어요.",
-"The title":"제목",
-"Unknown reaction.":"알 수 없는 반응이에요.",
-"You can only delete your own posts.":"내 글만 삭제할 수 있어요.",
-"The reason":"이유",
-"That is your own post: you can delete it instead.":"내가 쓴 글이에요. 신고하는 대신 삭제할 수 있어요.",
 "New Year's Day":"신정",
 "Seollal (Lunar New Year)":"설날",
 "Independence Movement Day":"삼일절",
@@ -2735,10 +2648,6 @@ window.WD_KO = {"January":"1월",
 "In ideal conditions some bacteria can divide about every 20 minutes.":"이상적인 조건에서 어떤 세균은 약 20분마다 분열할 수 있어요.",
 "Tardigrades can survive drying out completely and wake up again when water returns.":"완보동물(물곰)은 몸이 완전히 말라도 살아남았다가 물이 생기면 다시 깨어날 수 있어요.",
 "Water's hydrogen bonds give it a high specific heat capacity, so oceans warm and cool slowly.":"물은 수소 결합 때문에 비열이 커서 바다는 천천히 데워지고 천천히 식어요.",
-"A cell membrane is less than 10 nanometres thick, yet it controls everything that enters the cell.":"세포막은 두께가 10나노미터도 안 되지만, 세포로 들어오는 모든 것을 조절해요.",
-"Enzymes can make reactions millions of times faster without being used up.":"효소는 자신은 소모되지 않으면서 반응을 수백만 배 빠르게 할 수 있어요.",
-"Nearly all the oxygen in the air was released by photosynthesis.":"공기 중 산소는 거의 모두 광합성으로 방출된 것이에요.",
-"Mendel grew and recorded thousands of pea plants to work out his patterns of inheritance.":"멘델은 수천 그루의 완두를 기르고 기록해 유전의 규칙을 알아냈어요.",
 "Try explaining today's topic out loud as if you were teaching me. Gaps show up fast.":"나를 가르친다고 생각하고 오늘 배운 내용을 소리 내어 설명해 보세요. 모르는 부분이 금방 드러나요.",
 "Close your notes and write down everything you remember. Then check. That is active recall.":"노트를 덮고 기억나는 것을 모두 적은 다음 확인해 보세요. 이것이 능동적 회상이에요.",
 "Short reviews spread over several days beat one long cram the night before.":"전날 밤 한 번에 몰아서 하는 것보다 며칠에 나누어 짧게 복습하는 것이 나아요.",
@@ -2789,10 +2698,72 @@ window.WD_KO = {"January":"1월",
 "Main menu":"주 메뉴",
 "Home":"홈",
 "Students":"학생",
-"Console":"콘솔"};
+"Console":"콘솔",
+"{0#} min":"{0}분",
+"{0#} animals":"{0}마리",
+"{0#} people":"{0}명",
+"{0#} units":"{0}단위",
+"Finding your place…":"이어서 할 곳을 찾는 중…",
+"Start here":"여기서 시작하기",
+"Every open reading is finished. Try the questions you missed.":"열린 읽기 자료를 모두 끝냈어요. 틀린 문제를 다시 풀어 보세요.",
+"My mistakes":"틀린 문제",
+"My mistakes ({0})":"틀린 문제 ({0})",
+"Missed questions":"틀린 문제",
+"Nothing to try again. Questions you miss in readings, practice and the Daily Dive wait here.":"다시 풀 문제가 없어요. 읽기 자료, 연습 문제, 데일리 다이브에서 틀린 문제가 여기에 모여요.",
+"Questions you missed in readings, practice and the Daily Dive. Get one right and it leaves this list.":"읽기 자료, 연습 문제, 데일리 다이브에서 틀린 문제예요. 맞히면 목록에서 사라져요.",
+"Next questions":"다음 문제",
+"Update the list":"목록 새로 고치기",
+"Key term":"핵심 용어",
+"Try it yourself":"직접 해 보기",
+"Move things, measure and find out how it works.":"움직이고 측정하면서 어떻게 작동하는지 알아보세요.",
+"Loading the demo…":"체험을 불러오는 중…",
+"The demo could not load. Check the internet connection.":"체험을 불러오지 못했어요. 인터넷 연결을 확인하세요.",
+"The demo could not load.":"체험을 불러오지 못했어요.",
+"⛶ Full screen":"⛶ 전체 화면",
+"Join water molecules":"물 분자 연결하기",
+"Name the parts":"각 부분의 이름 맞히기",
+"Practise with the pictures of this unit.":"이 단원의 그림으로 연습해 보세요.",
+"Your study time was saved.":"공부 시간을 저장했어요.",
+"Your study time is not saved yet. Trying again…":"공부 시간이 아직 저장되지 않았어요. 다시 시도하는 중…",
+"This paper is already marked. Your result is in the list.":"이미 채점한 시험이에요. 결과는 목록에 있어요.",
+"A note kept on this device is saved now.":"이 기기에 남아 있던 노트를 저장했어요.",
+"{0} notes kept on this device are saved now.":"이 기기에 남아 있던 노트 {0}개를 저장했어요.",
+"Someone in your group saved too. Both versions are here now.":"모둠원도 저장했어요. 두 내용을 모두 가져왔어요.",
+"Answers from your other device are here now.":"다른 기기에서 쓴 답을 가져왔어요.",
+"Answers kept on this device are back.":"이 기기에 남아 있던 답을 다시 가져왔어요.",
+"A newer version was saved. Check it, then hand in.":"새로운 내용이 저장되어 있어요. 확인한 뒤 제출하세요.",
+"Time is up, but your answers are not handed in yet. Trying again…":"시간이 끝났지만 답이 아직 제출되지 않았어요. 다시 시도하는 중…",
+"Your own text, not in the answer above:":"위의 답에 들어가지 않은 내 글:",
+"Add it to the answer":"답에 추가하기",
+"Remove it":"지우기",
+"The answer would be too long. Copy the part you need.":"답이 너무 길어져요. 필요한 부분만 복사하세요.",
+"Not saved yet: open it to save":"아직 저장 안 됨: 열면 저장돼요",
+"Show the drawing full screen":"그림을 전체 화면으로 보기",
+"Open messages from students":"학생이 보낸 메시지 열기",
+"Try it on":"입어 볼 캐릭터",
+"Teacher view: everything is free for you. Island items appear on your island.":"교사 화면: 모든 아이템이 무료예요. 섬 아이템은 내 섬에 나타나요.",
+"Teacher view: this is your own planner. Only you can see it, and it gives no XP.":"교사 화면: 선생님만의 플래너예요. 본인만 볼 수 있고 XP는 없어요.",
+"Break big jobs into steps.":"큰 일은 단계로 나누세요.",
+"The semester dates are not set yet (Teacher Console > Calendar), so your timetable shows on every school week.":"아직 학기 날짜를 정하지 않아서(교사용 콘솔 > 달력) 시간표가 모든 수업 주에 표시돼요.",
+"Teacher view: this is the page your students write on. What you send here is a test: it goes to your own email and does not count as a student message.":"교사 화면: 학생이 메시지를 쓰는 페이지예요. 여기서 보내면 시험용으로 선생님 이메일에 도착하고, 학생 메시지로 세지 않아요.",
+"Teacher view: these are your own notes. Only you can see them.":"교사 화면: 선생님만의 노트예요. 본인만 볼 수 있어요.",
+"Teacher view: open a task to see it as your students do. You can answer and hand in to check the marking; nothing is saved.":"교사 화면: 과제를 열면 학생이 보는 그대로 보여요. 답을 쓰고 제출해 채점을 확인할 수 있고, 저장되지 않아요.",
+"Students see their group and its members here.":"학생에게는 여기에 자기 모둠과 모둠원이 보여요.",
+"Students see the answers only after the due date.":"학생은 마감 후에만 정답을 볼 수 있어요.",
+"Checked. Nothing was saved.":"채점했어요. 저장되지 않았어요.",
+"Try it again":"다시 풀기",
+"opens {0}":"{0}에 열림",
+"Your test":"다가오는 시험",
+"this week's readings are finished":"이번 주 읽기를 모두 끝냈어요",
+"Questions for your test come first":"시험 단원 문제가 먼저 나와요",
+"Test":"시험",
+"Read":"읽기",
+"Your teacher":"선생님",
+"⤢ Watch full screen":"⤢ 전체 화면으로 보기",
+"Turn the picture":"그림 돌리기"};
 </script>
 
-<script>Object.assign(window.WD_KO, {"Guest sample":"게스트 체험판","About the guest sample":"게스트 체험판 안내","Guest sample: your progress is saved only in this browser.":"게스트 체험판이에요. 학습 기록은 이 브라우저에만 저장돼요.","Sign in with a school account":"학교 계정으로 로그인하세요","Guests can open A1.1. The other islands need a school account.":"게스트는 A1.1 섬을 열 수 있어요. 다른 섬은 학교 계정이 필요해요.","This part needs a school account.":"이 기능은 학교 계정이 필요해요.","This browser has no room left to save that.":"이 브라우저에 저장할 공간이 없어요.","No classes yet. Tap \"Edit timetable\" to add yours.":"아직 수업이 없어요. \"시간표 편집\"을 눌러 추가하세요."});</script>
+<script>Object.assign(window.WD_KO, {"Guest sample":"게스트 체험판","About the guest sample":"게스트 체험판 안내","Guest sample: your progress is saved only in this browser.":"게스트 체험판이에요. 학습 기록은 이 브라우저에만 저장돼요.","Sign in with a school account":"학교 계정으로 로그인하세요","Guests can open A1.1. The other islands need a school account.":"게스트는 A1.1 섬을 열 수 있어요. 다른 섬은 학교 계정이 필요해요.","This part needs a school account.":"이 기능은 학교 계정이 필요해요.","This browser has no room left to save that.":"이 브라우저에 저장할 공간이 없어요.","Your timetable shows on every school week.":"시간표는 모든 등교 주에 표시돼요.","No classes yet. Tap \"Edit timetable\" to add yours.":"아직 수업이 없어요. \"시간표 편집\"을 눌러 추가하세요."});</script>
 <script src="guest.js"></script>
   <script>
 (function () {
@@ -2838,8 +2809,10 @@ window.WD_KO = {"January":"1월",
   }
   var APP = book(UI), exact = APP.exact;
   var CON = null;
+  var DEMO = null;
+  var DEMOW = null, inDemo = false;
   var inCon = false;
-  function books() { return inCon && CON ? [CON, APP] : [APP]; }
+  function books() { var l = inCon && CON ? [CON, APP] : [APP]; return inDemo && DEMO ? [DEMO].concat(l) : l; }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function particle(word, pair) {
     var two = pair.split('/'), w = String(word).replace(/[\s"'”’)\].,!?]+$/, ''), c = w.charCodeAt(w.length - 1), closed;
@@ -2895,17 +2868,17 @@ window.WD_KO = {"January":"1월",
     if (!k) books().some(function (b) { if (has(b.lower, n.toLowerCase())) { k = b.lower[n.toLowerCase()]; return true; } return false; });
     return k || v;
   }
-  function tr(text, learn, con) {
+  function tr(text, learn, con, demo) {
     var s = norm(text);
     if (!s || !/[A-Za-z]/.test(s)) return null;
-    if (learn) {
+    if (learn && !demo) {
       var c = CONTENT[hash(s)];
       if (c) { back[c] = s; return /^\s*/.exec(text)[0] + c + /\s*$/.exec(text)[0]; }
       if (Object.prototype.hasOwnProperty.call(exact, s)) miss(s);
     }
-    var key = (con ? '@' : '') + s;
+    var key = (demo ? '~' : '') + (con ? '@' : '') + s;
     if (!has(cache, key)) {
-      inCon = !!con; cache[key] = find(s, 0); inCon = false;
+      inCon = !!con; inDemo = !!demo; cache[key] = find(s, 0); inCon = inDemo = false;
       if (cache[key]) back[cache[key]] = s;
     }
     if (!cache[key]) return null;
@@ -2925,7 +2898,7 @@ window.WD_KO = {"January":"1월",
       n._en = en; n._ko = undefined;
     }
     if (lang === 'ko') {
-      var ko = tr(en, !!(n.parentNode && n.parentNode.closest && n.parentNode.closest('svg')), console_(n));
+      var ko = tr(en, !!(n.parentNode && n.parentNode.closest && n.parentNode.closest('svg')), console_(n), demo_(n));
       if (ko === null) { miss(en); if (n.data !== en) n.data = en; return; }
       n._ko = ko;
       if (n.data !== ko) { n.data = ko; fit(n); }
@@ -2953,7 +2926,7 @@ window.WD_KO = {"January":"1월",
       var m = e._la || (e._la = {}), r = m[a];
       if (!r || (v !== r.ko && v !== r.en)) r = m[a] = { en: v, ko: null };
       var want = r.en;
-      if (lang === 'ko') { var k = tr(r.en, false, console_(e)); if (k !== null) { r.ko = k; want = k; } else miss(r.en); }
+      if (lang === 'ko') { var k = tr(r.en, false, console_(e), demo_(e)); if (k !== null) { r.ko = k; want = k; } else miss(r.en); }
       if (v !== want) e.setAttribute(a, want);
     });
   }
@@ -2964,6 +2937,7 @@ window.WD_KO = {"January":"1월",
     var host = document.getElementById('admin-host');
     return !!(host && !host.hidden && e.closest('#toast'));
   }
+  function demo_(n) { var e = n.nodeType === 1 ? n : n.parentNode; return !!(DEMO && e && e.closest && e.closest('.dm, .dm-words')); }
   function skip(n) {
     var e = n.nodeType === 1 ? n : n.parentNode;
     return !e || !e.closest || !!e.closest(SKIP);
@@ -3115,7 +3089,8 @@ window.WD_KO = {"January":"1월",
     if (l) set(l, false);
   }
   window.WDLang = { init: init, set: set, get: function () { return lang; }, tr: tr, seg: seg, seen: seen, add: add,
-    addConsole: function (words) { CON = book(words); cache = {}; }, hash: hash, norm: norm,
+    addConsole: function (words) { CON = book(words); cache = {}; },
+    addDemos: function (words) { DEMOW = DEMOW || {}; Object.keys(words).forEach(function (k) { DEMOW[k] = words[k]; }); DEMO = book(DEMOW); cache = {}; }, hash: hash, norm: norm,
     fromAccount: function (l) { var own = null; try { own = localStorage.getItem('wd-lang'); } catch (e) {  } if (!own && l) set(l, false); } };
 })();
 </script>
@@ -3793,9 +3768,12 @@ window.WD_KO = {"January":"1월",
   }
   WD.toast = toast;
   function api(action, payload) {
+    var drops = KEEP_DROPS.test(action);
+    if (drops) keepDrop(action, payload);
     return new Promise(function (resolve, reject) {
       google.script.run
         .withSuccessHandler(function (r) {
+          if (drops) keepDrop(action, payload);
           if (window.WDLang) WDLang.seen(r);
           if (r && r.ok) resolve(r.data);
           else reject((r && r.error) || { code: 'UNKNOWN', message: 'Something went wrong.' });
@@ -3808,6 +3786,44 @@ window.WD_KO = {"January":"1월",
     });
   }
   WD.api = api;
+  function canRetry(e) { return !!e && /^(NETWORK|SERVER|BUSY|UNKNOWN)$/.test(e.code); }
+  function rid() { var s = ''; while (s.length < 20) s += Math.random().toString(36).slice(2); return s.slice(0, 20); }
+  var onceSent = {};
+  function once(slot, p) {
+    var j = JSON.stringify(p), x = onceSent[slot];
+    if (!x || x.j !== j) x = onceSent[slot] = { j: j, id: rid() };
+    return Object.assign({ once: x.id }, p);
+  }
+  function onceDone(slot) { delete onceSent[slot]; }
+  function meId() { var u = WD.boot && WD.boot.user; return u ? String(u.user_id || '') : ''; }
+  function devAll(kind) { try { return JSON.parse(localStorage.getItem('wd-unsaved-' + kind) || '{}') || {}; } catch (e) { return {}; } }
+  function devGet(kind) { var me = meId(); return (me && devAll(kind)[me]) || {}; }
+  function devSet(kind, id, value) {
+    var me = meId(); if (!me) return;
+    var all = devAll(kind), mine = all[me] || {};
+    if (value) mine[id] = value; else if (mine[id] === undefined) return; else delete mine[id];
+    if (Object.keys(mine).length) all[me] = mine; else delete all[me];
+    try { localStorage.setItem('wd-unsaved-' + kind, JSON.stringify(all)); } catch (e) {  }
+  }
+  var KEEP_MS = { getReading: 600000, getUnit: 120000, getRoadmap: 120000, getPractice: 120000, getCards: 120000 }, KEEP_MAX = 12, kept = {};
+  function keep(action, payload) {
+    var k = action + JSON.stringify(payload || {}) + '|' + (window.WDLang ? WDLang.get() : ''), x = kept[k];
+    if (!x || Date.now() - x.at > KEEP_MS[action]) {
+      x = kept[k] = { at: Date.now(), action: action, json: '' };
+      x.p = api(action, payload).then(function (d) { x.json = JSON.stringify(d); }, function (e) { if (kept[k] === x) delete kept[k]; throw e; });
+      var all = Object.keys(kept).sort(function (a, b) { return kept[a].at - kept[b].at; });
+      while (all.length > KEEP_MAX) delete kept[all.shift()];
+    }
+    return x.p.then(function () { return JSON.parse(x.json); });
+  }
+  var KEEP_DROPS = /^(submitAnswer|selfMark|submitDailyDive|markReadingDone|markIslandSeen|setContentView|reviewCards|finishMock|selfMarkMock)$/;
+  function keepDrop(action, p) {
+    Object.keys(kept).forEach(function (k) {
+      var x = kept[k], id = p && (p.q_id || p.reading_id);
+      if (x.action === 'getReading' && action !== 'setContentView' && !(id && (!x.json || x.json.indexOf('"' + id + '"') >= 0))) return;
+      delete kept[k];
+    });
+  }
   function handleGlobalError(err) {
     var c = err && err.code;
     if (c === 'MAINTENANCE' || c === 'LOCKED' || c === 'NOT_ACTIVE' || c === 'DOMAIN') { boot(); return true; }
@@ -4776,6 +4792,14 @@ window.WD_KO = {"January":"1월",
   }
   function navRoot(key, open) { NAV.gen++; tabWant = null; NAV.y = null; NAV.stack = [{ key: key, open: open, leave: null, y: 0 }]; navSync(); tabDraw(); }
   function navLayer(key, close) { if (navIndex(key) < 0) NAV.stack.push({ key: key, close: close }); navSync(); }
+  function modalTab(e) {
+    if (e.key !== 'Tab') return;
+    var m = document.querySelector('.modal:not([hidden])'); if (!m) return;
+    var f = Array.prototype.filter.call(m.querySelectorAll('button, input, select, textarea, a[href]'), function (x) { return !x.disabled && x.offsetParent !== null; });
+    if (!f.length) return;
+    var i = f.indexOf(document.activeElement);
+    if (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
   function navDone(key) { var at = navIndex(key); if (at > 0) { NAV.stack.length = at; navSync(); } }
   function navDrop(key) { var at = navIndex(key); if (at > 0) NAV.stack.length = at; }
   function navHere() { var g = NAV.gen; return function () { return g === NAV.gen; }; }
@@ -4839,7 +4863,7 @@ window.WD_KO = {"January":"1월",
   };
   var TABS = {
     home: { label: 'Home', page: 'home', has: /^(home|shop|mail|board|thread:)/, open: function () { navHome(); } },
-    learn: { label: 'Learn', page: 'map', has: /^(map|unit:|reading:|practice:|cards|notes:|note$)/, open: function () { openLearn(); } },
+    learn: { label: 'Learn', page: 'map', has: /^(map|unit:|reading:|practice:|mistakes|labs|cards|notes:|note$)/, open: function () { openLearn(); } },
     work: { label: 'Homework', page: 'work', has: /^work/, open: function () { openWorkList(); } },
     planner: { label: 'Planner', page: 'planner', has: /^planner/, open: function () { openPlanner(); } },
     exam: { label: 'Exam Prep', page: 'exam', has: /^(exam|mock)/, open: function () { openExamPrep(); } },
@@ -4944,7 +4968,8 @@ window.WD_KO = {"January":"1월",
   }
   function applyPrefs(p) {
     WD.prefs.theme = (p && p.theme) || 'sky';
-    WD.prefs.reduce_motion = !!(p && p.reduce_motion);
+    WD.prefs.rm_saved = !!(p && p.reduce_motion);
+    WD.prefs.reduce_motion = WD.prefs.rm_saved || prefersStill();
     if (p && typeof p.spellcheck === 'boolean') WD.prefs.spellcheck = p.spellcheck;
     document.documentElement.spellcheck = WD.prefs.spellcheck;
     document.documentElement.setAttribute('spellcheck', String(WD.prefs.spellcheck));
@@ -4952,6 +4977,7 @@ window.WD_KO = {"January":"1월",
   }
   function boot() {
     clearInterval(waitTimer);
+    kept = {};
     if (NAV.stack.length > 1) { NAV.stack.length = 1; NAV.gen++; navSync(); }
     tabWant = null; tabOff = true; tabDraw();
     showScreen('screen-loading');
@@ -5238,7 +5264,9 @@ window.WD_KO = {"January":"1월",
     navGo('dive', openDive);
     showScreen('screen-loading');
     navP(api('getDailyDive')).then(function (d) {
-      dive.questions = d.questions; dive.answers = {}; dive.award = null; dive.checked = false; tabDraw();
+      var ids = function (l) { return l.map(function (q) { return q.q_id; }).join(); };
+      var had = !dive.checked && ids(dive.questions) === ids(d.questions) ? dive.answers : {};
+      dive.questions = d.questions; dive.answers = had; dive.award = null; dive.checked = false; tabDraw();
       $('#dive-note').textContent = !d.can_earn ? 'Practice mode: no XP is saved here.' :
         (d.done_today ? "You've already earned today's XP. Practise as much as you like!" : 'Answer all ' + d.questions.length + ' to earn +' + d.xp + ' XP.');
       var list = $('#dive-list'); list.textContent = '';
@@ -5259,7 +5287,7 @@ window.WD_KO = {"January":"1월",
       d.questions.forEach(function (q, qi) {
         var opts = el('div', { class: 'dive-opts', role: 'radiogroup', 'aria-label': 'Question ' + (qi + 1) });
         q.options.forEach(function (o, oi) {
-          var b = el('button', { type: 'button', class: 'dive-opt', role: 'radio', 'aria-checked': 'false', 'data-q': q.q_id, 'data-key': o.key },
+          var b = el('button', { type: 'button', class: 'dive-opt', role: 'radio', 'aria-checked': String(had[q.q_id] === o.key), 'data-q': q.q_id, 'data-key': o.key },
             [el('span', { class: 'opt-letter', text: 'ABCD'.charAt(oi) }), el('span', {}, mdInline(o.text))]);
           b.addEventListener('click', function () {
             Array.prototype.forEach.call(opts.children, function (x) { x.setAttribute('aria-checked', 'false'); });
@@ -5347,11 +5375,13 @@ window.WD_KO = {"January":"1월",
   function renderHomeCards(h) {
     var f = h.flags || {};
     $('#quiz-card').hidden = !h.house_quiz_due;
+    $('#tpages-card').hidden = !h.teacher;
     $('#shop-card').hidden = !(f.shop_enabled && !h.teacher);
     var cupOn = !!(f.houses_enabled && (h.house || h.teacher));
     $('#cup-card').hidden = !cupOn;
     if (cupOn) loadCup();
     $('#mail-card').hidden = !(f.teacher_messages_enabled && !h.teacher && !h.alumni);
+    loadNextCard(h);
     renderWorkCard(h);
     renderBoardCard(h);
     loadPlannerCard(h);
@@ -5567,13 +5597,21 @@ window.WD_KO = {"January":"1월",
     }
     tmRender();
   }
+  function tmSend(sid, mins, n) {
+    return api('finishStudy', { session_id: sid, focused_min: mins }).catch(function (e) {
+      if (n && e.code === 'ALREADY') { toast('Your study time was saved.'); return null; }
+      if (!canRetry(e) || n >= 8) throw e;
+      if (!n) toast('Your study time is not saved yet. Trying again…', true);
+      return new Promise(function (r) { setTimeout(r, [4000, 10000, 20000, 40000][n] || 60000); }).then(function () { return tmSend(sid, mins, n + 1); });
+    });
+  }
   function tmFinishFocus(completed) {
     var mins = tmElapsed() / 60000, p = tm.startP, st = tmStudy(), mode = tm.mode;
     tm.running = false; tm.startP = null;
     setActivity(null);
     (p || Promise.resolve(null)).then(function (sid) {
       if (!sid) return null;
-      return api('finishStudy', { session_id: sid, focused_min: mins });
+      return tmSend(sid, mins, 0);
     }).then(function (r) {
       if (r) {
         if (r.award) playAward(r.award, { quiet: true });
@@ -5659,13 +5697,25 @@ window.WD_KO = {"January":"1월",
       Motion.fadeUp($('#screen-shop'));
     }).catch(function (e) { if (!handleGlobalError(e)) { toast(e.message || 'The shop is closed.', true); } openHome(); });
   }
+  function shopChar() {
+    if (shop.data && shop.data.teacher) return { species: $('#shop-who').value || 'turtle', stage: 'adult', substage: 1 };
+    return WD.home && WD.home.character;
+  }
+  function shopWho() {
+    var on = !!shop.data.teacher, sel = $('#shop-who');
+    $('#shop-who-wrap').hidden = !on;
+    if (!on || sel.options.length) return;
+    Sprites.CHARACTERS.forEach(function (c) { if (!c.retired) sel.appendChild(el('option', { value: c.id, text: c.label })); });
+    sel.value = 'turtle';
+    sel.addEventListener('change', drawShopPreview);
+  }
   function equippedMap() {
     var m = {};
     shop.data.items.forEach(function (it) { if (it.equipped) m[it.slot] = it.sprite_id; });
     return m;
   }
   function drawShopPreview() {
-    var cv = $('#shop-preview'), ctx = cv.getContext('2d'), ch = WD.home && WD.home.character;
+    var cv = $('#shop-preview'), ctx = cv.getContext('2d'), ch = shopChar();
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, cv.width, cv.height);
     if (!ch) return;
@@ -5677,8 +5727,10 @@ window.WD_KO = {"January":"1월",
   }
   function renderShop() {
     var d = shop.data;
+    shopWho();
     countTo($('#shop-pearls'), d.pearls);
-    $('#shop-note').textContent = !d.enabled ? 'The shop is switched off for students right now (teacher view).' :
+    $('#shop-pearls').parentNode.hidden = !!d.teacher;
+    $('#shop-note').textContent = d.teacher && d.enabled ? 'Teacher view: everything is free for you. Island items appear on your island.' : !d.enabled ? 'The shop is switched off for students right now (teacher view).' :
       (!d.can_buy ? 'Browse only: nothing can be bought here right now.' : 'Earn Pearls by studying: 1 Pearl for every 5 XP, plus bonuses.');
     Array.prototype.forEach.call(document.querySelectorAll('#screen-shop [data-slot]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-slot') === shop.filter)); });
     var grid = $('#shop-grid');
@@ -5687,8 +5739,8 @@ window.WD_KO = {"January":"1월",
       var tile = el('button', { type: 'button', class: 'shop-item', 'aria-pressed': String(!!(shop.sel && shop.sel.item_id === it.item_id)) }, [
         iconCanvas(Sprites.item(it.sprite_id), 24),
         el('span', { text: it.name }),
-        el('span', { class: 'price' }, [it.owned ? '' : it.price + ' Pearls']),
-        el('span', { class: 'owned tag' + (it.equipped ? ' ok' : ''), text: it.equipped ? 'Wearing' : (it.owned ? 'Owned' : SLOT_LABEL[it.slot]) })
+        el('span', { class: 'price' }, [it.owned && !d.teacher ? '' : it.price + ' Pearls']),
+        el('span', { class: 'owned tag' + (it.equipped ? ' ok' : ''), text: it.equipped ? 'Wearing' : (it.owned && !d.teacher ? 'Owned' : SLOT_LABEL[it.slot]) })
       ]);
       tile.addEventListener('click', function () { shop.sel = it; renderShop(); });
       grid.appendChild(tile);
@@ -5798,7 +5850,6 @@ window.WD_KO = {"January":"1월",
       disc(ctx, 32, 32, 26, col); disc(ctx, 32, 32, 22, P.sea1);
       ctx.drawImage(sig, 0, 0, 16, 16, 16, 16, 32, 32);
       $('#sort-name').textContent = 'Welcome to ' + house.name + '!';
-      $('#sort-name').style.color = P.sea1;
       $('#sort-motto').textContent = house.motto;
       Motion.reveal(cv);
     }
@@ -5830,7 +5881,7 @@ window.WD_KO = {"January":"1월",
   function dShort(d) { var p = dParts(d); return MON3[p[1] - 1] + ' ' + p[2]; }
   function dLong(d) { return DOW3[dowOf(d)] + ', ' + dShort(d); }
   function plErr(e) { if (!handleGlobalError(e)) toast((e && e.message) || 'Something went wrong.', true); }
-  function plCanEdit() { var d = pl.data; return !!(d && !d.teacher) && !(WD.home && WD.home.alumni); }
+  function plCanEdit() { var d = pl.data; return !!d && !(WD.home && WD.home.alumni); }
   function loadPlanner(week) {
     return api('getPlanner', { week: week || 0 }).then(function (d) { pl.data = d; pl.week = d.week; return d; });
   }
@@ -5941,13 +5992,15 @@ window.WD_KO = {"January":"1월",
       h.streak ? el('span', { class: 'tag' }, [el('span', { class: 'num', text: String(h.streak) }), ' day streak']) : null
     ]);
   }
+  function planOn() { return []; }
+  function testsOn() { return []; }
   function renderPlannerCard() {
     var d = pl.data, card = $('#planner-card');
-    if (!d || d.teacher) { card.hidden = true; return; }
+    if (!d) { card.hidden = true; return; }
     card.hidden = false;
     var strip = $('#pc-week'); strip.textContent = '';
     d.days.forEach(function (info) {
-      var busyDay = eventsOn(info.date).length + tasksOn(info.date).length;
+      var busyDay = eventsOn(info.date).length + tasksOn(info.date).length + testsOn(info.date).length + planOn(info.date).length;
       var tag = dayTag(info);
       strip.appendChild(el('div', { class: 'pc-day' + (info.date === d.today ? ' today' : '') + (info.day_off || info.vacation ? ' off' : ''), title: tag || dLong(info.date) }, [
         el('span', { class: 'pc-dow', text: DOW3[info.dow] }),
@@ -5957,6 +6010,7 @@ window.WD_KO = {"January":"1월",
     });
     var list = $('#pc-list'); list.textContent = '';
     var today = d.today, items = [];
+    for (var k = 0; k <= 7; k++) {  }
     remindersToday(today).forEach(function (e) { items.push(eventLine(e, { withDate: true, reminderNote: e.reminder === '1d' ? 'Tomorrow' : 'In 1 week' })); });
     var tag = dayTag(d.today_info);
     if (tag && (d.today_info.day_off || d.today_info.vacation)) items.push(el('li', { class: 'pl-item' }, [el('span', { class: 'pl-text', text: tag + ': no classes today.' })]));
@@ -5969,7 +6023,7 @@ window.WD_KO = {"January":"1월",
     if (items.length > 7) list.appendChild(el('li', { class: 'pl-more', text: '+' + (items.length - 7) + ' more in your planner' }));
   }
   function loadPlannerCard(h) {
-    if (!h || h.teacher) { $('#planner-card').hidden = true; return; }
+    if (!h) { $('#planner-card').hidden = true; return; }
     loadPlanner(0).then(renderPlannerCard).catch(function () { $('#planner-card').hidden = true; });
   }
   function openPlanner(tab) {
@@ -5999,7 +6053,7 @@ window.WD_KO = {"January":"1월",
     Array.prototype.forEach.call(document.querySelectorAll('[data-pltab]'), function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-pltab') === pl.tab)); });
     var note = $('#pl-note');
     var preview = WD.boot && WD.boot.preview;
-    var msg = d.teacher ? 'Teacher view: open your demo student (Teacher Console > Preview) to try the planner.'
+    var msg = d.teacher ? 'Teacher view: this is your own planner. Only you can see it, and it gives no XP.'
       : (preview && !preview.demo) ? 'Read-only preview: titles are private and nothing can be changed.'
       : (WD.home && WD.home.alumni) ? 'Alumni accounts are read-only.' : '';
     note.hidden = !msg; note.textContent = msg;
@@ -6032,7 +6086,7 @@ window.WD_KO = {"January":"1월",
     if (late.length) tk.push(el('ul', { class: 'pl-list' }, late.map(function (t) { return taskLine(t, today); })));
     if (due.length) tk.push(el('ul', { class: 'pl-list' }, due.map(function (t) { return taskLine(t, today); })));
     if (!tk.length) tk.push(empty('No tasks due today.'));
-    tk.push(el('p', { class: 'small-help', text: 'Finishing a main task earns ' + d.limits.task_xp + ' XP (up to ' + d.limits.task_xp_per_day + ' tasks a day).' }));
+    if (!d.teacher) tk.push(el('p', { class: 'small-help', text: 'Finishing a main task earns ' + d.limits.task_xp + ' XP (up to ' + d.limits.task_xp_per_day + ' tasks a day).' }));
     box.appendChild(section('Tasks', tk, smallBtn('All tasks', function () { setPlTab('tasks'); })));
     var hs = habitsToday(today);
     if (hs.length) box.appendChild(section('Habits', [el('ul', { class: 'pl-list' }, hs.map(function (h) { return habitLine(h, today); }))]));
@@ -6044,7 +6098,7 @@ window.WD_KO = {"January":"1월",
       smallBtn('Next ›', function () { pl.week++; plReload(); }),
       d.week !== 0 ? smallBtn('This week', function () { pl.week = 0; plReload(); }, 'ghost') : null
     ]);
-    box.appendChild(el('div', { class: 'card pl-sec fu' }, [nav, d.semester.start ? null : el('p', { class: 'small-help', text: 'Your teacher has not set the semester dates yet, so your timetable shows on every school week.' })]));
+    box.appendChild(el('div', { class: 'card pl-sec fu' }, [nav, d.semester.start ? null : el('p', { class: 'small-help', text: d.teacher ? 'The semester dates are not set yet (Teacher Console > Calendar), so your timetable shows on every school week.' : 'Your timetable shows on every school week.' })]));
     var grid = el('div', { class: 'pl-week' });
     d.days.forEach(function (info) {
       var kids = [el('div', { class: 'pl-dhead' }, [el('strong', { text: DOW3[info.dow] + ' ' + dShort(info.date) }), dayTag(info) ? chip(dayTag(info), info.day_off || info.vacation ? 'off' : '') : null])];
@@ -6069,7 +6123,7 @@ window.WD_KO = {"January":"1월",
     var form = el('form', { class: 'pl-add' }, [title, el('label', { class: 'pl-inline' }, ['Due ', due]), el('button', { class: 'btn primary small', type: 'submit', text: 'Add', disabled: !plCanEdit() })]);
     form.addEventListener('submit', function (e) { e.preventDefault(); addTask(title.value, { due: due.value }, title); });
     box.appendChild(el('div', { class: 'card pl-sec fu' }, [el('h2', { text: 'Add a task' }), form,
-      el('p', { class: 'small-help', text: 'Break big jobs into steps. Finishing a main task earns ' + d.limits.task_xp + ' XP (up to ' + d.limits.task_xp_per_day + ' tasks a day).' })]));
+      el('p', { class: 'small-help', text: d.teacher ? 'Break big jobs into steps.' : 'Break big jobs into steps. Finishing a main task earns ' + d.limits.task_xp + ' XP (up to ' + d.limits.task_xp_per_day + ' tasks a day).' })]));
     var open = mainTasks().filter(function (t) { return t.status === 'open'; });
     var done = mainTasks().filter(function (t) { return t.status === 'done'; });
     var list = el('ul', { class: 'pl-list' });
@@ -6519,7 +6573,8 @@ window.WD_KO = {"January":"1월",
     if (!title) { if (input) input.focus(); return; }
     if (pl.busy) return;
     pl.busy = true;
-    api('saveTask', Object.assign({ title: title }, extra || {})).then(function () {
+    api('saveTask', once('task', Object.assign({ title: title }, extra || {}))).then(function () {
+      onceDone('task');
       if (input) input.value = '';
       return plReload();
     }).catch(plErr).then(function () { pl.busy = false; if (input) input.focus(); });
@@ -6631,8 +6686,9 @@ window.WD_KO = {"January":"1월",
   }
   function renderMail() {
     var d = mail.data;
-    var can = d.enabled && !d.teacher && !d.private && !(WD.home && WD.home.alumni) && d.left > 0;
-    $('#mail-help').textContent = d.teacher ? 'Teacher view: open your demo student to try this.'
+    $('#mail-inbox').hidden = !d.teacher;
+    var can = d.enabled && !d.private && !(WD.home && WD.home.alumni) && d.left > 0;
+    $('#mail-help').textContent = d.teacher && d.enabled && d.left > 0 ? 'Teacher view: this is the page your students write on. What you send here is a test: it goes to your own email and does not count as a student message.'
       : d.private ? 'Read-only preview: messages are private.'
       : !d.enabled ? 'Messages to the teacher are switched off right now.'
       : d.left > 0 ? 'You can send ' + d.left + ' more message' + (d.left === 1 ? '' : 's') + ' today. Your teacher replies by email. Be kind and clear.'
@@ -6643,7 +6699,7 @@ window.WD_KO = {"January":"1월",
     if (!d.messages.length) { list.appendChild(empty(d.private ? 'Private.' : 'No messages yet.')); return; }
     d.messages.forEach(function (m) {
       list.appendChild(el('div', { class: 'mail-item' }, [
-        el('div', { class: 'pc-head' }, [el('strong', { text: m.subject }), chip(m.read ? 'Seen by teacher' : 'Sent', m.read ? 'ok' : '')]),
+        el('div', { class: 'pc-head' }, [el('strong', { text: m.subject, translate: 'no' }), chip(m.read ? 'Seen by teacher' : 'Sent', m.read ? 'ok' : '')]),
         el('p', { class: 'small-help', text: dShort(m.sent_at.slice(0, 10)) + ' · ' + m.sent_at.slice(11, 16) }),
         el('p', { class: 'mail-body', text: m.body })
       ]));
@@ -6655,7 +6711,8 @@ window.WD_KO = {"January":"1월",
     if (!body) { $('#mail-err').textContent = 'Please write a message.'; $('#mail-body').focus(); return; }
     var btn = $('#mail-send'); btn.disabled = true;
     $('#mail-err').textContent = '';
-    api('sendTeacherMessage', { subject: subject, body: body }).then(function () {
+    api('sendTeacherMessage', once('mail', { subject: subject, body: body })).then(function () {
+      onceDone('mail');
       $('#mail-subject').value = ''; $('#mail-body').value = ''; $('#mail-count').textContent = '0';
       toast('Sent! Your teacher will reply by email.');
       return api('getTeacherMessages').then(function (d) { mail.data = d; renderMail(); });
@@ -6673,7 +6730,7 @@ window.WD_KO = {"January":"1월",
   }
   var MSG_CATS = ['wisdom', 'coach', 'biofact', 'studytip', 'wellbeing'];
   function openSettings() {
-    $('#set-rm').checked = WD.prefs.reduce_motion;
+    $('#set-rm').checked = WD.prefs.reduce_motion; $('#set-rm').disabled = prefersStill();
     $('#set-spell').checked = WD.prefs.spellcheck;
     $('#set-theme').value = WD.prefs.theme;
     $('#set-theme').onchange = function () { document.body.className = themeClass($('#set-theme').value || 'sky'); };
@@ -6681,12 +6738,12 @@ window.WD_KO = {"January":"1월",
     MSG_CATS.forEach(function (c) { $('#set-msg-' + c).checked = cats.indexOf(c) >= 0; });
     $('#settings').hidden = false;
     navLayer('settings', closeSettings);
-    $('#set-rm').focus();
+    $(prefersStill() ? '#set-theme' : '#set-rm').focus();
   }
   function themeClass(t) { return 'theme-' + t + (WD.prefs.reduce_motion ? ' reduce-motion' : ''); }
   function closeSettings() { $('#settings').hidden = true; document.body.className = themeClass(WD.prefs.theme); navDone('settings'); }
   function saveSettings() {
-    var prefs = { reduce_motion: $('#set-rm').checked, spellcheck: $('#set-spell').checked, theme: $('#set-theme').value || 'sky',
+    var prefs = { reduce_motion: prefersStill() ? WD.prefs.rm_saved : $('#set-rm').checked, spellcheck: $('#set-spell').checked, theme: $('#set-theme').value || 'sky',
       message_categories: MSG_CATS.filter(function (c) { return $('#set-msg-' + c).checked; }) };
     var btn = $('#set-save'); btn.disabled = true;
     api('savePrefs', prefs).then(function (r) {
@@ -6705,7 +6762,7 @@ window.WD_KO = {"January":"1월",
       if (!handleGlobalError(e)) toast(e.message || 'Could not save.', true);
     }).then(function () { btn.disabled = false; });
   }
-  var pinMode = 'verify', adminWant = null;
+  var pinMode = 'verify', adminWant = null, adminHeld = null;
   function openPin() {}
   function submitPin(e) { e.preventDefault(); }
   function openAdminPanel() {}
@@ -6772,7 +6829,7 @@ window.WD_KO = {"January":"1월",
       var t = lines[i].trim();
       if (!t) { i++; continue; }
       var vm = /^\{\{(V-[^}]+)\}\}$/.exec(t);
-      if (vm) { root.appendChild(lnFigure(vis[vm[1]], vm[1])); used[vm[1]] = true; i++; continue; }
+      if (vm) { root.appendChild(lnFigure(vis[vm[1]], vm[1])); root.lastChild.setAttribute('data-vid', vm[1]); used[vm[1]] = true; i++; continue; }
       var hm = /^(#{1,4})\s+(.*)$/.exec(t);
       if (hm) { root.appendChild(el(hm[1].length <= 2 ? 'h2' : 'h3', { class: 'md-h' }, mdInline(hm[2]))); i++; continue; }
       if (t.charAt(0) === '|') {
@@ -6996,11 +7053,12 @@ window.WD_KO = {"January":"1월",
     fig._wdLoad = load; photoIO.observe(fig);
     return fig;
   }
-  function openPhoto(url, alt, credit) {
+  function openPhoto(url, alt, credit, drawing) {
+    var was = document.activeElement;
     var close = el('button', { type: 'button', class: 'btn small photo-close', text: 'Close' });
     var ov = el('div', { class: 'photo-full', role: 'dialog', 'aria-label': alt }, [
-      close, el('img', { src: url, alt: alt }), credit ? el('p', { class: 'fig-credit', text: credit }) : null]);
-    function done() { ov.remove(); document.removeEventListener('keydown', esc); navDone('photo'); }
+      close, drawing ? el('div', { class: 'draw-full', tabindex: '0' }, [drawing]) : el('img', { src: url, alt: alt }), credit ? el('p', { class: 'fig-credit', text: credit }) : null]);
+    function done() { ov.remove(); document.removeEventListener('keydown', esc); navDone('photo'); if (was && was.focus && was.isConnected) was.focus({ preventScroll: true }); }
     function esc(e) { if (e.key === 'Escape') done(); }
     close.addEventListener('click', done);
     ov.addEventListener('click', function (e) { if (e.target === ov) done(); });
@@ -7008,6 +7066,60 @@ window.WD_KO = {"January":"1월",
     document.body.appendChild(ov); close.focus();
     navLayer('photo', done);
   }
+  function loadDemos() {
+    if (!WD.dmReady) {
+      WD.dmReady = api('getDemos').then(function (r) {
+        var box = document.createElement('div');
+        box.innerHTML = r.html;
+        Array.prototype.forEach.call(box.querySelectorAll('style'), function (s) { document.head.appendChild(s); });
+        Array.prototype.forEach.call(box.querySelectorAll('script'), function (s) { var n = document.createElement('script'); n.textContent = s.textContent; document.head.appendChild(n); });
+        if (!window.WDDemos) throw new Error('The demo could not load.');
+      });
+      WD.dmReady.catch(function () { WD.dmReady = null; });
+    }
+    return WD.dmReady;
+  }
+  WD.loadDemos = loadDemos;
+  function demoNotes() { return null; }
+  WD.demoNotes = demoNotes;
+  function mountDemo(d, host, full) {
+    return window.WDDemos.mount(d.id, host, { still: WD.prefs.reduce_motion || undefined, extra: function (root, tools) {
+      if (!full) tools.appendChild(smallBtn('⛶ Full screen', function () { openDemo(d); }, 'ghost'));
+      var notes = demoNotes(d); if (notes) root.appendChild(notes);
+    } });
+  }
+  function placeDemos(body, demos) {
+    (demos || []).forEach(function (d) {
+      var slot = el('div', { class: 'dm-slot', 'data-demo': d.id }), fig = body.querySelector('[data-vid="' + d.visual_id + '"]');
+      if (fig) fig.parentNode.insertBefore(slot, fig.nextSibling); else (body.querySelector('.md') || body).appendChild(slot);
+      function wait() { slot.textContent = ''; slot.appendChild(el('p', { class: 'small-help', role: 'status', text: 'Loading the demo…' })); }
+      function go() {
+        wait();
+        loadDemos().then(function () { if (slot.isConnected) mountDemo(d, slot); }).catch(function () {
+          slot.textContent = ''; slot.appendChild(el('p', { class: 'small-help', text: 'The demo could not load. Check the internet connection.' })); slot.appendChild(smallBtn('Try again', go, ''));
+        });
+      }
+      wait();
+      if (!('IntersectionObserver' in window)) { setTimeout(go, 0); return; }
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' });
+      io.observe(slot);
+    });
+  }
+  function openDemo(d) { overDemo(d.title, function (host) { return loadDemos().then(function () { return function () { return mountDemo(d, host, true); }; }); }); }
+  function overDemo(title, get) {
+    var close = el('button', { type: 'button', class: 'btn small', text: 'Close' }), host = el('div'), was = document.activeElement, live = null, open = true;
+    var ov = el('div', { class: 'dm-over', role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, [el('div', { class: 'dm-over-top' }, [close]), host]);
+    function done() { if (!open) return; open = false; if (live) live.stop(); ov.remove(); document.documentElement.classList.remove('dm-lock'); document.removeEventListener('keydown', esc); navDone('demo'); if (was && was.focus && was.isConnected) was.focus({ preventScroll: true }); }
+    function esc(e) { if (e.key === 'Escape') done(); }
+    close.addEventListener('click', done); document.addEventListener('keydown', esc);
+    host.appendChild(el('p', { class: 'small-help', role: 'status', text: 'Loading the demo…' }));
+    document.body.appendChild(ov); document.documentElement.classList.add('dm-lock'); close.focus();
+    navLayer('demo', done);
+    get(host).then(function (show) { if (open) live = show(); }).catch(function () { host.textContent = ''; host.appendChild(el('p', { text: 'The demo could not load. Check the internet connection.' })); });
+  }
+  WD.openDemo = openDemo;
+  function placeParts() {}
+  function openParts() {}
   var animIO = null;
   function prefersStill() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function animFigure(node, v, cap) {
@@ -7055,8 +7167,21 @@ window.WD_KO = {"January":"1월",
       try { node.setCurrentTime(0); } catch (e) {  }
       setPaused(false);
     }
-    var bar = el('div', { class: 'anim-bar' }, [playB, restart, steps.length ? el('span', { class: 'anim-steps', role: 'group', 'aria-label': 'Steps' }, chips) : null]);
-    var fig = el('figure', { class: 'fig fig-anim' }, [el('div', { class: 'fig-svg' }, [node]), capEl, bar, cap]);
+    var bigB = smallBtn('⤢ Watch full screen', function () { openFull(); }, 'ghost anim-open');
+    var paper = el('div', { class: 'fig-svg anim-paper' }, [node]), full = false;
+    var bar = el('div', { class: 'anim-bar' }, [playB, restart, bigB, steps.length ? el('span', { class: 'anim-steps', role: 'group', 'aria-label': 'Steps' }, chips) : null]);
+    var fig = el('figure', { class: 'fig fig-anim' }, [paper, capEl, bar, cap]);
+    paper.addEventListener('click', function () { if (!full) openFull(); });
+    function openFull() {
+      if (full) return;
+      if (!started) start();
+      var was = paused, hold = el('div', { style: 'height:' + (bar.getBoundingClientRect().bottom - paper.getBoundingClientRect().top) + 'px' });
+      function move(put) { var at = now(); put(); try { node.setCurrentTime(at); } catch (e) {  } setPaused(was); }
+      full = true;
+      fullAnim(v, node, function (stage) { move(function () { fig.insertBefore(hold, paper); [paper, capEl, bar].forEach(function (n) { stage.appendChild(n); }); }); },
+        function () { was = paused; move(function () { [paper, capEl, bar].forEach(function (n) { fig.insertBefore(n, hold); }); hold.remove(); }); full = false; bigB.focus({ preventScroll: true }); },
+        steps.map(function (s) { return typeof s.still === 'number' ? s.still : s.t + 0.05; }));
+    }
     playB.textContent = '▶ Play';
     try { node.pauseAnimations(); } catch (e) {  }
     paused = true;
@@ -7065,12 +7190,105 @@ window.WD_KO = {"January":"1월",
       entries.forEach(function (en) { if (en.target._wdVis) en.target._wdVis(en.isIntersecting); });
     }, { threshold: 0.2 });
     fig._wdVis = function (vis) {
+      if (full) return;
       if (!document.body.contains(fig)) { animIO.unobserve(fig); return; }
       if (vis) { if (!started) start(); else if (!userPaused) setPaused(false); }
       else if (started && !paused) setPaused(true);
     };
     animIO.observe(fig);
     return fig;
+  }
+  function fullAnim(v, node, put, back, times) {
+    var side = true, open = true;
+    var close = el('button', { type: 'button', class: 'btn small', text: 'Close' });
+    var turn = smallBtn('⟳', function () { side = !side; lay(); }, 'ghost');
+    turn.setAttribute('aria-label', 'Turn the picture'); turn.title = 'Turn the picture';
+    var stage = el('div', { class: 'anim-stage' }, [el('div', { class: 'anim-top' }, [turn, close])]);
+    var ov = el('div', { class: 'anim-full', role: 'dialog', 'aria-modal': 'true', 'aria-label': v.title || v.alt || 'Animation' }, [stage]);
+    function lay() {
+      if (!open) return;
+      var W = ov.clientWidth, H = ov.clientHeight, up = W < 700 && H > W, lie = up && side, w = lie ? H : W, h = lie ? W : H, wide = lie || (w > h && h < 600);
+      var vb = node.viewBox.baseVal, ratio = vb && vb.height ? vb.width / vb.height : 1.6;
+      stage.className = 'anim-stage' + (lie ? ' lie' : '') + (wide ? ' wide' : '') + (up && !side ? ' upright' : '');
+      stage.style.width = w + 'px'; stage.style.height = h + 'px';
+      turn.hidden = !up;
+      var room = wide ? Math.min((h - 16) * ratio, w - 194) : up ? 760 : Math.min(w - 24, (h - 250) * ratio);
+      node.style.width = Math.max(200, Math.floor(room)) + 'px';
+      growLabels(node, times);
+    }
+    function done() {
+      if (!open) return; open = false;
+      window.removeEventListener('resize', lay); document.removeEventListener('keydown', esc); if (seen) seen.disconnect();
+      growLabels(node, null); node.style.width = '';
+      back(); ov.remove(); document.documentElement.classList.remove('dm-lock'); navDone('photo');
+    }
+    function esc(e) { if (e.key === 'Escape') done(); }
+    close.addEventListener('click', done); document.addEventListener('keydown', esc); window.addEventListener('resize', lay);
+    document.body.appendChild(ov); document.documentElement.classList.add('dm-lock');
+    put(stage); lay(); close.focus();
+    var wait = 0, seen = window.MutationObserver ? new MutationObserver(function () { clearTimeout(wait); wait = setTimeout(lay, 60); }) : null;
+    if (seen) seen.observe(node, { characterData: true, childList: true, subtree: true });
+    navLayer('photo', done);
+  }
+  function growLabels(svg, times) {
+    var all = Array.prototype.slice.call(svg.querySelectorAll('text'));
+    all.forEach(function (t) { if (t._tr !== undefined) { if (t._tr === null) t.removeAttribute('transform'); else t.setAttribute('transform', t._tr); t._tr = undefined; } });
+    if (!times) return;
+    try {
+      var at = svg.getCurrentTime(), inv = svg.getScreenCTM().inverse(), px = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, unit = Math.max(px.width, px.height) / Math.max(vb.width, vb.height);
+      var items = all.filter(function (t) { return t.textContent.trim(); }).map(function (t) {
+        var c = window.getComputedStyle(t), b = t.getBBox(), a = c.textAnchor;
+        return { t: t, b: b, s: parseFloat(c.fontSize), a: a, x: a === 'middle' ? b.x + b.width / 2 : a === 'end' ? b.x + b.width : b.x, f: 1,
+          dx: 0,
+          fix: /^[^가-힣]{1,2}$/.test(t.textContent.trim()) || !!t.querySelector('animateTransform') };
+      }), groups = [];
+      items.forEach(function (i) {
+        var g = i.fix ? null : groups.filter(function (g) { var l = g[g.length - 1]; return l.t.parentNode === i.t.parentNode && l.a === i.a && Math.abs(l.x - i.x) < 3 && i.b.y > l.b.y && i.b.y - l.b.y < l.s * 1.6; })[0];
+        if (g) g.push(i); else if (!i.fix) groups.push([i]);
+      });
+      groups.forEach(function (g) { var y = g[0].b.y, e = g[g.length - 1].b; g.forEach(function (i) { i.cx = i.x; i.cy = (y + e.y + e.height) / 2; i.g = g; }); });
+      groups.sort(function (p, q) { return p[0].s - q[0].s; });
+      var shots = times.map(function (s) {
+        svg.setCurrentTime(s);
+        return items.map(function (i) {
+          var o = 1, n = i.t; while (n && n !== svg) { var c = window.getComputedStyle(n); o *= c.display === 'none' ? 0 : parseFloat(c.opacity); if (n === i.t && c.visibility === 'hidden') o = 0; n = n.parentNode; }
+          return { on: o > 0.1, m: inv.multiply(i.t.getScreenCTM()) };
+        });
+      });
+      svg.setCurrentTime(at);
+      var box = function (i, m, f) {
+        var x0 = i.b.x, y0 = i.b.y + i.b.height * 0.12, x1 = i.b.x + i.b.width, y1 = i.b.y + i.b.height * 0.9;
+        x0 += i.dx; x1 += i.dx;
+        if (f !== 1) { x0 = i.cx + (x0 - i.cx) * f; x1 = i.cx + (x1 - i.cx) * f; y0 = i.cy + (y0 - i.cy) * f; y1 = i.cy + (y1 - i.cy) * f; }
+        return [m.a * x0 + m.c * y0 + m.e, m.b * x0 + m.d * y0 + m.f, m.a * x1 + m.c * y1 + m.e, m.b * x1 + m.d * y1 + m.f];
+      };
+      var hit = function (p, q) { return p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3]; };
+      var fits = function (g, f) {
+        return shots.every(function (sh) {
+          return g.every(function (i) {
+            var me = sh[items.indexOf(i)]; if (!me.on) return true;
+            var b = box(i, me.m, f), b1 = box(i, me.m, 1);
+            if ((b[0] < vb.x + 2 && b[0] < b1[0]) || (b[2] > vb.x + vb.width - 2 && b[2] > b1[2]) || (b[1] < vb.y + 1 && b[1] < b1[1]) || (b[3] > vb.y + vb.height - 1 && b[3] > b1[3])) return false;
+            return items.every(function (j, n) { return j.g === g || !sh[n].on || !hit(b, box(j, sh[n].m, j.f)) || hit(b1, box(j, sh[n].m, 1)); });
+          });
+        });
+      };
+      groups.forEach(function (g) {
+        var lo = 0, hi = 0, w = 0;
+        shots.forEach(function (sh) { g.forEach(function (i) { var me = sh[items.indexOf(i)]; if (!me.on) return; var b = box(i, me.m, 1); w = Math.max(w, b[2] - b[0]); lo = Math.max(lo, vb.x + 4 - b[0]); hi = Math.max(hi, b[2] - vb.x - vb.width + 4); }); });
+        var d = lo && !hi ? lo : hi && !lo ? -hi : 0;
+        if (d && Math.abs(d) < w * 0.7) g.forEach(function (i) { i.dx = d; i.cx += d; });
+      });
+      for (var f = 1.05; f < 1.61; f += 0.05) groups.forEach(function (g) {
+        if (g[0].f < f - 0.06 || g[0].s * unit * g[0].f >= 13 || !fits(g, f)) return;
+        g.forEach(function (i) { i.f = f; });
+      });
+      items.forEach(function (i) {
+        if (i.f === 1 && !i.dx) return;
+        i.t._tr = i.t.getAttribute('transform');
+        i.t.setAttribute('transform', (i.t._tr || '') + ' translate(' + i.cx + ' ' + i.cy + ') scale(' + i.f.toFixed(2) + ') translate(' + (i.dx - i.cx) + ' ' + -i.cy + ')');
+      });
+    } catch (e) {  }
   }
   var WIDGETS = {};
   function widgetFigure(v, cap) {
@@ -7657,7 +7875,10 @@ window.WD_KO = {"January":"1월",
       if (node) {
         if (v.alt) node.setAttribute('aria-label', v.alt);
         if (node.querySelector('animate, animateTransform, animateMotion, set')) return animFigure(node, v, cap);
-        return el('figure', { class: 'fig' }, [el('div', { class: 'fig-svg' }, [node]), cap]);
+        var big = el('button', { type: 'button', class: 'fig-big', 'aria-label': 'Show the drawing full screen', title: 'Show the drawing full screen', text: '⤢' });
+        var paper = el('div', { class: 'fig-svg zoom' }, [node, big]);
+        paper.addEventListener('click', function (e) { if (e.composedPath().some(function (n) { return n.classList && n.classList.contains('dm-marks'); })) return; e.preventDefault(); e.stopPropagation(); openPhoto('', v.alt || v.title || 'Picture', '', node.cloneNode(true)); });
+        return el('figure', { class: 'fig' }, [paper, cap]);
       }
     }
     var what = v.source === 'app_chart' || v.source === 'app_widget' ? (v.kind === 'graph' ? 'Graph' : v.kind === 'interactive' ? 'Interactive model' : v.kind === 'animation' ? 'Animation' : 'Chart')
@@ -7674,7 +7895,7 @@ window.WD_KO = {"January":"1월",
   function openLearn() {
     navMap();
     showScreen('screen-loading');
-    navP(api('getRoadmap')).then(function (d) { LN.map = d; renderMap(); }).catch(function (e) { lnErr(e); openHome(); });
+    navP(keep('getRoadmap')).then(function (d) { LN.map = d; renderMap(); }).catch(function (e) { lnErr(e); openHome(); });
   }
   function islandBtn(it) {
     var open = it.status === 'open' || it.status === 'review';
@@ -7705,7 +7926,8 @@ window.WD_KO = {"January":"1월",
     var head = el('div', { class: 'card' }, [
       el('div', { class: 'pc-head' }, [el('h1', { text: 'Biology map' }), el('span', { class: 'row' }, [
         d.cards_due ? smallBtn('Review ' + d.cards_due + ' due ' + (d.cards_due === 1 ? 'card' : 'cards'), openDueCards, 'primary') : null,
-        smallBtn('My notes', function () { openNotes(''); }, ''), smallBtn('Back to my island', backToIsland, 'ghost')].filter(Boolean))]),
+        d.teacher ? smallBtn('Missed questions', function () { openAdminPanel('stats'); }, '') : smallBtn('My mistakes', openMistakes, ''),
+        smallBtn('My notes', function () { openNotes(''); }, ''), smallBtn('Back to my island', backToIsland, 'ghost map-home')].filter(Boolean))]),
       d.teacher ? el('p', { class: 'small-help', text: 'The meters show how far your students are on average.' }) : null,
       el('p', { class: 'small-help', text: d.teacher ? 'Teacher view: every island is open here. Nothing you answer is saved.'
         : 'Guests can open ' + "A1.1" + '. The other islands need a school account.' })
@@ -7740,10 +7962,27 @@ window.WD_KO = {"January":"1월",
       fresh.forEach(function (it) { it.is_new = false; });
     }
   }
+  var LAB_KINDS = {}, LABS_UNITS = {};
+  function labsOn() { return []; }
+  function labKinds() { return []; }
+  function openLabs() {}
+  function tryCard(u) {
+    var tid = u.topic.topic_id, demos = u.demos || [], parts = u.parts || [], labs = LABS_UNITS[tid];
+    if (!demos.length && !parts.length && !labs) return null;
+    var row = el('div', { class: 'row' }, demos.map(function (d) { return smallBtn(d.title, function () { openDemo(d); }, 'primary'); }));
+    var help = el('p', { class: 'small-help', text: demos.length ? 'Move things, measure and find out how it works.' : 'Practise with the pictures of this unit.' });
+    var box = el('div', { class: 'card' }, [el('h2', { text: 'Try it yourself' }),
+      help, row,
+      parts.length ? el('h3', { class: 'try-h', text: 'Name the parts' }) : null,
+      parts.length ? el('div', { class: 'row' }, parts.map(function (p) { return smallBtn(p.title, function () { openParts(p); }, ''); })) : null]);
+    row.hidden = !demos.length;
+    box.hidden = !demos.length && !parts.length;
+    return box;
+  }
   function openUnit(tid) {
     navUnit(tid);
     showScreen('screen-loading');
-    navP(api('getUnit', { topic_id: tid })).then(function (u) { LN.unit = u; renderUnit(); }).catch(function (e) { lnErr(e); if (LN.map) renderMap(); else openLearn(); });
+    navP(keep('getUnit', { topic_id: tid })).then(function (u) { LN.unit = u; renderUnit(); }).catch(function (e) { lnErr(e); if (LN.map) renderMap(); else openLearn(); });
   }
   function renderUnit() {
     var u = LN.unit, t = u.topic;
@@ -7783,10 +8022,10 @@ window.WD_KO = {"January":"1월",
       return b;
     }));
     var fcBox = el('div', { class: 'card' }, [el('h2', { text: 'Flashcards' }), el('p', { class: 'small-help', text: 'Loading the key terms…' })]);
-    lnShow([head, el('div', { class: 'card' }, [el('h2', { text: 'Readings' }), list]),
+    lnShow([head, el('div', { class: 'card' }, [el('h2', { text: 'Readings' }), list]), tryCard(u),
       el('div', { class: 'card' }, [el('h2', { text: 'Practice' }), el('p', { class: 'small-help', text: 'Exam-style questions in the style of each paper. Answer as often as you like.' }), prac]),
       fcBox]);
-    api('getCards', { topic_id: t.topic_id }).then(function (d) {
+    keep('getCards', { topic_id: t.topic_id }).then(function (d) {
       if (LN.unit !== u) return;
       fcBox.textContent = '';
       fcBox.appendChild(el('h2', { text: 'Flashcards' }));
@@ -7830,13 +8069,18 @@ window.WD_KO = {"January":"1월",
     f = f || LN.fc;
     if (!f || !f.save) return Promise.resolve();
     if (f.busy) return f.busy.then(function () { return fcFlush(final, f); });
-    if (!f.pending.length) return Promise.resolve();
-    var batch = f.pending.splice(0, 60);
-    f.busy = api('reviewCards', { results: batch }).then(function (r) {
-      f.busy = null;
+    clearTimeout(f.again_t);
+    if (!f.sending && !f.pending.length) return Promise.resolve();
+    if (!f.sending) f.sending = { once: rid(), results: f.pending.splice(0, 60) };
+    f.busy = api('reviewCards', f.sending).then(function (r) {
+      f.busy = null; f.sending = null; f.fails = 0;
       if (r && r.award) keepAward(r.award);
       if (f.pending.length) return fcFlush(final, f);
-    }).catch(function (e) { f.busy = null; f.pending = batch.concat(f.pending); if (final) lnErr(e); });
+    }).catch(function (e) {
+      f.busy = null; f.fails = (f.fails || 0) + 1;
+      if (canRetry(e) && f.fails < 12) f.again_t = setTimeout(function () { fcFlush(final, f); }, 10000);
+      if (final && f.fails === 1) lnErr(e);
+    });
     return f.busy;
   }
   function fcAnswer(r) {
@@ -7901,22 +8145,63 @@ window.WD_KO = {"January":"1월",
     var tag = c.topic_id ? el('span', { class: 'small-help num', text: c.topic_id }) : null;
     lnShow([head, el('div', { class: 'card fc-wrap' }, [meta, seg, tag, card, hint, answer])]);
   }
-  function openDueCards() {
-    navGo('cards', openDueCards);
+  function openPlanCards() { openDueCards(true); }
+  function openDueCards(plan) {
+    plan = plan === true;
+    var back = plan ? function () { openPlanner('today'); } : openLearn;
+    navGo('cards', plan ? openPlanCards : openDueCards);
     showScreen('screen-loading');
-    navP(api('getDueCards')).then(function (d) {
-      if (!d.cards.length) { toast('No cards are due today. Nice work!'); openLearn(); return; }
+    navP(api('getDueCards', plan ? { plan: true } : {})).then(function (d) {
+      if (!d.cards.length) { toast('No cards are due today. Nice work!'); back(); return; }
       openCards({ title: 'Cards due today' + (d.due_total > d.cards.length ? ' (first ' + d.cards.length + ' of ' + d.due_total + ')' : ''),
-        back: openLearn, cards: shuffled(d.cards), save: d.can_save });
-    }).catch(function (e) { lnErr(e); openLearn(); });
+        back: back, cards: shuffled(d.cards), save: d.can_save });
+    }).catch(function (e) { lnErr(e); back(); });
+  }
+  function termKey(s) { return String(s).toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/[.*]/g, '').replace(/\s+/g, ' ').trim(); }
+  function termsBind(body, terms) {
+    if (!terms || !terms.length) return;
+    var by = {};
+    terms.forEach(function (t) { by[termKey(t.term)] = t; if (t.ko_term) by[termKey(t.ko_term)] = t; });
+    var find = function (n) { var k = termKey(n.textContent); return by[k] || by[k.replace(/s$/, '')] || null; };
+    var mark = function () {
+      Array.prototype.forEach.call(body.querySelectorAll('strong, .keyterms .chips li'), function (n) {
+        if (n.classList.contains('term') || n.closest('.callout-h, button') || !find(n)) return;
+        n.classList.add('term'); n.setAttribute('role', 'button'); n.setAttribute('tabindex', '0');
+      });
+    };
+    var open = function (e) {
+      var n = e.target.closest && e.target.closest('.term'), t = n && find(n);
+      if (!t || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      openTerm(t, n);
+    };
+    mark();
+    if (window.MutationObserver) new MutationObserver(mark).observe(body, { childList: true, subtree: true });
+    body.addEventListener('click', open);
+    body.addEventListener('keydown', open);
+  }
+  function openTerm(t, from) {
+    var side = function (lang, term, def) {
+      return el('div', { class: 'term-side', lang: lang, translate: 'no' }, [el('b', {}, mdParts(term)), el('p', {}, mdParts(def))]);
+    };
+    openModal('Key term', [side('en', t.term, t.def), t.ko_def ? side('ko', t.ko_term || '', t.ko_def) : null],
+      [{ label: 'Close', cls: 'primary', fn: function () { closeModal(); if (from && from.isConnected) from.focus({ preventScroll: true }); } }]);
+    var b = document.querySelector('#plm-actions button'); if (b) b.focus();
+  }
+  function fetchAhead(rid) {
+    var c = navigator.connection;
+    if (!rid || (c && c.saveData)) return;
+    var here = navHere();
+    setTimeout(function () { if (here()) keep('getReading', { reading_id: rid }).catch(function () {}); }, 1500);
   }
   function openReading(rid) {
     navGo('reading:' + rid, function () { openReading(rid); });
     showScreen('screen-loading');
-    navP(api('getReading', { reading_id: rid })).then(function (r) { LN.reading = r; renderReading(); }).catch(function (e) { lnErr(e); if (LN.unit) renderUnit(); else openLearn(); });
+    navP(keep('getReading', { reading_id: rid })).then(function (r) { LN.reading = r; renderReading(); }).catch(function (e) { lnErr(e); if (LN.unit) renderUnit(); else openLearn(); });
   }
   function renderReading() {
     var r = LN.reading, vis = {}, used = {};
+    if (r.teacher) try { localStorage.setItem('wd-last-reading', JSON.stringify({ id: r.reading_id, topic: r.topic_id, title: r.title, i: r.index, n: r.count })); } catch (e) {  }
     r.visuals.forEach(function (v) { vis[v.visual_id] = v; });
     var unitBtn = smallBtn('Back to ' + r.topic_id, function () { openUnit(r.topic_id); }, 'ghost');
     var head = el('div', { class: 'card' }, [
@@ -7928,6 +8213,7 @@ window.WD_KO = {"January":"1월",
       el('h1', {}, [document.createTextNode(r.title), r.sl_ahl === 'AHL' ? el('span', { class: 'tag hl', text: 'AHL' }) : null])
     ]);
     var body = el('article', { class: 'card reader' }, [renderMd(r.body_md, vis, used)]);
+    placeDemos(body, r.demos); placeParts(body, r.parts);
     var nodes = [head, body];
     if (r.checkpoints.length) {
       var cpCard = el('div', { class: 'card' }, [el('h2', { text: 'Check your understanding' }),
@@ -7945,10 +8231,12 @@ window.WD_KO = {"January":"1월",
     var nav = el('div', { class: 'row rd-nav', style: 'width:100%' }, [
       r.prev_id ? smallBtn('← Previous reading', function () { openReading(r.prev_id); }, '') : null,
       r.next_id ? smallBtn('Next reading →', function () { openReading(r.next_id); }, 'primary') : smallBtn('Back to ' + r.topic_id, function () { openUnit(r.topic_id); }, 'primary'),
-      r.teacher ? null : smallBtn('✏️ Take a note', function () { openNote('', r.topic_id); }, 'ghost')
+      smallBtn('✏️ Take a note', function () { openNote('', r.topic_id); }, 'ghost')
     ]);
     nodes.push(nav);
+    termsBind(body, r.terms);
     lnShow(nodes);
+    fetchAhead(r.next_id);
   }
   var NOTE_COLOURS = ['#1B2A41', '#C0392B', '#1F6FB2', '#2E8B57', '#E08E0B', '#7D3C98'];
   var NOTE_COLOUR_NAMES = ['Ink', 'Red', 'Blue', 'Green', 'Orange', 'Purple'];
@@ -7964,7 +8252,7 @@ window.WD_KO = {"January":"1월",
   function openNotes(tid) {
     navGo('notes:' + (tid || ''), function () { openNotes(tid); });
     showScreen('screen-loading');
-    navP(api('getNotes', { topic_id: tid || '' })).then(function (d) { LN.notes = d; LN.notesTid = tid || ''; renderNotes(); })
+    navP(noteSendUnsaved().then(function () { return api('getNotes', { topic_id: tid || '' }); })).then(function (d) { LN.notes = d; LN.notesTid = tid || ''; renderNotes(); })
       .catch(function (e) { lnErr(e); if (tid) openUnit(tid); else openLearn(); });
   }
   function renderNotes() {
@@ -7972,7 +8260,7 @@ window.WD_KO = {"January":"1월",
     var back = tid ? smallBtn('Back to ' + tid, function () { openUnit(tid); }, 'ghost') : smallBtn('Back to the map', openLearn, 'ghost');
     var head = el('div', { class: 'card' }, [
       el('div', { class: 'pc-head' }, [el('h1', { text: tid ? 'My notes · ' + tid : 'My notes' }), back]),
-      el('p', { class: 'small-help', text: d.teacher ? 'Notes belong to students. Open your demo student (Teacher Console > Preview) to try them.'
+      el('p', { class: 'small-help', text: d.teacher ? 'Teacher view: these are your own notes. Only you can see them.'
         : d.private ? 'These notes are private. Titles show as "Private" in View as student.'
         : 'Only you can see your notes. Your teacher and classmates cannot.' })
     ]);
@@ -7982,12 +8270,12 @@ window.WD_KO = {"January":"1월",
       add.addEventListener('click', function () { openNote('', tid); });
       head.appendChild(el('div', { class: 'row' }, [add]));
     }
-    if (!d.teacher) {
+    {
       if (!d.notes.length) nodes.push(el('div', { class: 'card' }, [el('p', { text: tid ? 'No notes for this island yet.' : 'No notes yet. Start one here, or from any island or reading.' })]));
       else nodes.push(el('ul', { class: 'note-list' }, d.notes.map(function (n) {
         var b = el('button', { type: 'button', class: 'note-item card' }, [
           el('span', { class: 'note-top' }, [
-            el('b', { class: 'note-title', text: n.title || 'Untitled' }),
+            el('b', n.title ? { class: 'note-title', text: n.title, translate: d.private ? null : 'no' } : { class: 'note-title', text: 'Untitled' }),
             n.topic_id && !tid ? el('span', { class: 'tag', text: n.topic_id }) : null,
             n.has_drawing ? el('span', { class: 'tag', text: '✏️ drawing' }) : null,
             el('span', { class: 'note-date small-help', text: noteDate(n.updated_at) })
@@ -8000,6 +8288,22 @@ window.WD_KO = {"January":"1월",
     }
     lnShow(nodes);
   }
+  function noteSendUnsaved() {
+    var all = devGet('note'), n = 0;
+    var one = function (k) {
+      var x = all[k], p = Object.assign({}, x.p);
+      var send = function () { return api('saveNote', p).then(function () { n++; devSet('note', k, null); }); };
+      var copy = function () { p.note_id = ''; p.new_id = x.c; p.title = (String(p.title || '').slice(0, 72) + ' (copy)').trim(); return send(); };
+      if (!p.note_id) return send();
+      return api('getNote', { note_id: p.note_id }).then(function (s) {
+        var is = function (v) { return !!v && s.title === String(v.title || '').trim() && s.body === v.body; };
+        if (is(p) && String(s.drawing_json || '') === String(p.drawing_json || '')) { devSet('note', k, null); return null; }
+        return s.updated_at === x.v || is(x.s) ? send() : copy();
+      }, function (e) { if (e.code === 'NOT_FOUND') return copy(); throw e; });
+    };
+    return Object.keys(all).reduce(function (q, k) { return q.then(function () { return one(k).catch(function () {}); }); }, Promise.resolve())
+      .then(function () { if (n) toast(n === 1 ? 'A note kept on this device is saved now.' : n + ' notes kept on this device are saved now.'); });
+  }
   function openNote(id, tid) {
     navGo('note', function () { openNote(id, tid); });
     if (!id) { renderNoteEditor({ note_id: '', topic_id: tid || '', title: '', body: '', drawing_json: '' }, tid); return; }
@@ -8007,32 +8311,37 @@ window.WD_KO = {"January":"1월",
     navP(api('getNote', { note_id: id })).then(function (n) { renderNoteEditor(n, tid); }).catch(function (e) { lnErr(e); navDrop('note'); openNotes(tid); });
   }
   function renderNoteEditor(n, backTid) {
-    var st = { id: n.note_id, dirty: false, saving: false, again: false, timer: null, closed: false };
+    var st = { id: n.note_id, dirty: false, saving: false, again: false, timer: null, closed: false, fails: 0, v: n.updated_at || '', nw: n.note_id ? '' : rid(), copy: rid(), sent: null };
+    var key = n.note_id || 'new:' + st.nw;
     var drawing = { s: [] };
     try { if (n.drawing_json) drawing = JSON.parse(n.drawing_json); } catch (e) { drawing = { s: [] }; }
     var status = el('span', { class: 'small-help note-status', 'aria-live': 'polite', text: n.note_id ? 'Saved' : 'New note' });
     var title = el('input', { type: 'text', class: 'note-title-in', maxlength: '80', placeholder: 'Title', 'aria-label': 'Note title', value: n.title || '' });
     var body = el('textarea', { class: 'note-body', rows: 12, maxlength: '20000', placeholder: 'Write your note…', 'aria-label': 'Note text' });
     body.value = n.body || '';
-    function payload() { return { note_id: st.id, topic_id: n.topic_id, title: title.value, body: body.value, drawing_json: drawing.s.length ? JSON.stringify({ v: 1, s: drawing.s }) : '' }; }
+    function payload() { return { note_id: st.id, new_id: st.nw, topic_id: n.topic_id, title: title.value, body: body.value, drawing_json: drawing.s.length ? JSON.stringify({ v: 1, s: drawing.s }) : '' }; }
     function empty() { return !title.value.trim() && !body.value.trim() && !drawing.s.length; }
     function save() {
       clearTimeout(st.timer);
       if (!st.dirty) return Promise.resolve();
-      if (empty() && !st.id) { st.dirty = false; return Promise.resolve(); }
+      if (empty() && !st.id) { st.dirty = false; devSet('note', key, null); return Promise.resolve(); }
       if (st.saving) { st.again = true; return st.saving; }
       st.dirty = false; status.textContent = 'Saving…';
-      st.saving = api('saveNote', payload()).then(function (r) {
-        st.id = r.note_id; status.textContent = 'Saved ' + String(r.updated_at).slice(11, 16);
+      var p = st.sent = payload();
+      st.saving = api('saveNote', p).then(function (r) {
+        st.id = r.note_id; st.v = r.updated_at; st.fails = 0;
+        if (!st.dirty) devSet('note', key, null);
+        status.textContent = 'Saved ' + String(r.updated_at).slice(11, 16);
       }).catch(function (e) {
-        st.dirty = true; status.textContent = 'Not saved'; lnErr(e);
+        st.dirty = true; status.textContent = 'Not saved'; if (!st.fails++) lnErr(e);
+        if (canRetry(e) && !st.closed) st.timer = setTimeout(save, 8000);
       }).then(function () {
         st.saving = false;
         if (st.again) { st.again = false; st.dirty = true; return save(); }
       });
       return st.saving;
     }
-    function changed() { st.dirty = true; status.textContent = 'Editing…'; clearTimeout(st.timer); st.timer = setTimeout(save, 1500); }
+    function changed() { st.dirty = true; if (!empty() || st.id) devSet('note', key, { p: payload(), v: st.v, s: st.sent, c: st.copy }); status.textContent = 'Editing…'; clearTimeout(st.timer); st.timer = setTimeout(save, 1500); }
     title.addEventListener('input', changed);
     body.addEventListener('input', changed);
     navGo('note', function () { openNote(st.id, backTid); }, function () { st.closed = true; return save(); });
@@ -8049,7 +8358,7 @@ window.WD_KO = {"January":"1월",
       if (!st.id) { leave(); return; }
       armTap(del, 'Tap again to delete', function () {
         clearTimeout(st.timer); st.closed = true;
-        st.dirty = false;
+        st.dirty = false; devSet('note', key, null);
         var here = navHere();
         api('deleteNote', { note_id: st.id }).then(function () { toast('Note deleted.'); if (here()) toNotes(); }).catch(lnErr);
       });
@@ -8150,7 +8459,7 @@ window.WD_KO = {"January":"1월",
   function openPractice(tid, style) {
     navGo('practice:' + tid + ':' + style, function () { openPractice(tid, style); });
     showScreen('screen-loading');
-    navP(api('getPractice', { topic_id: tid, style: style })).then(function (p) { LN.practice = p; LN.shown = 10; renderPractice(); }).catch(function (e) { lnErr(e); if (LN.unit) renderUnit(); });
+    navP(keep('getPractice', { topic_id: tid, style: style })).then(function (p) { LN.practice = p; LN.shown = 10; renderPractice(); }).catch(function (e) { lnErr(e); if (LN.unit) renderUnit(); });
   }
   function renderPractice() {
     var p = LN.practice, vis = {};
@@ -8164,11 +8473,93 @@ window.WD_KO = {"January":"1월",
     var nodes = [head];
     p.questions.slice(0, LN.shown).forEach(function (q, i) { nodes.push(questionCard(q, 'practice', vis, {}, i + 1, p.questions.length, null)); });
     if (p.questions.length > LN.shown) {
-      nodes.push(el('div', { class: 'row', style: 'width:100%;justify-content:center' }, [smallBtn('Show 10 more', function () {
-        var y = window.scrollY; LN.shown += 10; renderPractice(); window.scrollTo(0, y);
-      }, '')]));
+      var more = el('div', { class: 'row', style: 'width:100%;justify-content:center' }, [smallBtn('Show 10 more', function () {
+        p.questions.slice(LN.shown, LN.shown + 10).forEach(function (q, i) {
+          more.parentNode.insertBefore(questionCard(q, 'practice', vis, {}, LN.shown + i + 1, p.questions.length, null), more);
+        });
+        LN.shown += 10;
+        if (p.questions.length <= LN.shown) more.remove();
+      }, '')]);
+      nodes.push(more);
     }
     lnShow(nodes);
+  }
+  var DRAFT_MAX = 40, DRAFT_DAYS = 14, drafts = null;
+  function draftWho() {
+    var b = WD.boot || {}, s = String(b.email || '') + (b.preview ? '|' + b.preview.name : '');
+    return window.WDLang ? WDLang.hash(s) : s;
+  }
+  function draftAll() {
+    if (!drafts) { try { drafts = JSON.parse(localStorage.getItem('wd-drafts') || '{}') || {}; } catch (e) { drafts = {}; } }
+    return drafts;
+  }
+  function draftSave(key, text) {
+    var d = draftAll(), old = Date.now() - DRAFT_DAYS * 86400000;
+    if (String(text).trim()) d[key] = { t: String(text), at: Date.now() }; else delete d[key];
+    Object.keys(d).sort(function (a, b) { return d[b].at - d[a].at; }).forEach(function (k, i) { if (i >= DRAFT_MAX || d[k].at < old) delete d[k]; });
+    try { localStorage.setItem('wd-drafts', JSON.stringify(d)); } catch (e) {  }
+  }
+  function draftBind(field, id) {
+    if (!field) return;
+    var key = draftWho() + ':' + id, had = draftAll()[key];
+    if (had && had.at > Date.now() - DRAFT_DAYS * 86400000) field.value = had.t;
+    field.addEventListener('input', function () { draftSave(key, field.value); });
+  }
+  function draftDrop(id) { var key = draftWho() + ':' + id; if (draftAll()[key]) draftSave(key, ''); }
+  function openMistakes() {
+    navGo('mistakes', openMistakes);
+    showScreen('screen-loading');
+    navP(api('getMistakes')).then(renderMistakes).catch(function (e) { lnErr(e); openLearn(); });
+  }
+  function renderMistakes(d) {
+    var vis = {}, n = d.questions.length;
+    d.visuals.forEach(function (v) { vis[v.visual_id] = v; });
+    var nodes = [el('div', { class: 'card' }, [
+      el('div', { class: 'pc-head' }, [el('h1', { text: 'My mistakes' }), smallBtn('Back to the map', openLearn, 'ghost')]),
+      el('p', { class: 'small-help', text: !d.total ? 'Nothing to try again. Questions you miss in readings, practice and the Daily Dive wait here.'
+        : 'Questions you missed in readings, practice and the Daily Dive. Get one right and it leaves this list.' }),
+      d.plan ? el('p', { class: 'small-help' }, [el('span', { text: 'Questions for your test come first' }), ': ', el('b', { translate: 'no', text: d.plan.title })]) : null,
+      d.total ? el('div', { class: 'chips' }, d.units.map(function (u) { return el('span', { class: 'tag', text: u.topic_id + ' · ' + u.missed }); })) : null])];
+    d.questions.forEach(function (q, i) { nodes.push(questionCard(q, 'practice', vis, {}, i + 1, n, d.reading_titles)); });
+    if (n) nodes.push(el('div', { class: 'row', style: 'width:100%;justify-content:center' }, [
+      smallBtn(d.total > n ? 'Next questions' : 'Update the list', openMistakes, 'primary')]));
+    lnShow(nodes);
+  }
+  function loadNextCard(h) {
+    var card = $('#next-card'), btn = $('#btn-next');
+    if (h.alumni) { card.hidden = true; return; }
+    if (h.teacher) {
+      var last = null;
+      try { last = JSON.parse(localStorage.getItem('wd-last-reading') || 'null'); } catch (e) {  }
+      card.hidden = !(last && last.id);
+      if (!card.hidden) nextShow({ topic_id: last.topic, title: last.title, reading_id: last.id, index: last.i, count: last.n, started: true }, 0);
+      return;
+    }
+    if (card.hidden) { $('#next-h').textContent = 'Continue'; $('#next-text').textContent = 'Finding your place…'; $('#next-sub').hidden = true; $('#next-plan').hidden = true; btn.hidden = true; $('#btn-missed').hidden = true; card.hidden = false; }
+    api('getNextStep').then(function (d) {
+      if (WD.home !== h) return;
+      if (!d.next && !d.missed) { card.hidden = true; return; }
+      nextShow(d.next, d.missed, d.plan);
+    }).catch(function () { if (WD.home === h) card.hidden = true; });
+  }
+  function nextShow(n, missed, plan) {
+    var btn = $('#btn-next'), mb = $('#btn-missed'), pn = $('#next-plan');
+    pn.hidden = !plan;
+    if (plan) {
+      pn.textContent = '';
+      [el('span', { text: 'Your test' }), ': ', el('b', { translate: 'no', text: plan.title }), ' · ', el('span', { text: dLong(plan.date) }), ' · ',
+        el('span', { text: !plan.week_left ? 'this week\'s readings are finished' : plan.week_left + (plan.week_left === 1 ? ' reading' : ' readings') + ' left this week' })
+      ].forEach(function (x) { pn.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+    }
+    $('#next-h').textContent = !n ? 'My mistakes' : n.started ? 'Continue' : 'Start here';
+    $('#next-text').textContent = n ? n.title : 'Every open reading is finished. Try the questions you missed.';
+    $('#next-sub').hidden = !n;
+    if (n) $('#next-sub').textContent = n.topic_id + ' · Reading ' + n.index + ' of ' + n.count;
+    btn.hidden = !n;
+    if (n) { btn.textContent = n.started ? 'Continue' : 'Start'; btn.onclick = function () { openReading(n.reading_id); }; }
+    mb.hidden = !missed;
+    mb.textContent = 'My mistakes (' + missed + ')';
+    mb.classList.toggle('primary', !n);
   }
   function questionCard(q, mode, vis, used, n, total, titles) {
     var card = el('div', { class: 'card qcard', id: 'qc-' + q.q_id });
@@ -8207,6 +8598,7 @@ window.WD_KO = {"January":"1월",
     }
     var row = el('div', { class: 'row' }, [check]);
     area.appendChild(row);
+    draftBind(area.querySelector('textarea, input'), mode + ':' + q.q_id);
     check.addEventListener('click', function () {
       if (q.type === 'numeric') answer = { value: area.querySelector('input').value };
       if (q.type === 'short' || q.type === 'extended') answer = { text: area.querySelector('textarea').value };
@@ -8295,6 +8687,7 @@ window.WD_KO = {"January":"1월",
     card.classList.remove('right', 'wrong');
     card.classList.add(res.correct ? 'right' : 'wrong');
     out.textContent = '';
+    draftDrop(card._ctx.mode + ':' + q.q_id);
     if (q.type === 'mcq') {
       Array.prototype.forEach.call(area.querySelectorAll('.dive-opt'), function (b) {
         var k = b.getAttribute('data-key'); b.disabled = true;
@@ -8308,7 +8701,7 @@ window.WD_KO = {"January":"1월",
     } else if (q.type === 'numeric') {
       var inp = area.querySelector('input'); if (inp) inp.disabled = true;
       out.appendChild(el('p', { class: 'q-verdict' }, [el('strong', { text: res.correct ? '✓ Correct.' : '✗ Not quite.' }),
-        document.createTextNode(' Answer: ' + res.answer + (res.units ? ' ' + res.units : ''))]));
+        document.createTextNode(' Answer: ' + res.answer + (res.units ? ' ' : '')), res.units ? el('span', { text: res.units }) : null]));
       var fb2 = feedbackBox(res.feedback, titles); if (fb2) out.appendChild(fb2);
       if (res.working && res.working.length) out.appendChild(el('details', { class: 'q-ms' }, [el('summary', { text: 'Markscheme' }),
         el('ul', {}, res.working.map(function (w) { return el('li', {}, mdInline(w)); }))]));
@@ -8333,6 +8726,7 @@ window.WD_KO = {"January":"1월",
       el('p', { class: 'small-help', text: 'Tick each point your answer makes. The whale has pre-ticked the ones it thinks you covered: check them yourself. Up to ' + res.max + (res.max === 1 ? ' mark.' : ' marks.') })]);
     var parts = {}, list = el('div', { class: 'ms-list' });
     res.points.forEach(function (pt) {
+      if (!pt.marks) { list.appendChild(el('p', { class: 'small-help ms-note' }, mdInline(pt.text))); return; }
       var part = (/^\(([a-z](?:\)\s*\((?:i|ii|iii|iv))?|[ivx]+)\)/.exec(pt.text) || [])[1] || '';
       if (part && !parts[part.charAt(0)]) { parts[part.charAt(0)] = true; list.appendChild(el('div', { class: 'ms-part', text: 'Part (' + part.charAt(0) + ')' })); }
       var cb = el('input', { type: 'checkbox', value: String(pt.point_no) });
@@ -8391,16 +8785,18 @@ window.WD_KO = {"January":"1월",
     }).catch(function (e) { lnErr(e); openHome(); });
   }
   function wkBackHome() { wkStopTimer(); var a = WK.award; WK.award = null; openHome(a); }
+  function wkTeacherList() { return []; }
   function renderWorkList() {
     var d = WK.list;
     var head = el('div', { class: 'card' }, [
       el('div', { class: 'pc-head' }, [el('h1', { text: 'Homework' }), smallBtn('Back to the island', wkBackHome, 'ghost')]),
-      el('p', { class: 'small-help', text: 'Tasks from your teacher. Answers save as you type; hand in when you are done.' })
+      el('p', { class: 'small-help', text: d.teacher ? 'Teacher view: open a task to see it as your students do. You can answer and hand in to check the marking; nothing is saved.' : 'Tasks from your teacher. Answers save as you type; hand in when you are done.' })
     ]);
     var groups = [['To do', function (w) { return w.status === 'new' || w.status === 'draft'; }],
       ['Waiting for your teacher', function (w) { return w.status === 'submitted'; }],
       ['Marked', function (w) { return w.status === 'marked'; }]];
-    var nodes = [head];
+    var nodes = [head], unsaved = devGet('work');
+    if (d.teacher) { wkShow(nodes.concat(wkTeacherList(d))); return; }
     if (!d.work.length) nodes.push(el('div', { class: 'card' }, [el('p', { text: 'Nothing set right now. Enjoy the calm water!' })]));
     groups.forEach(function (g) {
       var items = d.work.filter(g[1]);
@@ -8411,6 +8807,7 @@ window.WD_KO = {"January":"1월",
         if (w.overdue) tags.push(el('span', { class: 'tag miss', text: 'Overdue' }));
         if (w.late) tags.push(el('span', { class: 'tag', text: 'Late' }));
         if (w.status === 'draft') tags.push(el('span', { class: 'tag', text: 'Started' }));
+        if (unsaved[w.assign_id] && g[0] === 'To do') tags.push(el('span', { class: 'tag miss', text: 'Not saved yet: open it to save' }));
         if (w.timer_min) tags.push(el('span', { class: 'tag', text: w.timer_min + ' min timer' }));
         if (w.score) tags.push(el('span', { class: 'tag ok', text: w.score.got + ' / ' + w.score.max }));
         if (w.comment) tags.push(el('span', { class: 'tag', text: '💬 Comment' }));
@@ -8424,13 +8821,56 @@ window.WD_KO = {"January":"1월",
     });
     wkShow(nodes);
   }
+  function wkKeep() {
+    if (!WK.cur || WK.cur.read_only || WK.cur.trial) return;
+    var kept = WK.kept && Object.keys(WK.kept).length;
+    devSet('work', WK.cur.assign_id, WK.dirty || WK.saving || kept ? { a: WK.answers, b: WK.base, s: WK.sent, k: WK.kept } : null);
+  }
+  function wkJ(a) { return a ? String(a.key || a.value || a.text || '').replace(/\r\n/g, '\n') : ''; }
+  function wkMerge(theirs) {
+    var out = {}, base = WK.base || {}, sent = WK.sent || {}, kept = WK.kept || (WK.kept = {}), seen = {}, changed = false;
+    [WK.answers, theirs].forEach(function (x) { Object.keys(x).forEach(function (id) { seen[id] = true; }); });
+    Object.keys(seen).forEach(function (id) {
+      var m = wkJ(WK.answers[id]), t = wkJ(theirs[id]), b = wkJ(base[id]);
+      if (m === t || (m !== b && (t === b || (WK.sent && t === wkJ(sent[id]))))) { if (WK.answers[id]) out[id] = WK.answers[id]; return; }
+      if (theirs[id]) out[id] = theirs[id];
+      changed = true;
+      if (m !== b && m && WK.answers[id].text) kept[id] = WK.answers[id].text;
+    });
+    WK.answers = out; WK.base = theirs; WK.sent = null;
+    WK.dirty = Object.keys(seen).some(function (id) { return wkJ(out[id]) !== wkJ(theirs[id]); });
+    return changed;
+  }
+  function wkConflict(aid) {
+    return api('openWork', { assign_id: aid }).then(function (d) {
+      if (!WK.cur || WK.cur.assign_id !== aid) return null;
+      var top = NAV.stack[NAV.stack.length - 1], there = !!top && top.key === 'work:' + aid;
+      if (d.status === 'submitted' || d.status === 'marked') { WK.dirty = true; wkKeep(); WK.dirty = false; if (there) openWorkItem(aid); return null; }
+      WK.cur.version = d.version;
+      var changed = wkMerge(d.answers || {});
+      wkKeep();
+      if (changed && there) { toast(WK.cur.group ? 'Someone in your group saved too. Both versions are here now.' : 'Answers from your other device are here now.'); renderWorkItem(); }
+      return { changed: changed };
+    });
+  }
   function openWorkItem(aid) {
     navGo('work:' + aid, function () { openWorkItem(aid); }, function () { wkStopTimer(); return WK.handing ? null : wkFlush(); });
     wkStopTimer();
     showScreen('screen-loading');
     navP(api('openWork', { assign_id: aid })).then(function (d) {
-      WK.cur = d; WK.answers = d.answers || {}; WK.dirty = false; WK.offset = d.server_ms - Date.now();
+      clearTimeout(WK.saveT);
+      var x = d.read_only || d.trial ? null : devGet('work')[aid];
+      WK.cur = d; WK.answers = d.answers || {}; WK.base = Object.assign({}, WK.answers); WK.sent = null; WK.kept = {}; WK.fails = 0; WK.dirty = false; WK.offset = d.server_ms - Date.now();
+      if (x && wkHandedIn()) {
+        Object.keys(x.a || {}).forEach(function (id) { var t = x.a[id].text; if (t && wkJ(x.a[id]) !== wkJ(WK.answers[id])) WK.kept[id] = t; });
+        Object.keys(x.k || {}).forEach(function (id) { WK.kept[id] = WK.kept[id] || x.k[id]; });
+        if (!Object.keys(WK.kept).length) devSet('work', aid, null);
+      } else if (x) {
+        WK.answers = x.a || {}; WK.base = x.b || {}; WK.sent = x.s || null; WK.kept = x.k || {};
+        wkMerge(d.answers || {});
+      }
       renderWorkItem();
+      if (WK.dirty) { toast('Answers kept on this device are back.'); wkChanged(); } else wkKeep();
     }).catch(function (e) { lnErr(e); openWorkList(); });
   }
   function wkHandedIn() { return WK.cur && (WK.cur.status === 'submitted' || WK.cur.status === 'marked'); }
@@ -8446,6 +8886,9 @@ window.WD_KO = {"January":"1월",
       head.appendChild(el('p', { class: 'small-help' }, [el('strong', { text: 'Group ' + d.group.name + ': ' }),
         document.createTextNode(d.group.members.map(function (m) { return m.name + (m.role ? ' (' + m.role + ')' : ''); }).join(', ') + '. One hand-in for the whole group; anyone can edit.')]));
     }
+    if (d.trial) head.appendChild(el('p', { class: 'small-help', text: 'Teacher view: nothing is saved.' }));
+    if (d.trial && d.type === 'group') head.appendChild(el('p', { class: 'small-help', text: 'Students see their group and its members here.' }));
+    if (d.trial && d.reveal === 'after_due') head.appendChild(el('p', { class: 'small-help', text: 'Students see the answers only after the due date.' }));
     if (d.read_only) head.appendChild(el('p', { class: 'small-help', text: 'Preview: nothing is saved.' }));
     var timer = null;
     if (!done && d.deadline && d.deadline.timer_end) {
@@ -8456,6 +8899,7 @@ window.WD_KO = {"January":"1월",
     }
     var nodes = [head];
     if (done && d.review) nodes.push(wkReviewHead(d.review));
+    if (done && d.trial) nodes[nodes.length - 1].appendChild(el('div', { class: 'row' }, [smallBtn('Try it again', function () { openWorkItem(d.assign_id); }, 'primary')]));
     var reviewBy = {};
     if (done && d.review && d.review.items) d.review.items.forEach(function (it) { reviewBy[it.q_id] = it; });
     d.questions.forEach(function (q, i) { nodes.push(wkQuestion(q, i + 1, d.questions.length, locked, reviewBy[q.q_id])); });
@@ -8486,7 +8930,8 @@ window.WD_KO = {"January":"1월",
     return String(a.text || '').trim().length >= 2;
   }
   function wkChanged() {
-    WK.dirty = true;
+    if (WK.cur.trial) return;
+    WK.dirty = true; wkKeep();
     if (WK.statusEl) WK.statusEl.textContent = 'Saving soon…';
     clearTimeout(WK.saveT);
     WK.saveT = setTimeout(function () { wkFlush().catch(function () {}); }, 1500);
@@ -8496,38 +8941,76 @@ window.WD_KO = {"January":"1월",
     if (WK.saving) return WK.saving.then(function () { return WK.dirty ? wkFlush() : null; });
     if (!WK.dirty || !WK.cur || wkHandedIn() || WK.cur.read_only) return Promise.resolve(null);
     WK.dirty = false;
-    var aid = WK.cur.assign_id;
-    WK.saving = api('saveWork', { assign_id: aid, answers: WK.answers, version: WK.cur.version }).then(function (r) {
-      WK.saving = null;
+    var aid = WK.cur.assign_id, sent = Object.assign({}, WK.answers);
+    WK.saving = api('saveWork', { assign_id: aid, answers: sent, version: WK.cur.version }).then(function (r) {
+      WK.saving = null; WK.fails = 0; WK.base = sent; WK.sent = null;
       if (WK.cur && WK.cur.assign_id === aid) WK.cur.version = r.version;
       if (WK.statusEl) WK.statusEl.textContent = 'Saved.';
+      wkKeep();
       return r;
     }, function (e) {
       WK.saving = null; WK.dirty = true;
       if (WK.statusEl) WK.statusEl.textContent = 'Not saved yet.';
-      if (e && e.code === 'CONFLICT') { toast('Someone in your group saved first. Loading their version…', true); openWorkItem(aid); }
-      else lnErr(e);
-      throw e;
+      if (e && e.code === 'CONFLICT' && (WK.meets = (WK.meets || 0) + 1) < 4) {
+        return wkConflict(aid).then(function (x) { return x && WK.dirty ? wkFlush() : null; }).then(function (r) { WK.meets = 0; if (WK.statusEl) WK.statusEl.textContent = WK.dirty ? 'Not saved yet.' : 'Saved.'; return r; }, wkFailed);
+      }
+      return wkFailed(e);
     });
     return WK.saving;
   }
-  function wkSubmit(btn) {
+  function wkFailed(e) {
+    WK.meets = 0; WK.dirty = true; wkKeep();
+    if (e && e.code === 'DONE' && WK.cur) { var top = NAV.stack[NAV.stack.length - 1], aid = WK.cur.assign_id; WK.dirty = false; if (top && top.key === 'work:' + aid) openWorkItem(aid); throw e; }
+    if (canRetry(e)) {
+      WK.sent = Object.assign({}, WK.sent || {}, WK.answers); wkKeep();
+      clearTimeout(WK.saveT);
+      WK.saveT = setTimeout(function () { wkFlush().catch(function () {}); }, 8000);
+    }
+    if (!WK.fails) lnErr(e);
+    WK.fails = (WK.fails || 0) + 1;
+    throw e;
+  }
+  function wkSubmit(btn, timeUp) {
+    if (WK.handing) return;
     if (btn) btn.disabled = true;
+    if (WK.cur.trial) {
+      var stay = navHere(), cur = WK.cur;
+      api('tryWork', { assign_id: cur.assign_id, answers: WK.answers }).then(function (r) {
+        if (!stay() || WK.cur !== cur) return;
+        cur.status = r.status; cur.review = r.review;
+        toast('Checked. Nothing was saved.'); renderWorkItem();
+      }).catch(function (e) { if (btn) btn.disabled = false; lnErr(e); });
+      return;
+    }
     clearTimeout(WK.saveT);
     WK.handing = true;
-    var here = navHere();
+    var here = navHere(), aid = WK.cur.assign_id, meets = 0;
     var go = function () {
-      var aid = WK.cur.assign_id;
+      clearTimeout(WK.saveT);
       return api('saveWork', { assign_id: aid, answers: WK.answers, version: WK.cur.version, final: true }).then(function (r) {
-        WK.dirty = false; wkStopTimer();
+        WK.dirty = false; WK.saving = null; wkKeep(); wkStopTimer();
         if (r.award && r.award.granted > 0) { WK.award = r.award; toast('Handed in! +' + r.award.granted + ' XP'); } else toast('Handed in!');
         if (here()) openWorkItem(aid);
+      }).catch(function (e) {
+        if (!e || e.code !== 'CONFLICT' || ++meets > 3) throw e;
+        return wkConflict(aid).then(function (x) {
+          if (!x) return null;
+          if (!x.changed || timeUp) return go();
+          toast('A newer version was saved. Check it, then hand in.', true);
+          return null;
+        });
       });
     };
     (WK.saving ? WK.saving.catch(function () {}) : Promise.resolve()).then(go).catch(function (e) {
       if (btn) btn.disabled = false;
-      if (e && e.code === 'CONFLICT' && here()) { toast('Someone in your group saved first. Check their version, then hand in.', true); openWorkItem(WK.cur.assign_id); }
-      else lnErr(e);
+      if (e && e.code === 'DONE' && here()) { WK.dirty = false; wkStopTimer(); toast('This has already been handed in.'); openWorkItem(aid); return; }
+      if (canRetry(e)) { WK.sent = Object.assign({}, WK.answers); WK.dirty = true; wkKeep(); }
+      if (timeUp && canRetry(e) && here()) {
+        if (WK.statusEl) WK.statusEl.textContent = 'Time is up, but your answers are not handed in yet. Trying again…';
+        setTimeout(function () { if (here() && WK.cur && WK.cur.assign_id === aid && !wkHandedIn()) wkSubmit(null, true); }, 5000);
+        return;
+      }
+      lnErr(e);
     }).then(function () { WK.handing = false; });
   }
   function wkStartTimer(node) {
@@ -8537,11 +9020,12 @@ window.WD_KO = {"January":"1월",
       var m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
       node.textContent = left > 0 ? '⏱ ' + m + ':' + ('0' + s).slice(-2) + ' left' : '⏱ Time is up';
       node.classList.toggle('low', left < 60000);
-      if (left <= 0 && !fired && !WK.cur.read_only) { fired = true; wkStopTimer(); toast('Time is up: handing in your answers.'); wkSubmit(null); }
+      if (left <= 0 && !fired && !WK.cur.read_only) { fired = true; wkStopTimer(); toast('Time is up: handing in your answers.'); wkSubmit(null, true); }
     }
     tick();
     WK.timerI = setInterval(tick, 1000);
   }
+  window.addEventListener('online', function () { if (WK.dirty && WK.cur && !WK.handing) wkFlush().catch(function () {}); });
   function wkStopTimer() { if (WK.timerI) { clearInterval(WK.timerI); WK.timerI = 0; } }
   function wkQuestion(q, n, total, locked, rev, S) {
     S = S || { answers: WK.answers, changed: wkChanged };
@@ -8579,6 +9063,17 @@ window.WD_KO = {"January":"1월",
       ta.addEventListener('input', function () { S.answers[q.q_id] = { text: ta.value }; S.changed(); });
       card.appendChild(ta);
     }
+    var own = S.answers === WK.answers && WK.kept && WK.kept[q.q_id];
+    if (own) {
+      var note = el('div', { class: 'q-fb wk-own' }, [el('p', {}, [el('strong', { text: 'Your own text, not in the answer above:' })]), el('p', { style: 'white-space:pre-wrap', text: own, translate: 'no' })]);
+      var gone = function () { delete WK.kept[q.q_id]; note.remove(); wkKeep(); };
+      note.appendChild(el('div', { class: 'row' }, [locked ? null : smallBtn('Add it to the answer', function () {
+        var now = (S.answers[q.q_id] || {}).text || '', all = (now ? now + '\n\n' : '') + own;
+        if (all.length > 4000) { toast('The answer would be too long. Copy the part you need.', true); return; }
+        S.answers[q.q_id] = { text: all }; card.querySelector('textarea').value = all; gone(); S.changed();
+      }, 'primary'), smallBtn('Remove it', gone, 'ghost')]));
+      card.appendChild(note);
+    }
     if (rev) card.appendChild(wkReviewItem(q, rev, S.mock));
     return card;
   }
@@ -8602,20 +9097,24 @@ window.WD_KO = {"January":"1월",
     var scoreTxt = it.score === null || it.score === undefined ? (mock ? 'Mark it yourself: tick the points you made' : 'Waiting for your teacher') + (!mock && it.suggested !== undefined ? ' (suggested ' + it.suggested + ' / ' + it.max + ')' : '') : it.score + ' / ' + it.max;
     box.appendChild(el('p', { class: 'q-verdict' }, [el('strong', { text: scoreTxt })]));
     if (it.type === 'mcq' && it.correct_text) box.appendChild(el('p', {}, [document.createTextNode('Answer: ')].concat(mdInline(it.correct_text))));
-    if (it.type === 'numeric') box.appendChild(el('p', { text: 'Answer: ' + it.correct_value + (it.units ? ' ' + it.units : '') }));
+    if (it.type === 'numeric') box.appendChild(el('p', {}, [document.createTextNode('Answer: ' + it.correct_value + (it.units ? ' ' : '')), it.units ? el('span', { text: it.units }) : null]));
     if (it.explanation && it.type === 'mcq') box.appendChild(el('p', { class: 'q-expl' }, mdInline(it.explanation)));
     if ((it.type === 'short' || it.type === 'extended') && it.points.length) {
-      var list = el('div', { class: 'ms-list' }), self = it.self || [];
+      var list = el('div', { class: 'ms-list' }), self = it.self || [], ticks = mock && MK.ticks[q.q_id];
       it.points.forEach(function (pt) {
+        if (!pt.marks) { list.appendChild(el('p', { class: 'small-help ms-note' }, mdInline(pt.text))); return; }
         var cb = el('input', { type: 'checkbox', value: String(pt.point_no) });
-        cb.checked = self.length ? self.indexOf(pt.point_no) >= 0 : pt.hit;
+        cb.checked = ticks ? ticks.indexOf(pt.point_no) >= 0 : self.length ? self.indexOf(pt.point_no) >= 0 : pt.hit;
         list.appendChild(el('label', { class: 'check ms-pt' + (pt.hit ? ' sug' : '') }, [cb, el('span', {}, mdInline(pt.text)), pt.marks > 1 ? el('span', { class: 'tag', text: pt.marks + ' marks' }) : null]));
       });
       var det = el('details', { class: 'q-ms' }, [el('summary', { text: 'Markscheme: tick the points you made' }),
         el('p', { class: 'small-help', text: mock ? 'The whale pre-ticked the points it thinks you made. Check each one: your ticks give your mark.' : 'The whale pre-ticked the points it thinks you made. Your ticks help your teacher; your teacher sets the mark.' }), list]);
       if (it.model) det.appendChild(el('p', {}, [el('strong', { text: 'Model answer: ' })].concat(mdInline(it.model))));
-      if (mock && (it.score === null || it.score === undefined)) { det.open = true; list.setAttribute('data-mock-q', q.q_id); }
-      else if (it.score === null || it.score === undefined) {
+      if (mock && (it.score === null || it.score === undefined)) {
+        det.open = true; list.setAttribute('data-mock-q', q.q_id);
+        list.addEventListener('change', function () { MK.ticks[q.q_id] = Array.prototype.filter.call(list.querySelectorAll('input'), function (c) { return c.checked; }).map(function (c) { return +c.value; }); mkSaveLocal(true); });
+      }
+      else if ((it.score === null || it.score === undefined) && !WK.cur.trial) {
         var save = smallBtn('Save my ticks', function () {
           var ticked = Array.prototype.filter.call(list.querySelectorAll('input'), function (c) { return c.checked; }).map(function (c) { return +c.value; });
           save.disabled = true;
@@ -8628,7 +9127,7 @@ window.WD_KO = {"January":"1월",
     }
     return box;
   }
-  var MK = { prep: null, pick: {}, style: 'mixed', count: 10, pace: 'exam', paper: null, answers: {}, timerI: 0, offset: 0, result: null, award: null };
+  var MK = { prep: null, pick: {}, style: 'mixed', count: 10, pace: 'exam', paper: null, answers: {}, ticks: {}, timerI: 0, offset: 0, result: null, award: null };
   var MK_THEMES = { A: 'Unity and diversity', B: 'Form and function', C: 'Interaction and interdependence', D: 'Continuity and change' };
   function openExamPrep() {
     navGo('exam', openExamPrep);
@@ -8697,7 +9196,7 @@ window.WD_KO = {"January":"1월",
       start.disabled = true;
       var here = navHere();
       api('startMock', { topic_ids: ids, style: MK.style, count: MK.count, pace: MK.pace }).then(function (p) {
-        MK.paper = p; MK.answers = {}; MK.result = null; MK.offset = p.server_ms - Date.now();
+        MK.paper = p; MK.answers = {}; MK.ticks = {}; MK.result = null; MK.offset = p.server_ms - Date.now();
         mkSaveLocal();
         if (here()) renderMockPaper();
       }).catch(function (e) { start.disabled = false; lnErr(e); });
@@ -8726,7 +9225,7 @@ window.WD_KO = {"January":"1월",
   function lnShowIn(nodes) { lnShow(nodes); }
   function mkSaveLocal(handedIn) {
     try {
-      localStorage.setItem('wd-mock', JSON.stringify({ id: MK.paper.mock_id, who: MK.prep.uid, a: MK.answers, p: MK.paper, off: MK.offset, f: handedIn === true }));
+      localStorage.setItem('wd-mock', JSON.stringify({ id: MK.paper.mock_id, who: MK.prep.uid, a: MK.answers, p: MK.paper, off: MK.offset, f: handedIn === true, t: MK.ticks }));
     } catch (e) {  }
   }
   function mkClearLocal() { try { localStorage.removeItem('wd-mock'); } catch (e) {  } }
@@ -8743,7 +9242,7 @@ window.WD_KO = {"January":"1월",
     if (!x) return null;
     var b = el('button', { type: 'button', class: 'btn primary', text: x.f ? 'Finish marking' : 'Continue' });
     b.addEventListener('click', function () {
-      MK.paper = x.p; MK.answers = x.a || {}; MK.offset = x.off || 0; MK.result = null;
+      MK.paper = x.p; MK.answers = x.a || {}; MK.ticks = x.t || {}; MK.offset = x.off || 0; MK.result = null;
       if (x.f) mkFinish(b); else renderMockPaper();
     });
     return el('div', { class: 'card' }, [el('h2', { text: 'Your paper in progress' }),
@@ -8851,7 +9350,11 @@ window.WD_KO = {"January":"1월",
           MK.result = Object.assign({}, MK.result, res);
           if (res.award && res.award.granted > 0) MK.award = res.award;
           if (here()) renderMockReview();
-        }).catch(function (e) { fin.disabled = false; lnErr(e); });
+        }).catch(function (e) {
+          fin.disabled = false;
+          if (e && e.code === 'DONE') { mkClearLocal(); if (here()) { openExamPrep(); toast('This paper is already marked. Your result is in the list.'); } return; }
+          lnErr(e);
+        });
       });
       nodes.push(el('div', { class: 'card wk-foot' }, [el('p', { class: 'small-help wk-save', text: 'Your ticks give your mark.' }), el('div', { class: 'row' }, [fin])]));
     }
@@ -8997,7 +9500,8 @@ window.WD_KO = {"January":"1월",
       if (!title.value.trim()) { toast('Give your post a title.', true); title.focus(); return; }
       post.disabled = true;
       var here = navHere();
-      api('postThread', { board_id: BD.board, title: title.value, body: body.value }).then(function (r) {
+      api('postThread', once('post', { board_id: BD.board, title: title.value, body: body.value })).then(function (r) {
+        onceDone('post');
         BD.draft[BD.board] = { title: '', body: '' };
         toast('Posted.');
         if (here()) bdOpenThread(r.thread_id);
@@ -9019,7 +9523,7 @@ window.WD_KO = {"January":"1월",
     var nodes = [bdHead([tabs]), bdCompose()];
     if (!d.threads.length) nodes.push(el('div', { class: 'card' }, [el('p', { text: 'No posts yet. Start the first one!' })]));
     d.threads.forEach(function (t) {
-      var open = el('button', { type: 'button', class: 'bd-title linkish', text: t.title });
+      var open = el('button', { type: 'button', class: 'bd-title linkish', text: t.title, translate: 'no' });
       open.addEventListener('click', function () { bdOpenThread(t.id); });
       var replies = el('button', { type: 'button', class: 'bd-chip ghost', text: '💬 ' + (t.replies ? t.replies + (t.replies === 1 ? ' reply' : ' replies') : 'Reply') });
       replies.addEventListener('click', function () { bdOpenThread(t.id); });
@@ -9039,7 +9543,7 @@ window.WD_KO = {"January":"1월",
     var d = BD.thread, t = d.thread, L = BD.meta.limits;
     var head = el('div', { class: 'card' }, [el('div', { class: 'pc-head' }, [el('span', { class: 'small-help', text: bdBoardName(d.board_id) }),
       smallBtn('All posts', function () { openBoards(d.board_id); }, 'ghost')])]);
-    var nodes = [head, el('article', { class: 'card bd-post' }, [bdByline(t), el('h1', { class: 'bd-h', text: t.title }), t.body ? bdText(t.body) : null,
+    var nodes = [head, el('article', { class: 'card bd-post' }, [bdByline(t), el('h1', { class: 'bd-h', text: t.title, translate: 'no' }), t.body ? bdText(t.body) : null,
       el('div', { class: 'bd-foot' }, [bdReactions(t), bdTools(t, function () { openBoards(d.board_id); })])])];
     if (d.replies.length) nodes.push(el('h2', { class: 'bd-sub', text: d.replies.length + (d.replies.length === 1 ? ' reply' : ' replies') }));
     d.replies.forEach(function (r) {
@@ -9047,12 +9551,14 @@ window.WD_KO = {"January":"1월",
     });
     if (d.can_post) {
       var box = el('textarea', { rows: '3', maxlength: String(L.reply), placeholder: 'Write a reply…', 'aria-label': 'Your reply' });
+      box.value = BD.draft['r:' + t.id] || '';
+      box.addEventListener('input', function () { BD.draft['r:' + t.id] = box.value; });
       var send = el('button', { type: 'button', class: 'btn primary', text: 'Reply' });
       send.addEventListener('click', function () {
         if (!box.value.trim()) { box.focus(); return; }
         send.disabled = true;
         var here = navHere();
-        api('postReply', { thread_id: t.id, body: box.value }).then(function () { if (here()) bdOpenThread(t.id); })
+        api('postReply', once('reply', { thread_id: t.id, body: box.value })).then(function () { onceDone('reply'); delete BD.draft['r:' + t.id]; if (here()) bdOpenThread(t.id); })
           .catch(function (e) { send.disabled = false; toast(e.message || 'Could not reply.', true); });
       });
       nodes.push(el('div', { class: 'card' }, [box, bdCounter(box, L.reply), el('div', { class: 'row' }, [send])]));
@@ -9066,7 +9572,8 @@ window.WD_KO = {"January":"1월",
     initScenes();
     navInit();
     tabKeyboard();
-    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) applyPrefs({ reduce_motion: true }); } catch (e) {  }
+    try { if (prefersStill()) applyPrefs({}); } catch (e) {  }
+    document.addEventListener('keydown', modalTab);
     if (window.WDLang) WDLang.init();
     $('#btn-settings').addEventListener('click', openSettings);
     $('#set-cancel').addEventListener('click', closeSettings);
@@ -9077,6 +9584,7 @@ window.WD_KO = {"January":"1월",
     $('#pin-form').addEventListener('submit', submitPin);
     $('#btn-dive').addEventListener('click', openDive);
     $('#btn-learn').addEventListener('click', openLearn);
+    $('#btn-missed').addEventListener('click', openMistakes);
     $('#btn-work').addEventListener('click', openWorkList);
     $('#btn-exam').addEventListener('click', openExamPrep);
     $('#btn-board').addEventListener('click', function () { openBoards(); });
@@ -9123,6 +9631,7 @@ window.WD_KO = {"January":"1월",
       b.addEventListener('click', function () { setCupPeriod(b.getAttribute('data-period')); });
     });
     $('#btn-shop').addEventListener('click', openShop);
+    $('#btn-mail-inbox').addEventListener('click', function () { openAdminPanel('messages'); });
     $('#shop-back').addEventListener('click', function () { openHome(); });
     $('#shop-action').addEventListener('click', shopAction);
     Array.prototype.forEach.call(document.querySelectorAll('#screen-shop [data-slot]'), function (b) {
