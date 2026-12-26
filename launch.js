@@ -13,28 +13,8 @@
   if (!q.has('help') && (installed || (!get('sessionStorage', KEY) && (q.has('go') || before)))) {
     document.documentElement.className = 'going';
     WD.start = function () {};
-    var student = q.get('go') === 'student' && WD.student;
-    // Chromium apps can hold the app inside this page, so no address bar shows. Safari and Firefox can't share the sign-in with a frame.
-    if (WD.frame && installed && !student && !ios && /Chrome\//.test(ua)) WD.start = hold;
-    else location.replace(student ? WD.student : WD.app);
+    location.replace(q.get('go') === 'student' && WD.student ? WD.student : WD.app);
     return;
-  }
-
-  // The app tells us when it has started. If it doesn't (signed out, or offline), offer the normal way in.
-  function hold() {
-    var ko = /^ko/.test(navigator.language), main = document.getElementById('main'), f = document.createElement('iframe');
-    var help = document.createElement('div');
-    f.className = 'app'; f.title = document.title; f.allow = 'autoplay; clipboard-write; fullscreen'; f.src = WD.app;
-    help.className = 'card signin'; help.hidden = true;
-    help.innerHTML = '<h2>' + (ko ? '학교 계정으로 로그인해 주세요' : 'Sign in with your school account') + '</h2><p>' +
-      (ko ? '앱이 열리지 않으면 아래 버튼을 눌러 로그인하세요. 그다음 앱을 닫고 다시 여세요.' : 'If the app doesn\'t open, tap the button and sign in. Then close the app and open it again.') +
-      '</p><a class="btn" href="' + WD.app + '">' + (ko ? '로그인' : 'Sign in') + '</a>';
-    main.textContent = ''; main.appendChild(help); document.body.appendChild(f);
-    var wait = setTimeout(function () { help.hidden = false; document.documentElement.className = 'stuck'; }, 15000);
-    addEventListener('message', function (e) {
-      if (e.source === window || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || e.data.wd !== 'ready') return;
-      clearTimeout(wait); help.hidden = true; document.documentElement.className = 'held'; f.focus();
-    });
   }
 
   // 2. Showing the steps.
