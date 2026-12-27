@@ -4,129 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whale's Dream</title>
-<meta name="description" content="Open Whale's Dream and add it to your home screen.">
+<meta name="description" content="Put Whale's Dream on your phone or computer.">
 <meta name="theme-color" content="#4A6FB5">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-title" content="Whale's Dream">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="stylesheet" href="launch.css">
 <script>
-  // The app itself (Google Apps Script, school accounts only).
-  var APP = 'https://script.google.com/a/macros/gafl.hs.kr/s/AKfycbzC3Ai5HJMBDh4jQNvKaegfA2yNBx9VRu1aBHhDBn3P6F8KBmjMHo8ZCTuQG1Xn-NMO/exec';
-  // Opened from the home-screen icon (Android adds ?go=1), or set up before: go straight to the app.
-  (function () {
-    var q = new URLSearchParams(location.search), done = false;
-    try { done = localStorage.getItem('wd-home') === '1'; } catch (e) { /* private mode */ }
-    if (!q.has('help') && (q.has('go') || done)) { document.documentElement.className = 'going'; location.replace(APP); }
-  })();
+  var WD = {
+    "page": "index.html",
+    "app": "https://script.google.com/a/macros/gafl.hs.kr/s/AKfycbzC3Ai5HJMBDh4jQNvKaegfA2yNBx9VRu1aBHhDBn3P6F8KBmjMHo8ZCTuQG1Xn-NMO/exec",
+    "manifest": "manifest.webmanifest",
+    "icon": "icons/icon-180.png",
+    "teacher": false
+};
 </script>
-<style>
-  :root { --sky0: #EAF4F8; --sky1: #BFDDEA; --sea0: #2E4E7E; --sea1: #1B2D4F; --whale: #4A6FB5; --coral: #F08A5D; --belly: #F3EEE6; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { font: 17px/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--sea1);
-    background: linear-gradient(var(--sky1), var(--sky0) 320px) no-repeat, var(--sky0); min-height: 100vh; }
-  main { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
-  .hero { text-align: center; }
-  .hero img { width: 112px; height: 112px; border-radius: 26px; border: 3px solid var(--sea1); box-shadow: 0 5px 0 var(--sea0); image-rendering: pixelated; }
-  h1 { font-size: 1.8rem; margin: 14px 0 4px; }
-  .lead { margin: 0 0 18px; color: var(--sea0); }
-  .card { background: var(--belly); border: 3px solid var(--sea1); border-radius: 14px; box-shadow: 0 5px 0 #8FBFD9; padding: 16px 18px; margin: 16px 0; }
-  .card h2 { font-size: 1.15rem; margin: 0 0 8px; }
-  ol { margin: 0; padding-left: 1.3rem; }
-  li { margin: 8px 0; }
-  .btn { display: block; width: 100%; text-align: center; font: 800 1.1rem system-ui, sans-serif; text-decoration: none; cursor: pointer;
-    padding: 14px; border-radius: 12px; border: 3px solid var(--sea1); box-shadow: 0 4px 0 var(--sea1); background: var(--coral); color: var(--sea1); }
-  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sea1); }
-  .ico { display: inline-flex; vertical-align: middle; width: 26px; height: 26px; border: 2px solid var(--sea0); border-radius: 6px; align-items: center; justify-content: center; background: #fff; }
-  .ico svg { width: 16px; height: 16px; }
-  .small { font-size: 0.9rem; color: var(--sea0); }
-  .plat { display: none; }
-  .is-ios .plat.ios, .is-android .plat.android, .is-other .plat.other { display: block; }
-  .b { display: none; }
-  .br-chrome .b-chrome, .br-edge .b-edge, .br-safari .b-safari, .br-other .b-other { display: block; }
-  details summary { cursor: pointer; margin-top: 8px; }
-  .going main { display: none; }
-  .going body::after { content: "Opening Whale's Dream…"; display: block; text-align: center; padding-top: 40vh; font-weight: 700; }
-  a { color: var(--sea0); }
-</style>
+<script src="launch.js"></script>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img src="icons/icon-180.png" alt="" width="112" height="112">
-    <h1>Whale's Dream</h1>
-    <p class="lead">IB Biology on your own island. Sign in with your <b>school Google account</b>.</p>
-  </div>
-
-  <div class="card plat ios">
-    <h2>1. Put it on your home screen (iPhone / iPad)</h2>
-    <ol>
-      <li>Open this page in <b>Safari</b>.</li>
-      <li>Tap the <b>Share</b> button
-        <span class="ico" aria-label="Share icon"><svg viewBox="0 0 16 16" fill="none" stroke="#2E4E7E" stroke-width="1.6"><path d="M8 10V1.5M5 4.5l3-3 3 3"/><path d="M4.5 7H3v7.5h10V7h-1.5"/></svg></span>
-        (at the bottom, or at the top on iPad).</li>
-      <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-    </ol>
-  </div>
-
-  <div class="card plat android">
-    <h2>1. Put it on your home screen (Android)</h2>
-    <ol>
-      <li>Open this page in <b>Chrome</b>.</li>
-      <li>Tap the menu
-        <span class="ico" aria-label="Menu icon"><svg viewBox="0 0 16 16" fill="#2E4E7E"><circle cx="8" cy="3" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="8" cy="13" r="1.6"/></svg></span>
-        at the top right.</li>
-      <li>Tap <b>Add to Home screen</b>, then <b>Add</b>. (On Samsung Internet: menu <b>☰</b> → <b>Add page to</b> → <b>Home screen</b>.)</li>
-    </ol>
-  </div>
-
-  <div class="card plat other">
-    <h2>1. Put it on your computer (Windows or Mac)</h2>
-    <ol class="b b-chrome">
-      <li>In <b>Chrome</b>, click the menu <span class="ico" aria-label="Menu icon"><svg viewBox="0 0 16 16" fill="#2E4E7E"><circle cx="8" cy="3" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="8" cy="13" r="1.6"/></svg></span> at the top right.</li>
-      <li>Choose <b>Cast, save and share</b> → <b>Install page as app…</b> (older Chrome: <b>Create shortcut…</b>).</li>
-      <li>Click <b>Install</b> (or <b>Create</b>). The whale appears on your desktop and in the Start menu or Launchpad.</li>
-    </ol>
-    <ol class="b b-edge">
-      <li>In <b>Edge</b>, click the menu <b>⋯</b> at the top right.</li>
-      <li>Choose <b>Apps</b> → <b>Install this site as an app</b>, then <b>Install</b>.</li>
-      <li>Tick <b>Pin to taskbar</b> or <b>Create desktop shortcut</b> if Edge asks.</li>
-    </ol>
-    <ol class="b b-safari">
-      <li>In <b>Safari</b> on a Mac, open the <b>File</b> menu.</li>
-      <li>Choose <b>Add to Dock…</b>, then <b>Add</b>. The whale appears in your Dock.</li>
-      <li>The first time, sign in with your school account inside it (Safari keeps Dock apps signed in separately).</li>
-    </ol>
-    <p class="small b b-other">Use <b>Chrome</b> or <b>Edge</b> to install it with the whale icon, or bookmark the app after you open it.</p>
-    <details class="small"><summary>Steps for a different browser</summary>
-      <p><b>Chrome:</b> ⋮ → Cast, save and share → Install page as app. <b>Edge:</b> ⋯ → Apps → Install this site as an app. <b>Safari (Mac):</b> File → Add to Dock.</p>
-    </details>
-  </div>
-
-  <div class="card">
-    <h2>2. Open the app</h2>
-    <p>From now on, the whale icon opens Whale's Dream straight away.</p>
-    <a class="btn" id="go" href="#">Open Whale's Dream</a>
-    <p class="small">The first time, sign in with your <b>@gafl.hs.kr</b> account if Google asks. Personal Gmail accounts will not work.</p>
-  </div>
-
-  <p class="small" style="text-align:center">Need these steps again? Open this page with <code>?help</code> at the end.</p>
-</main>
-<script>
-  (function () {
-    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var force = new URLSearchParams(location.search).get('plat'); // for checking the page on a computer
-    var br = /Edg\//.test(ua) ? 'edge' : (/Chrome\//.test(ua) ? 'chrome' : (/Safari\//.test(ua) && /Macintosh/.test(ua) ? 'safari' : 'other'));
-    var fb = new URLSearchParams(location.search).get('br'); // for checking: ?plat=other&br=edge
-    document.body.className = (force ? 'is-' + force : (ios ? 'is-ios' : (/Android/.test(ua) ? 'is-android' : 'is-other'))) + ' br-' + (fb || br);
-    document.getElementById('go').addEventListener('click', function (e) {
-      e.preventDefault();
-      try { localStorage.setItem('wd-home', '1'); } catch (err) { /* private mode: still open the app */ }
-      location.href = APP;
-    });
-  })();
-</script>
+<main id="main"><noscript><a href="https://script.google.com/a/macros/gafl.hs.kr/s/AKfycbzC3Ai5HJMBDh4jQNvKaegfA2yNBx9VRu1aBHhDBn3P6F8KBmjMHo8ZCTuQG1Xn-NMO/exec">Open Whale's Dream</a></noscript></main>
+<script>WD.start();</script>
 </body>
 </html>
