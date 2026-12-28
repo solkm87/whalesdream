@@ -28,3 +28,5 @@
   .btn:focus-visible, .lang:focus-visible { outline: 3px solid var(--whale); outline-offset: 3px; }
   [hidden] { display: none !important; }
   a { color: var(--sea0); }
+  .copy { margin: 0 0 8px; padding: 10px; font-size: 1rem; }
+  #copied { margin: 0; overflow-wrap: anywhere; }
