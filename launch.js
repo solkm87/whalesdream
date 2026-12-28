@@ -58,7 +58,7 @@
       other: ['Open this page in <b>Chrome</b> or <b>Edge</b>.'],
       inapp: 'You are inside another app', inappText: WD.guest ? "Installing doesn't work in here. Open this page in your normal browser first." : "School sign-in and installing don't work in here. Open this page in your normal browser first.",
       inappBtn: 'Open in my browser', inappMenu: "If nothing happens, open this app's menu and choose <b>Open in browser</b>.",
-      open: "Open Whale's Dream", openNote: WD.guest ? 'Your progress is saved only on this device.' : 'Use your <b>@gafl.hs.kr</b> account if Google asks. Personal Gmail accounts will not work.',
+      open: "Open Whale's Dream", openNote: WD.guest ? 'Your progress is saved only on this device. We count visits with a random number: time and pages opened, no names.' : 'Use your <b>@gafl.hs.kr</b> account if Google asks. Personal Gmail accounts will not work.',
       student: 'Open what students see now', lang: '한국어'
     },
     ko: {
@@ -81,7 +81,7 @@
       other: ['이 페이지를 <b>Chrome</b>이나 <b>Edge</b>에서 여세요.'],
       inapp: '다른 앱 안에서 열렸습니다', inappText: WD.guest ? '여기에서는 설치가 되지 않습니다. 먼저 기본 브라우저에서 이 페이지를 여세요.' : '여기에서는 학교 로그인과 설치가 되지 않습니다. 먼저 기본 브라우저에서 이 페이지를 여세요.',
       inappBtn: '브라우저에서 열기', inappMenu: '아무 일도 일어나지 않으면 이 앱의 메뉴에서 <b>다른 브라우저로 열기</b>를 선택하세요.',
-      open: "Whale's Dream 열기", openNote: WD.guest ? '진행 상황은 이 기기에만 저장됩니다.' : '구글이 계정을 물어보면 <b>@gafl.hs.kr</b> 계정을 선택하세요. 개인 Gmail 계정으로는 열 수 없습니다.',
+      open: "Whale's Dream 열기", openNote: WD.guest ? '진행 상황은 이 기기에만 저장됩니다. 방문 수는 무작위 번호로 셉니다. 시간과 연 페이지만 보내고, 이름은 보내지 않습니다.' : '구글이 계정을 물어보면 <b>@gafl.hs.kr</b> 계정을 선택하세요. 개인 Gmail 계정으로는 열 수 없습니다.',
       student: '지금 학생들이 보는 버전 열기', lang: 'English'
     }
   };

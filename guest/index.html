@@ -6,7 +6,7 @@
   <title>Whale's Dream: guest sample</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://docs.google.com/forms/d/e/1FAIpQLSd9S171E-wiUowmhpMVKJcDTzkix4CUW83IyZ54Qp0NM2UzCw/formResponse; form-action 'none'; base-uri 'self'">
   <link rel="icon" type="image/png" href="icon.png">
   <style>
 
@@ -1198,7 +1198,7 @@ body.phone-frame #tabbar { max-width: 390px; margin: 0 auto; }
       <div class="card">
         <h1>Welcome aboard!</h1>
         <p>Tell the whale a little about you. Your teacher will approve your account.</p>
-        <p class="notice">Your teacher can see your progress (XP, streaks, fruit and answers to class work). Your private notes stay private.</p>
+        <p class="small-help">Your teacher can see your progress and activity in the app. Your private notes stay private.</p>
         <form id="ob-form" novalidate autocomplete="off">
           <fieldset>
             <legend>Your name</legend>
@@ -1684,7 +1684,7 @@ window.WD_KO = {"January":"1월",
 "Something unexpected happened.":"예상하지 못한 문제가 생겼어요.",
 "Welcome aboard!":"환영합니다!",
 "Tell the whale a little about you. Your teacher will approve your account.":"고래에게 자신을 조금 소개해 주세요. 선생님이 계정을 승인해 주실 거예요.",
-"Your teacher can see your progress (XP, streaks, fruit and answers to class work). Your private notes stay private.":"선생님은 학습 현황(XP, 연속 학습일, 열매, 수업 과제 답안)을 볼 수 있어요. 개인 노트는 본인만 볼 수 있어요.",
+"Your teacher can see your progress and activity in the app. Your private notes stay private.":"선생님은 앱에서의 학습 현황과 활동을 볼 수 있어요. 개인 노트는 공개되지 않아요.",
 "Your name":"이름",
 "First name":"이름",
 "Last name":"성",
@@ -2987,10 +2987,13 @@ window.WD_KO = {"January":"1월",
 "These numbers are from before.":"이전에 불러온 숫자예요.",
 "Update":"새로 고침",
 "There is something new on this page.":"이 페이지에 새로운 내용이 있어요.",
-"Show it":"보기"};
+"Show it":"보기",
+"You have earned all of today's XP for trying. Right answers still earn XP.":"오늘 도전으로 받을 수 있는 XP를 모두 받았어요. 정답을 맞히면 XP를 계속 받아요.",
+"Your time ran out, so your saved answers were handed in for you.":"시간이 끝나서 저장된 답이 자동으로 제출되었어요.",
+"Closed":"닫힘"};
 </script>
 
-<script>Object.assign(window.WD_KO, {"Guest sample":"게스트 체험판","About the guest sample":"게스트 체험판 안내","Guest sample: your progress is saved only in this browser.":"게스트 체험판이에요. 학습 기록은 이 브라우저에만 저장돼요.","Sign in with a school account":"학교 계정으로 로그인하세요","Guests can open A1.1. The other islands need a school account.":"게스트는 A1.1 섬을 열 수 있어요. 다른 섬은 학교 계정이 필요해요.","This part needs a school account.":"이 기능은 학교 계정이 필요해요.","This browser has no room left to save that.":"이 브라우저에 저장할 공간이 없어요.","Your timetable shows on every school week.":"시간표는 모든 등교 주에 표시돼요.","No classes yet. Tap \"Edit timetable\" to add yours.":"아직 수업이 없어요. \"시간표 편집\"을 눌러 추가하세요."});</script>
+<script>Object.assign(window.WD_KO, {"Guest sample":"게스트 체험판","About the guest sample":"게스트 체험판 안내","Guest sample: your progress is saved only in this browser.":"게스트 체험판이에요. 학습 기록은 이 브라우저에만 저장돼요.","Sign in with a school account":"학교 계정으로 로그인하세요","Guests can open A1.1. The other islands need a school account.":"게스트는 A1.1 섬을 열 수 있어요. 다른 섬은 학교 계정이 필요해요.","This part needs a school account.":"이 기능은 학교 계정이 필요해요.","This browser has no room left to save that.":"이 브라우저에 저장할 공간이 없어요.","Your timetable shows on every school week.":"시간표는 모든 등교 주에 표시돼요.","No classes yet. Tap \"Edit timetable\" to add yours.":"아직 수업이 없어요. \"시간표 편집\"을 눌러 추가하세요.","Guest sample: your progress is saved only in this browser. We count visits with a random number: time and pages opened, no names.":"게스트 체험판이에요. 학습 기록은 이 브라우저에만 저장돼요. 방문 수는 무작위 번호로 세요. 시간과 연 페이지만 보내고, 이름은 보내지 않아요."});</script>
 <script src="guest.js"></script>
   <script>
 (function () {
@@ -3095,13 +3098,13 @@ window.WD_KO = {"January":"1월",
     if (!k) books().some(function (b) { if (has(b.lower, n.toLowerCase())) { k = b.lower[n.toLowerCase()]; return true; } return false; });
     return k || v;
   }
-  function tr(text, learn, con, demo) {
+  function tr(text, learn, con, demo, node) {
     var s = norm(text);
     if (!s || !/[A-Za-z]/.test(s)) return null;
     if (learn && !demo) {
       var c = CONTENT[hash(s)];
       if (c) { back[c] = s; return /^\s*/.exec(text)[0] + c + /\s*$/.exec(text)[0]; }
-      if (Object.prototype.hasOwnProperty.call(exact, s)) miss(s);
+      miss(s, node);
     }
     var key = (demo ? '~' : '') + (con ? '@' : '') + s;
     if (!has(cache, key)) {
@@ -3112,12 +3115,17 @@ window.WD_KO = {"January":"1월",
     return /^\s*/.exec(text)[0] + cache[key] + /\s*$/.exec(text)[0];
   }
   var missing = {};
-  function miss(s) {
+  function unitOf(n) {
+    var e = n && (n.nodeType === 1 ? n : n.parentNode), c = e && e.closest && e.closest('[data-unit]');
+    return c ? c.getAttribute('data-unit') : '';
+  }
+  function miss(s, node) {
+    if (node && !node.isConnected) return;
     s = norm(s);
     if (s.length < 2 || !/[A-Za-z]{2}/.test(s)) return;
     if (/^Image: .*\. Resized\./.test(s)) return;
-    var h = hash(s);
-    if (!ASKED[h] && !CONTENT[h]) missing[h] = true;
+    var h = hash(s), u = CONTENT[h] ? '' : unitOf(node);
+    if (!CONTENT[h] && !missing[h] && !ASKED[h + u]) missing[h] = u;
   }
   function doText(n) {
     var en = n._en, now = n.data;
@@ -3126,8 +3134,8 @@ window.WD_KO = {"January":"1월",
       n._en = en; n._ko = undefined;
     }
     if (lang === 'ko') {
-      var ko = tr(en, !!(n.parentNode && n.parentNode.closest && n.parentNode.closest('svg')), console_(n), demo_(n));
-      if (ko === null) { miss(en); if (n.data !== en) n.data = en; return; }
+      var ko = tr(en, !!(n.parentNode && n.parentNode.closest && n.parentNode.closest('svg')), console_(n), demo_(n), n);
+      if (ko === null) { miss(en, n); if (n.data !== en) n.data = en; return; }
       n._ko = ko;
       if (n.data !== ko) { n.data = ko; fit(n); }
     } else if (n.data !== en) { n.data = en; fit(n); }
@@ -3154,7 +3162,7 @@ window.WD_KO = {"January":"1월",
       var m = e._la || (e._la = {}), r = m[a];
       if (!r || (v !== r.ko && v !== r.en)) r = m[a] = { en: v, ko: null };
       var want = r.en;
-      if (lang === 'ko') { var k = tr(r.en, false, console_(e), demo_(e)); if (k !== null) { r.ko = k; want = k; } else miss(r.en); }
+      if (lang === 'ko') { var k = tr(r.en, false, console_(e), demo_(e)); if (k !== null) { r.ko = k; want = k; } else miss(r.en, e); }
       if (v !== want) e.setAttribute(a, want);
     });
   }
@@ -3178,7 +3186,7 @@ window.WD_KO = {"January":"1월",
     if (root.nodeName === 'TEXTAREA') return;
     for (var c = root.firstChild, nx; c; c = nx) {
       nx = c.nextSibling;
-      if (c.nodeType === 3) { if (/\S/.test(c.data)) doText(c); }
+      if (c.nodeType === 3) { if (/\S/.test(c.data) || c._ko !== undefined) doText(c); }
       else if (c.nodeType === 1 && (c.nodeName === 'TEXTAREA' || !c.matches(SKIP))) walk(c);
     }
   }
@@ -3190,7 +3198,7 @@ window.WD_KO = {"January":"1월",
   }
   function doSeg(s) {
     var g = s._seg, want = g.en;
-    if (lang === 'ko') { var k = tr(g.en, true, console_(s)); if (k !== null) want = k; else miss(g.en); }
+    if (lang === 'ko') { var k = tr(g.en, true, console_(s), false, s); if (k !== null) want = k; else miss(g.en, s); }
     if (g.shown === want) return;
     g.shown = want;
     s.textContent = '';
@@ -3218,17 +3226,18 @@ window.WD_KO = {"January":"1월",
   var askTimer = 0;
   function askSoon() { if (Object.keys(missing).length) { clearTimeout(askTimer); askTimer = setTimeout(ask, 60); } }
   function ask() {
-    var codes = Object.keys(missing).slice(0, 4000);
+    var want = missing, codes = Object.keys(want).slice(0, 4000);
     missing = {};
     if (!codes.length || lang !== 'ko' || !window.google || !google.script) return;
-    codes.forEach(function (c) { ASKED[c] = true; });
+    var from = units.slice(-10).reverse(), forget = function () { codes.forEach(function (c) { delete ASKED[c + want[c]]; }); };
+    codes.forEach(function (c) { ASKED[c + want[c]] = true; if (want[c] && from.indexOf(want[c]) < 0) from.push(want[c]); });
     btnBusy(true);
     google.script.run.withSuccessHandler(function (r) {
       btnBusy(false);
-      if (r && r.ok && r.data) { if (add(r.data.ko)) paint(); }
-      else codes.forEach(function (c) { delete ASKED[c]; });
-    }).withFailureHandler(function () { btnBusy(false); codes.forEach(function (c) { delete ASKED[c]; }); })
-      .api('getKorean', { units: units.slice(-10).reverse(), codes: codes }, '');
+      if (r && r.ok && r.data) { if (add(r.data.ko)) stay(paint); }
+      else forget();
+    }).withFailureHandler(function () { btnBusy(false); forget(); })
+      .api('getKorean', { units: from, codes: codes, own: codes.map(function (c) { return from.indexOf(want[c]); }) }, '');
   }
   function add(ko) {
     var n = 0;
@@ -3287,6 +3296,22 @@ window.WD_KO = {"January":"1월",
     c.toggle('lang-strip', !!q && q.bottom <= 8);
   }
   function p0(b) { return b && b.parentNode && b.getClientRects().length ? b.getBoundingClientRect() : null; }
+  function stay(change) {
+    var root = document.documentElement, x = window.innerWidth / 2, e = null, box = null;
+    for (var y = 90; y < window.innerHeight - 90 && !e; y += 24) {
+      var at = document.elementFromPoint(x, y);
+      e = at && at.closest('.l10n, p, li, button, textarea, tr, h1, h2, h3, .card');
+      if (e && !e.closest('#app .screen, #admin-host')) e = null;
+    }
+    for (box = e && e.parentNode; box && box !== document.body && box !== root; box = box.parentNode) if (box.scrollTop) break;
+    if (!box || box === document.body) box = root;
+    if (!e || !box.scrollTop) { change(); return; }
+    var top = e.getBoundingClientRect().top, was = box.style.overflowAnchor;
+    box.style.overflowAnchor = 'none';
+    change();
+    if (e.isConnected) box.scrollTop += e.getBoundingClientRect().top - top;
+    requestAnimationFrame(function () { box.style.overflowAnchor = was; });
+  }
   function paint() {
     document.documentElement.lang = lang;
     walk(document.body);
@@ -3294,7 +3319,7 @@ window.WD_KO = {"January":"1월",
   }
   function set(l, save) {
     l = l === 'ko' ? 'ko' : 'en';
-    if (l !== lang) { lang = l; ASKED = {}; label(); paint(); document.dispatchEvent(new Event('wd-lang')); }
+    if (l !== lang) { lang = l; ASKED = {}; missing = {}; stay(function () { label(); paint(); document.dispatchEvent(new Event('wd-lang')); }); }
     if (!save) return;
     try { localStorage.setItem('wd-lang', l); } catch (e) {  }
     if (window.google && google.script) google.script.run.withFailureHandler(function () {}).api('saveLang', { lang: l }, '');
@@ -4138,7 +4163,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
     t.textContent = msg || '';
     t.className = bad ? 'bad' : '';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.textContent = ''; }, 3500);
+    toastTimer = setTimeout(function () { t.textContent = ''; }, Math.max(3500, 65 * String(msg || '').length));
   }
   WD.toast = toast;
   function feel(kind) { if (window.WDFeel) WDFeel.play(kind); }
@@ -4600,7 +4625,16 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
       if (document.hidden) a.halt(); else if (!a.away) a.start();
     });
     if (!document.hidden) { pagePurge(); if ((!homeMem.day || !homeMem.at) && WD.home && !$('#screen-home').hidden) { homeMem.day = true; refreshHome(true); } }
+    openedAgain();
   });
+  window.addEventListener('focus', openedAgain);
+  var openedDay = dayNow();
+  function openedAgain() {
+    var d = dayNow(), u = WD.boot && WD.boot.user;
+    if (document.hidden || d === openedDay || !u || u.status !== 'active' || WD.boot.preview) return;
+    var was = openedDay; openedDay = d;
+    if (homeMem.p) return;
+  }
   var io = null, progTarget = null;
   var Motion = WD.motion = {
     fadeUp: function (root) {
@@ -5548,6 +5582,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
     } catch (e) {  }
   }
   function navGo(key, open, leave) {
+    if (window.WD_SEEN) WD_SEEN(key);
     NAV.gen++; tabWant = null;
     while (NAV.stack.length && NAV.stack[NAV.stack.length - 1].close) NAV.stack.pop();
     var at = navIndex(key), top = NAV.stack[NAV.stack.length - 1];
@@ -6145,7 +6180,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
           });
           opts.appendChild(b);
         });
-        list.appendChild(el('div', { class: 'card dive-q', id: 'dq-' + q.q_id }, [
+        list.appendChild(el('div', { class: 'card dive-q', id: 'dq-' + q.q_id, 'data-unit': unitOfId(q.q_id) }, [
           el('div', { class: 'dive-meta', text: 'Question ' + (qi + 1) + ' of ' + d.questions.length + ' · ' + q.topic_id + (q.sample ? ' · sample' : '') }),
           el('div', { class: 'dive-stem' }, [renderMd(q.stem, {}, {})]), opts, el('div', { class: 'dive-why', hidden: true })
         ]));
@@ -9198,7 +9233,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
     var front = f.reverse ? el('span', { class: 'fc-def' }, mdInline(c.definition)) : el('span', { class: 'fc-term' }, mdInline(c.term));
     var rear = f.reverse ? el('span', { class: 'fc-term' }, mdInline(c.term)) : el('span', { class: 'fc-def' }, mdInline(c.definition));
     var hint = el('p', { class: 'small-help fc-hint', text: f.flipped ? 'Did you know it? Be honest: a miss just brings the card back sooner.' : 'Say the answer in your head, then tap the card.' });
-    var card = el('button', { type: 'button', class: 'fc-card' + (f.flipped ? ' flipped' : ''), 'aria-label': f.flipped ? 'Card, answer side' : 'Card. Tap to turn it over' }, [
+    var card = el('button', { type: 'button', class: 'fc-card' + (f.flipped ? ' flipped' : ''), 'data-unit': unitOfId(c.card_id), 'aria-label': f.flipped ? 'Card, answer side' : 'Card. Tap to turn it over' }, [
       el('span', { class: 'fc-face fc-front' }, [el('span', { class: 'fc-side', text: f.reverse ? 'Definition' : 'Term' }), front]),
       el('span', { class: 'fc-face fc-back' }, [el('span', { class: 'fc-side', text: f.reverse ? 'Term' : 'Definition' }), rear])
     ]);
@@ -9654,7 +9689,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
     mb.classList.toggle('primary', !n);
   }
   function questionCard(q, mode, vis, used, n, total, titles) {
-    var card = el('div', { class: 'card qcard', id: 'qc-' + q.q_id });
+    var card = el('div', { class: 'card qcard', id: 'qc-' + q.q_id, 'data-unit': unitOfId(q.q_id) });
     card._ctx = { q: q, mode: mode, vis: vis, used: used, n: n, total: total, titles: titles };
     var meta = [mode === 'checkpoint' ? 'Checkpoint ' + n + ' of ' + total : 'Question ' + n + ' of ' + total,
       q.marks + (q.marks === 1 ? ' mark' : ' marks'), q.command_term ? q.command_term.charAt(0).toUpperCase() + q.command_term.slice(1) : ''].filter(String).join(' · ');
@@ -9776,7 +9811,9 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
       if (!res.unit_done) toast(res.fruit.fruit_type === 'golden' ? 'Golden fruit! Visit your island to see it.' : 'New fruit! Visit your island to see it.');
     }
     if (res.saved === false) bits.push('not saved (teacher view)');
-    return bits.length ? el('p', { class: 'q-xp', text: bits.join(' · ') }) : null;
+    var line = bits.length ? el('p', { class: 'q-xp', text: bits.join(' · ') }) : null;
+    if (!res.xp_limit) return line;
+    return el('div', {}, [line, el('p', { class: 'small-help', text: 'You have earned all of today\'s XP for trying. Right answers still earn XP.' })]);
   }
   function showResult(q, card, area, out, res, titles) {
     card.classList.remove('right', 'wrong');
@@ -9904,6 +9941,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
         var tags = [el('span', { class: 'tag', text: WK_TYPE[w.type] || w.type })];
         if (w.overdue) tags.push(el('span', { class: 'tag miss', text: 'Overdue' }));
         if (w.late) tags.push(el('span', { class: 'tag', text: 'Late' }));
+        if (w.closed) tags.push(el('span', { class: 'tag', text: 'Closed' }));
         if (w.status === 'draft') tags.push(el('span', { class: 'tag', text: 'Started' }));
         if (unsaved[w.assign_id] && g[0] === 'To do') tags.push(el('span', { class: 'tag miss', text: 'Not saved yet: open it to save' }));
         if (w.timer_min) tags.push(el('span', { class: 'tag', text: w.timer_min + ' min timer' }));
@@ -10125,9 +10163,10 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
   }
   window.addEventListener('online', function () { if (WK.dirty && WK.cur && !WK.handing) wkFlush().catch(function () {}); });
   function wkStopTimer() { if (WK.timerI) { clearInterval(WK.timerI); WK.timerI = 0; } }
+  function unitOfId(id) { return (/-([A-D]\d+\.\d+)-/.exec(id) || [])[1] || ''; }
   function wkQuestion(q, n, total, locked, rev, S) {
     S = S || { answers: WK.answers, changed: wkChanged };
-    var card = el('div', { class: 'card qcard' + (rev && rev.score !== null && rev.score !== undefined ? (rev.score >= rev.max ? ' right' : rev.score > 0 ? '' : ' wrong') : '') });
+    var card = el('div', { class: 'card qcard' + (rev && rev.score !== null && rev.score !== undefined ? (rev.score >= rev.max ? ' right' : rev.score > 0 ? '' : ' wrong') : ''), 'data-unit': unitOfId(q.q_id) });
     var meta = [S.label || 'Question ' + n + ' of ' + total, q.marks + (q.marks === 1 ? ' mark' : ' marks'),
       q.command_term ? q.command_term.charAt(0).toUpperCase() + q.command_term.slice(1) : ''].filter(String).join(' · ');
     card.appendChild(el('div', { class: 'dive-meta' }, [document.createTextNode(meta), levelTag(q)]));
@@ -10183,6 +10222,7 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
     else card.appendChild(el('p', { class: 'wk-score' }, [el('strong', { text: 'Handed in' + (r.late ? ' (late)' : '') + '.' }),
       document.createTextNode(r.auto_total.pending ? ' Your teacher is marking the written answers.' + (r.auto_total.max ? ' Marked so far: ' + r.auto_total.got + ' / ' + r.auto_total.max + ' (multiple choice and number answers).' : '') : '')]));
     if (r.comment) card.appendChild(el('div', { class: 'q-fb' }, [el('p', {}, [el('strong', { text: 'Teacher\'s comment: ' }), document.createTextNode(r.comment)])]));
+    if (WK.cur && WK.cur.auto) card.appendChild(el('p', { class: 'small-help', text: 'Your time ran out, so your saved answers were handed in for you.' }));
     if (!r.revealed) card.appendChild(el('p', { class: 'small-help', text: 'The answers and markscheme open after the due date.' }));
     else if (r.items && r.items.length) {
       var missed = r.items.filter(function (it) { return it.score !== null && it.score < it.max; }).length;
@@ -10972,6 +11012,76 @@ body.reduce-motion button, body.reduce-motion summary, body.reduce-motion label,
 })();
 </script>
 
-<script>document.getElementById('guest-tag').addEventListener('click', function () { WD.toast('Guest sample: your progress is saved only in this browser.'); });</script>
+<script>document.getElementById('guest-tag').addEventListener('click', function () { WD.toast('Guest sample: your progress is saved only in this browser. We count visits with a random number: time and pages opened, no names.'); });</script>
+<script>
+(function () {
+  'use strict';
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd9S171E-wiUowmhpMVKJcDTzkix4CUW83IyZ54Qp0NM2UzCw/formResponse', FIELD = 'entry.112113269', KEY = 'wd-visits', STEP = 10000, HALF = 30000, IDLE = 300000, GAP = 30, KEEP = 14 * 1440, SENDS = 30, WAITING = 20;
+  var mem = null, touched = Date.now(), at = Date.now(), minute = 0, on = 0, busy = false, here = 'home';
+  function now() { return Math.floor(Date.now() / 60000); }
+  function rnd(n) { var a = new Uint8Array(n / 2); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function read() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = mem; }
+    o = o || mem;
+    if (!o || !/^[0-9a-f]{16}$/.test(o.id) || !Array.isArray(o.v)) o = { id: rnd(16), v: [] };
+    return o;
+  }
+  function save(o) { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {  } }
+  function visit(o) {
+    var m = now(), v = o.v[o.v.length - 1];
+    if (!v || m - v.z > GAP || m < v.z) { v = { i: rnd(8), a: m, z: m, n: 0, p: [here], s: '', c: 0 }; o.v.push(v); }
+    o.v = o.v.filter(function (x) { return x === v || (line(o, x, true) !== x.s && x.c < SENDS && m - x.a < KEEP && m >= x.a); }).slice(-WAITING);
+    return v;
+  }
+  function place(key) {
+    var m;
+    if ((m = /^(unit|reading|practice):(?:R-)?([A-D]\d+\.\d+)/.exec(key))) return { unit: 'unit', reading: 'read', practice: 'prac' }[m[1]] + '-' + m[2];
+    m = /^[a-z]+/.exec(key);
+    return { home: 'home', map: 'map', cards: 'card', mistakes: 'miss', dive: 'dive', planner: 'plan', note: 'note', notes: 'note', shop: 'shop' }[m && m[0]] || 'other';
+  }
+  function line(o, v, fixed) { return ['wd1', o.id, v.i, fixed ? '' : Math.max(0, now() - v.a), v.n, v.p.join(',')].join('|'); }
+  function seen(key) {
+    try { var o = read(), v = visit(o), p = here = place(String(key)); v.z = now(); if (v.p.indexOf(p) < 0 && v.p.length < 20) v.p.push(p); save(o); } catch (e) {  }
+  }
+  function tick() {
+    try {
+      var t = Date.now(), gone = t - at, m = Math.floor((t - gone / 2) / 60000); at = t;
+      if (m !== minute) { minute = m; on = 0; }
+      if (document.hidden || gone > 3 * STEP || gone < 0 || t - touched > IDLE) return;
+      on += gone;
+      if (on < HALF) return;
+      on = -1e9;
+      var o = read(), v = visit(o);
+      if (v.m !== m) { v.m = m; v.n++; v.z = now(); save(o); }
+    } catch (e) {  }
+  }
+  function send() {
+    try {
+      if (busy || navigator.onLine === false) return;
+      var o = read(), left = o.v.filter(function (v) { return v.c < SENDS && line(o, v, true) !== v.s; }).slice(0, 5);
+      if (!left.length) return;
+      busy = true; setTimeout(function () { busy = false; }, 20000);
+      Promise.all(left.map(function (v) {
+        var what = line(o, v, true), body = new URLSearchParams(); body.set(FIELD, line(o, v));
+        return fetch(FORM, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true, body: body }).then(function () {
+          var n = read(); n.v.forEach(function (x) { if (x.i === v.i) { x.s = what; x.c++; } }); save(n);
+        });
+      })).then(function () { busy = false; }, function () { busy = false; });
+    } catch (e) { busy = false; }
+  }
+  function touch() { touched = Date.now(); }
+  try {
+    window.WD_SEEN = seen;
+    ['pointerdown', 'touchstart', 'keydown', 'input', 'wheel', 'scroll'].forEach(function (n) { window.addEventListener(n, touch, { passive: true, capture: true }); });
+    document.addEventListener('visibilitychange', function () { tick(); if (document.hidden) send(); else { touch(); at = Date.now(); } });
+    window.addEventListener('pagehide', function () { tick(); send(); });
+    window.addEventListener('online', function () { setTimeout(send, 3000); });
+    setInterval(tick, STEP);
+    seen('home');
+    setTimeout(send, 15000);
+  } catch (e) {  }
+})();
+</script>
 </body>
 </html>
