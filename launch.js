@@ -22,10 +22,30 @@
       WD.start = function () { pause(target); };
       return;
     }
-    document.documentElement.className = 'going';
-    WD.start = function () {};
-    location.replace(target);
+    if (WD.guest) { document.documentElement.className = 'going'; WD.start = function () {}; location.replace(target); return; }      // the guest app is on this site and opens at once
+    (APP === SCHOOL ? ['https://accounts.google.com', 'https://script.google.com'] : ['https://script.google.com']).forEach(function (u) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = u; document.head.appendChild(l); });
+    WD.start = function () { wake(target); };
     return;
+  }
+
+  /** Google needs some seconds before it sends the first piece of the app. Until then the browser keeps this page on the screen, but only what it has already drawn:
+   *  so the whale is drawn first, and then the page leaves. Nothing is waited for longer than a moment.
+   *  After 10 seconds, without internet, or when somebody comes back to this page, there is a button instead: it never waits for ever and never sends anybody on by itself again. */
+  function wake(url) {
+    var ko = (get('localStorage', 'wd-launch-lang') || navigator.language || '').slice(0, 2).toLowerCase() === 'ko', left = false, late = 0;
+    document.documentElement.lang = ko ? 'ko' : 'en';
+    document.getElementById('main').innerHTML = '<div class="wake"><img src="' + WD.icon + '" alt="" width="112" height="112"><p role="status">' + (ko ? '고래를 깨우는 중…' : 'Waking the whale…') + '</p><button class="btn" hidden></button></div>';
+    var say = document.querySelector('.wake p'), btn = document.querySelector('.wake .btn');
+    function stop(text, word) { left = true; clearTimeout(late); say.textContent = text; btn.textContent = word; btn.hidden = false; }
+    function slow() { late = setTimeout(function () { stop(ko ? '조금 더 걸리고 있어요. 기다리거나 다시 시도해 주세요.' : 'This is taking a little longer. You can wait, or try again.', ko ? '다시 시도' : 'Try again'); }, 10000); }
+    function off() { stop(ko ? '인터넷에 연결되어 있지 않아요.' : 'There is no internet connection.', ko ? '다시 시도' : 'Try again'); }
+    function go() { if (left) return; left = true; if (navigator.onLine === false) { off(); return; } slow(); location.replace(url); }
+    btn.onclick = function () { btn.hidden = true; say.textContent = ko ? '고래를 깨우는 중…' : 'Waking the whale…'; left = false; go(); };
+    addEventListener('pageshow', function (e) { if (e.persisted) stop(ko ? '고래가 기다리고 있어요.' : 'The whale is waiting for you.', ko ? '앱 열기' : 'Open the app'); });
+    function drawn() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(go, 0); }); }); }
+    var img = document.querySelector('.wake img');
+    if (img.decode) img.decode().then(drawn, drawn); else drawn();
+    setTimeout(go, 400);                       // a slow picture, or a page that is not on the screen
   }
 
   function hero(name, lead) { return '<div class="hero"><img src="' + WD.icon + '" alt="" width="112" height="112"><h1>' + name + '</h1><p class="lead">' + lead + '</p></div>'; }
@@ -36,7 +56,8 @@
     document.getElementById('main').innerHTML = hero(ko ? '여는 중…' : 'Opening…', '') +
       '<div class="card"><h2>' + (ko ? '처음 오셨나요?' : 'First time here?') + '</h2><a class="btn" href="' + WD.page + '?help">' + (ko ? '고래 아이콘 추가하기' : 'Put the whale on this device') + '</a>' +
       '<a class="btn plain" href="' + url + '">' + (ko ? '바로 열기' : 'Open now') + '</a></div>';
-    setTimeout(function () { location.replace(url); }, 5000);
+    var t = setTimeout(function () { if (WD.guest) location.replace(url); else wake(url); }, 5000);
+    document.querySelector('.btn.plain').onclick = function () { clearTimeout(t); };      // coming back later must not send anybody on
   }
 
   // 2. Showing the steps.
