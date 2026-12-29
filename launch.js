@@ -44,6 +44,7 @@
     addEventListener('pageshow', function (e) { if (e.persisted) stop(ko ? '고래가 기다리고 있어요.' : 'The whale is waiting for you.', ko ? '앱 열기' : 'Open the app'); });
     function drawn() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(go, 0); }); }); }
     var img = document.querySelector('.wake img');
+    if (document.hidden) { go(); return; }     // behind another tab nothing is drawn
     if (img.decode) img.decode().then(drawn, drawn); else drawn();
     setTimeout(go, 400);                       // a slow picture, or a page that is not on the screen
   }
