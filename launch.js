@@ -24,6 +24,7 @@
     }
     if (WD.guest) { document.documentElement.className = 'going'; WD.start = function () {}; location.replace(target); return; }      // the guest app is on this site and opens at once
     (APP === SCHOOL ? ['https://accounts.google.com', 'https://script.google.com'] : ['https://script.google.com']).forEach(function (u) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = u; document.head.appendChild(l); });
+    var pic = new Image(); pic.src = WD.icon;      // asked for already here, so that it is ready when the page is
     WD.start = function () { wake(target); };
     return;
   }
@@ -42,11 +43,18 @@
     function go() { if (left) return; left = true; if (navigator.onLine === false) { off(); return; } slow(); location.replace(url); }
     btn.onclick = function () { btn.hidden = true; say.textContent = ko ? '고래를 깨우는 중…' : 'Waking the whale…'; left = false; go(); };
     addEventListener('pageshow', function (e) { if (e.persisted) stop(ko ? '고래가 기다리고 있어요.' : 'The whale is waiting for you.', ko ? '앱 열기' : 'Open the app'); });
-    function drawn() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(go, 0); }); }); }
+    function frames() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(go, 0); }); }); }
+    // A phone that starts Chrome for the icon draws late, so the browser itself is asked whether something is on the screen yet.
+    function drawn() {
+      try {
+        if (PerformanceObserver.supportedEntryTypes.indexOf('paint') < 0) { frames(); return; }
+        new PerformanceObserver(function (l, o) { if (l.getEntriesByName('first-contentful-paint').length) { o.disconnect(); frames(); } }).observe({ type: 'paint', buffered: true });
+      } catch (e) { frames(); }
+    }
     var img = document.querySelector('.wake img');
     if (document.hidden) { go(); return; }     // behind another tab nothing is drawn
     if (img.decode) img.decode().then(drawn, drawn); else drawn();
-    setTimeout(go, 400);                       // a slow picture, or a page that is not on the screen
+    setTimeout(go, 1500);                      // never longer than this, whatever the browser says
   }
 
   function hero(name, lead) { return '<div class="hero"><img src="' + WD.icon + '" alt="" width="112" height="112"><h1>' + name + '</h1><p class="lead">' + lead + '</p></div>'; }
