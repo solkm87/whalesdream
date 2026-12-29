@@ -11,6 +11,46 @@
   var SCHOOL = 'https://accounts.google.com/AccountChooser?hd=gafl.hs.kr&continue=' + encodeURIComponent(WD.app);
   var APP = WD.teacher || WD.guest ? WD.app : SCHOOL;
 
+  // ---------- The app's own loading scene: the whale at night ----------
+  // Copied from the app without changes (Sprites.html: whale_nap, whale_sleep, whale, z; App.html: SleepScene, bandSky, drawWhale). When it changes there, change it here too: test_night.js compares the two.
+  var ART = {
+    nap: {"p":"1B2D4F4A6FB51726447D9BD62E4E7EBFDDEAEAF4F8F2D38B3B5D97F5AA83243C64EFF1EF8FBFD9284162","f":[".456a.36a2.3a2bc.34ad2c.ab3c.34ad3cb4c.34ad2b6c.5a9.19ad2b2eb4c.3a2d7b2ca.18cb3eb3c.2a2d4f3b6c.18cb6ca2d6b10c.18cb7d3fdb5gb7c.18cb5d4b16c.18cb3d2b5gb2hb11c.18cidb22c.19cb15gb7c.19aib4gb4gb13c.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb5mdb3ml8c.24cbl2mdb3iml4f2l2n.25cbmdb3iemfl5fn.27cdb3im2l2f2l2n2.28adb2imlf4ln2.29adbiecnbl3n2.31abiec.ai2en.33aic2.ai2ec.35c.4cac.42c.193",".497a2.41adbc.35a2.2ab3c.34ad2cab5c.6a9.18adb8c.4a2d7b2ca.16ab5eb2c.3a2d4f3b6c.15ab5eb2ca.ad6b10c.15c2b8cd3fdb5gb7c.16c2b6d4b16c.17cb4d2b5gb2hb11c.17cbidb22c.18cib15gb7c.19cib4gb4gb13c.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb4ed2b3ml8c.24cbl2mdb3iml4f2l2n.25cbmdb2i2emfl5fn.27cdb2iem2l2f2l2n2.27adb2iemlf4ln2.28adbiec2nbl3n2.30abic2.2ai2en.33c2.3abiec.40cec.42c.193",".496a.42adc.40adb2c.35a.3ab4c.7a9.17adca2b5c.5a2d7b2ca.15ab5eb3c.3a2d4f3b6c.14ab5eb2ca2.ad6b10c.14cb10cd3fdb5gb7c.13ab10d4b16c.13c4b4id2b5gb2hb11c.16c2i2db22c.18cib15gb7c.19cib4gb4gb13c.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb4ed2b3ml8c.24cbl2mdb3iml4f2l2n.25cbmdb3iemfl5fn.27cdb2i2m2l2f2l2n2.27adb2iemlf4ln2.28adb2ic2n2bl2an.30abiec.3ai2ec.32c3.3abiec.39aiec.41c2.192",".495a2.41ad2c.40ab3c.35a2.2ab4c.8a8.17adbcab5c.6a2d7bc.16ab6eb2c.4a2d3f3b5ca.15cb5eb2ca4d6b9c.14ab11d3fdb5gb7c.14cb9d4b16c.14c4b3id2b5gb2hb11c.17ci2db22c.18cib15gb7c.19cib4gb4gb12ic.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb5mdb3ml8c.24cbl2mdb3iml4f2l2n.25cbmdb3iemfl5fn.27cedb2ieml2f2l2n2.28adb2im2f4n3.29adb2icn3i2ec.31ab2ic.2abiec.32aiec.3ai2ec.33c2.4aiec.40aec.42c.148",".453a.42adc.40adb2c.35a5b4c.33ad2b7c.7a7.19ab5eb3c.5a2d7ca.18cb4eb2c.4a2d3f3b5ca.16ab8ca3d6b9c.16c2b8d3fdb5gb7c.17c2b5d4b16c.18cb2id2b5gb2hb11c.18cidb22c.18aib15gb7c.19cib4gb4gb12ic.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb5mdb3ml8c.24cbl2mdb3iml4f2lic.25cblmdb2iemfl5fc.27cndb2i2ml2f2ln3.29adb2imf4en.32ab2icn2i2ec.32adbic.2ai2ec.32abic.2abiec.34c2.3ai2ec.39aiec.41c2.147",".412a.36a.5abc.34adc.3ab2c.34ad2ca2b3c.34ad3b5c.34ad2b2eb4c.5a7.21ab4eb3c.4a2d7ca.20cb6c.3a2d3f3db4ca.19cb6ca2d6b9c.19cb6d3fdb5gb7c.19cb4d4b16c.19cb2d2b5gb2hb11c.18aidb22c.19cb15gb7c.19aib4gb4gb12ic.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb5mdb3ml8c.24cbl2mdb3iml4f2ln.26cblmdb2i2mfl5fn.27cnmb3iml2f2ln3.30nb2imf4en.32adb2en2i2ec.33ab2icabi2c.34abic.abiec.34aic.2ai2c.36c.3aeac.41c2.147",".406a.42adc.4a2.35ad2c.2ab2c.34ad3cab3c.34ad2b6c.34adb3eb3c.5a7.23cb3eb3c.3a2d7ca.22cb5c.2a2d3f3b5ca.20ab5ca2d6b9c.20cb5d3fdb5gb7c.19ab4d4b16c.19cb2d2b5gb2hb11c.18abdb22c.19cb15gb7c.20cb4gb4gb12ic.19ab8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb5mdb3ml8c.24cbl2mdb3iml4f2lic.25cblmdb2i2mfl5fc.27cnmb3iml2f2ln3.29adb2imf4n2.32adbienbi2ec.33ab2icai2ec.33adbic.aiec.35cic.ai2ac.36c.3c3.191",".406a.42adc.5a.35ad2c.2a2bc.34ad3cab3c.34ad2b6c.33ad2b2eb4c.5a8.21cb3eb4c.3a2d7bc.21cb6c.2a2d3f3b5ca.20cb4ca3d6b9c.20cb5d3fdb5gb7c.19ab4d4b16c.19cb2d2b5gb2hb11c.18abdb22c.19cb15gb7c.19aib4gb4gb12ic.19cb8e4b3j2b3klc.21cb6ed2b2el5k2lic.22cb5mdb3ml8c.24cbl2mdb3iml4f2l2n.25cblmdb2iemfl5fn.27cedb2ieml2f2l2n2.29cb2iemf4n3.30adb2icni2en.33ab2icabiec.34abic.ai2c.36c2.2aeac.41c2.192"],"eyes":[[33,20]],"w":44,"h":40},
+    sleep: {"p":"1B2D4F7D9BD61726444A6FB52E4E7EBFDDEAEAF4F8F2D38B0F1A303B5D97F5AA83243C64EFF1EF8FBFD9284162","d":".168a.24a.5abc.22abc.3ad2c.22ab2ca2d3c.22ab3d5c.22ab2d7c.5a7.9ad4ed3c.4a2b7ca.8cd3ed2c.3a2b3f3d5ca.7cd6ca2b6d9c.7cd6b3fbd5gd7c.7cd3b4d17c.7cdb3d5gd2hd11c.6abd23c.7cd15gdi3d3c.7ad5gd4gd12jc.7cd8e4d3k2d2jlmc.9cd6eb2d2em5l2mjc.10cd5nbd3nm8c.12cdm2nbd3jnm4f2mo.14cdnbdbdjenfm5fo.15cob2djn2m2f2mo3.16abd2jcmf3o3.18abd2jc.o4.21ad2ec.27ajec.29c2.50"},
+    whale: {"p":"1B2D4F7D9BD61726444A6FB52E4E7EBFDDEAEAF4F8F2D38BF3EEE60F1A303B5D97F5AA83243C64EFF1EF8FBFD9284162","d":".168a.24a.5abc.22abc.3ad2c.22ab2ca2d3c.22ab3d5c.22ab2d7c.5a7.9ad4ed3c.4a2b7ca.8cd3ed2c.3a2b3f3d5ca.7cd6ca2b6d9c.7cd6b3fbd5gd7c.7cd3b4d17c.7cdb3d5gd2hd6ijd3c.6abd18j2d3c.7cd15gd2j2d3c.7ad5gd4gd12kc.7cd8e4d3l2d2kmnc.9cd6eb2d2en5m2nkc.10cd5obd3on8c.12cdn2obd3kon4f2np.14cdobdbdkeofn5fp.15cpb2dko2n2f2np3.16abd2kcnf3p3.18abd2kc.p4.21ad2ec.27akec.29c2.50"},
+    z: {"p":"36567DF3EEE6284162325177BFDDEA263E5E","d":".a4.ab4c.c2bc.2decd.de4f.f4.","w":6,"h":6}
+  };
+  function paint(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function unpack(e, code) {
+    var c = paint(e.w || 32, e.h || 32), x = c.getContext('2d'), n = 0, re = /([A-Za-z.])(\d*)/g, m;
+    while ((m = re.exec(code || e.d))) {
+      var q = m[1].charCodeAt(0), k = m[1] === '.' ? -1 : q >= 97 ? q - 97 : q - 39;
+      for (var i = +(m[2] || 1); i > 0; i--, n++) if (k >= 0) { x.fillStyle = '#' + e.p.substr(k * 6, 6); x.fillRect(n % c.width, Math.floor(n / c.width), 1, 1); }
+    }
+    return c;
+  }
+  function Night(canvas) {
+    var ctx = canvas.getContext('2d'), seed = 77, stars = [], i, x, y;
+    var z = unpack(ART.z), asleep = unpack(ART.sleep), eye = ART.nap.eyes[0], nap = ART.nap.f.map(function (f) { var c = unpack(ART.nap, f), g = c.getContext('2d'); g.fillStyle = '#0F1A30'; g.fillRect(eye[0] - 1, eye[1] + 2, 3, 1); return c; });
+    function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+    var sky = paint(96, 64), k = sky.getContext('2d'), bands = ['#0F1A30', '#152440', '#1B2D4F', '#253E67', '#2E4E7E'], bh = 64 / 5;
+    for (y = 0; y < 64; y++) {
+      i = Math.min(4, Math.floor(y / bh)); k.fillStyle = bands[i]; k.fillRect(0, y, 96, 1);
+      var left = (i + 1) * bh - y;
+      if (bands[i + 1] && left <= 3) { k.fillStyle = bands[i + 1]; for (x = 0; x < 96; x++) if (left <= 1 ? !(x % 2 === 1 && y % 2 === 1) : left <= 2 ? (x + y) % 2 === 0 : x % 2 === 0 && y % 2 === 0) k.fillRect(x, y, 1, 1); }
+    }
+    for (i = 0; i < 22; i++) stars.push({ x: Math.floor(rnd() * 96), y: Math.floor(rnd() * 60), ph: rnd() * 6.28 });
+    ctx.imageSmoothingEnabled = false;
+    this.draw = function (now, still) {
+      var s = still ? 0 : now / 1000, i;
+      ctx.drawImage(sky, 0, 0);
+      stars.forEach(function (st) { var tw = still ? 1 : Math.sin(s * 1.3 + st.ph); if (tw > -0.2) { ctx.fillStyle = tw > 0.7 ? '#F3EEE6' : '#5E93C2'; ctx.fillRect(st.x, st.y, 1, 1); } });
+      var wy = 20 + (still ? 0 : Math.round(Math.sin(s * 0.8) * 2));
+      if (still) ctx.drawImage(asleep, 30, wy); else ctx.drawImage(nap[Math.floor(now / 340) % nap.length], 22, wy - 4);
+      for (i = 0; i < 3; i++) { var ph = still ? 0.3 * i : ((s * 0.4) + i / 3) % 1; ctx.drawImage(z, 58 + Math.floor(ph * 16), wy + 4 - Math.floor(ph * 18)); }
+    };
+  }
+  WD.Night = Night;
+
   // 1. Opened from an icon: go straight to the app. A tab that is showing the steps stays on them, even if reloaded.
   var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   var before = !WD.teacher && !WD.guest && get('localStorage', 'wd-home') === '1'; // icons made with the first version of this page
@@ -24,7 +64,7 @@
     }
     if (WD.guest) { document.documentElement.className = 'going'; WD.start = function () {}; location.replace(target); return; }      // the guest app is on this site and opens at once
     (APP === SCHOOL ? ['https://accounts.google.com', 'https://script.google.com'] : ['https://script.google.com']).forEach(function (u) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = u; document.head.appendChild(l); });
-    var pic = new Image(); pic.src = WD.icon;      // asked for already here, so that it is ready when the page is
+    var bar = document.querySelector('meta[name=theme-color]'); if (bar) bar.content = '#0F1A30';      // the bar at the top is night too while the whale shows
     WD.start = function () { wake(target); };
     return;
   }
@@ -35,7 +75,7 @@
   function wake(url) {
     var ko = (get('localStorage', 'wd-launch-lang') || navigator.language || '').slice(0, 2).toLowerCase() === 'ko', left = false, late = 0;
     document.documentElement.lang = ko ? 'ko' : 'en';
-    document.getElementById('main').innerHTML = '<div class="wake"><img src="' + WD.icon + '" alt="" width="112" height="112"><p role="status">' + (ko ? '고래를 깨우는 중…' : 'Waking the whale…') + '</p><button class="btn" hidden></button></div>';
+    document.getElementById('main').innerHTML = '<div class="wake"><div class="wake-top" aria-hidden="true"><canvas width="32" height="32"></canvas><span>Whale\'s Dream</span></div><canvas class="night" width="96" height="64" aria-hidden="true"></canvas><p role="status">' + (ko ? '고래를 깨우는 중…' : 'Waking the whale…') + '</p><button class="btn" hidden></button></div>';
     var say = document.querySelector('.wake p'), btn = document.querySelector('.wake .btn');
     function stop(text, word) { left = true; clearTimeout(late); say.textContent = text; btn.textContent = word; btn.hidden = false; }
     function slow() { late = setTimeout(function () { stop(ko ? '조금 더 걸리고 있어요. 기다리거나 다시 시도해 주세요.' : 'This is taking a little longer. You can wait, or try again.', ko ? '다시 시도' : 'Try again'); }, 10000); }
@@ -51,9 +91,12 @@
         new PerformanceObserver(function (l, o) { if (l.getEntriesByName('first-contentful-paint').length) { o.disconnect(); frames(); } }).observe({ type: 'paint', buffered: true });
       } catch (e) { frames(); }
     }
-    var img = document.querySelector('.wake img');
+    document.querySelector('.wake-top canvas').getContext('2d').drawImage(unpack(ART.whale), 0, 0);
+    var night = new Night(document.querySelector('.night')), last = 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) night.draw(0, true);
+    else { night.draw(performance.now()); requestAnimationFrame(function step(now) { requestAnimationFrame(step); if (now - last >= 1000 / 30 - 1) { last = now; night.draw(now); } }); }
     if (document.hidden) { go(); return; }     // behind another tab nothing is drawn
-    if (img.decode) img.decode().then(drawn, drawn); else drawn();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 18px WDWake'), document.fonts.load('700 18px WDLogo')]).then(drawn, drawn); else drawn();
     setTimeout(go, 1500);                      // never longer than this, whatever the browser says
   }
 
